@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 網址新手教學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for teachers who are new to computers: calm, friendly, very clear
+   IDEA a colour-coded workshop handout: each step is its own coloured card, like tabbed lesson sheets
+   PICTURE the five-station route at the top; then a drawn screen for every step with numbered marks
+   COLOUR white ground, near-black ink, five step colours (blue, violet, orange, teal, rose) + green/yellow/red note boxes
+   TYPE Noto Sans TC 900 for titles, 400/500 for text
+   LAYOUT laptop: step text left, drawn screen right; phone: one column, screen under the steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#1b1d24,#eceef2);--soft:light-dark(#555b68,#aab0bc);--line:light-dark(#e2e5ea,#2d313a);--panel:light-dark(#f5f6f8,#1c1f26)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.15;font-weight:900;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.25;font-weight:900;margin:0}
+h3{font-size:19px;margin:28px 0 10px;font-weight:700}
+p{margin:0 0 12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+b{font-weight:700}
+.top{padding-top:44px;padding-bottom:28px}
+.lead{font-size:19px;color:var(--soft);max-width:44em}
+.lead b{color:var(--ink)}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:30px 0 8px;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:34px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2f6fde,#7b4fd6,#e0761c,#139a78,#d6336c)}
+.stop{text-align:center;position:relative;padding:0 6px;text-decoration:none;color:var(--ink)}
+.dot{width:74px;height:74px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:30px;font-weight:900;border:5px solid var(--bg)}
+.stop b{display:block;font-size:17px;line-height:1.35}
+.stop span{display:block;font-size:14px;color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.toc a{flex:none;font-size:15px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+.toc a:hover{border-color:var(--ink)}
+.intro{background:var(--panel);border-block:1px solid var(--line);padding:40px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.analogy{font-size:18px}
+.analogy li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+.prep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.prep .card b{display:block;font-size:18px;margin-bottom:4px}
+.prep .card p{margin:0;font-size:16px;color:var(--soft)}
+.prep .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:8px}
+.step{padding:0 0 44px}
+.head{background:var(--c);color:#fff;padding:22px 0}
+.head .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.big{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-size:32px;font-weight:900}
+.head h2{color:#fff;flex:1 1 260px}
+.time{flex:none;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 14px;font-size:15px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;padding-top:28px;align-items:start}
+.what{font-size:19px;border-left:5px solid var(--c);padding:4px 0 4px 14px;margin-bottom:18px}
+ol.do{list-style:none;padding:0;margin:0 0 18px;counter-reset:n}
+ol.do>li{counter-increment:n;position:relative;padding:0 0 14px 46px;margin:0}
+ol.do>li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px}
+ol.do ul{margin:6px 0 0;padding-left:20px;color:var(--soft);font-size:16px}
+.k{display:inline-block;background:color-mix(in srgb,var(--c) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 45%,var(--bg));border-radius:6px;padding:0 7px;font-weight:700;white-space:nowrap}
+.zh{color:var(--soft);font-size:15px}
+.note{border-radius:14px;padding:14px 18px;margin:14px 0;font-size:16px;border:1px solid}
+.note b:first-child{display:block;font-size:17px;margin-bottom:2px}
+.ok{background:light-dark(#e8f7ee,#13281d);border-color:light-dark(#9fd9b6,#2c5a3f)}
+.ok b:first-child{color:light-dark(#137a43,#6fd39a)}
+.tip{background:light-dark(#fff6d6,#2b2513);border-color:light-dark(#f0d27a,#5a4c20)}
+.tip b:first-child{color:light-dark(#8a6400,#f2c94c)}
+.warn{background:light-dark(#fdecec,#2e1718);border-color:light-dark(#f0aaaa,#663235)}
+.warn b:first-child{color:light-dark(#b42323,#ff8f8f)}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;position:sticky;top:16px}
+.shot svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--soft);margin:8px 4px 0}
+.body{grid-template-areas:"txt fig" "side fig"}
+.txt{grid-area:txt}.side{grid-area:side}.shot{grid-area:fig;margin:0}
+.side .note:first-child{margin-top:0}
+.stuck{background:light-dark(#eef2f7,#1b2129);border-color:light-dark(#c4cfdc,#34404f)}
+.stuck b:first-child{color:light-dark(#3a4a5e,#a9bbd1)}
+.stuck ul{margin:4px 0 0;padding-left:18px}
+.stuck li{margin:2px 0}
+.note.stuck li b{display:inline;font-size:inherit;margin:0 4px 0 0;color:var(--ink)}
+.stuck li b::after{content:"→"; margin-left:6px;color:var(--soft);font-weight:400}
+.cardt{font-weight:900;font-size:19px;margin-bottom:12px}
+.mini{display:grid;gap:8px;margin-bottom:14px}
+.mini div{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;border:1px solid color-mix(in srgb,var(--c) 40%,var(--bg));background:color-mix(in srgb,var(--c) 8%,var(--bg));border-radius:12px;padding:8px 12px}
+.mini span{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center}
+.mini b{line-height:1.3}.mini em{font-style:normal;font-size:14px;color:var(--soft);line-height:1.4}
+.eg{font-size:15px}
+.foot{padding-top:30px;padding-bottom:40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.foot img{height:34px;width:auto;opacity:.85}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.body,.grid2{grid-template-columns:minmax(0,1fr)}.body{grid-template-areas:"txt" "fig" "side"}.shot{position:static}.prep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.route{grid-template-columns:minmax(0,1fr);gap:10px}.route::before{left:35px;right:auto;top:10px;bottom:10px;width:6px;height:auto;background:linear-gradient(180deg,#2f6fde,#7b4fd6,#e0761c,#139a78,#d6336c)}.stop{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;text-align:left}.dot{margin:0}.stop span{display:inline}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l)"：";color:var(--soft);font-weight:400;font-size:13px}}
+html,body,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:12mm 12mm}
+@media print{:root{color-scheme:light}
+body{font-size:14px;line-height:1.6}
+.toc{display:none}
+.wrap{max-width:none;padding:0!important}
+.top{padding-top:0;padding-bottom:12px}
+h1{font-size:30px}
+.lead{font-size:15px}
+.route{margin:14px 0 0}.route::before{top:26px}.dot{width:56px;height:56px;font-size:24px;border-width:4px;margin-bottom:6px}.stop b{font-size:14px}.stop span{font-size:12px}.analogy{font-size:14px}.analogy li{margin:0}.analogy ol{margin:6px 0 0}
+.intro{padding:6px 0;border:0;background:none}
+.intro .card,.prep .card{padding:12px 14px}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px}.intro .grid2{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important}.prep .card p{font-size:12.5px}.prep .card b{font-size:15px}.prep .num{width:24px;height:24px;margin-bottom:4px}
+.prep{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+h3{margin:14px 0 6px;font-size:16px}
+table{font-size:12px;line-height:1.4}th,td{padding:4px 6px}.intro .card{padding:10px 12px}.intro p{margin-bottom:4px}
+.note{padding:8px 12px;margin:8px 0;font-size:13px}
+.step{break-before:page;padding:0}
+.head{padding:12px 16px;border-radius:12px}
+.head .wrap{gap:12px}
+.big{width:44px;height:44px;font-size:24px}
+.body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"txt side" "fig fig";gap:10px 18px;padding-top:12px}.stuck{font-size:12.5px}
+.what{font-size:15px;margin-bottom:10px}
+ol.do>li{padding-bottom:6px;padding-left:40px}
+ol.do>li::before{width:26px;height:26px;font-size:14px}
+ol.do ul{font-size:13px;margin-top:2px}
+.shot{position:static;width:88%;justify-self:center;padding:6px}.mini div{padding:5px 10px}.cardt{font-size:16px;margin-bottom:8px}.eg{font-size:13px}
+.cap{font-size:12px}
+#update{break-before:page;padding-top:0}.intro>.wrap>.note{display:inline-block;width:49.3%;vertical-align:top;margin:8px 0 0!important}.intro>.wrap>.note.tip{margin-right:1%!important}.intro h2{font-size:22px}
+
+.foot{padding-top:12px;padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <h1>用 GitHub 做出學生點了就能用的網址</h1>
+  <p class="lead"><b>把做好的網頁檔案放上 GitHub（免費），它就會變成一個固定網址。</b><br>學生點連結或掃 QR Code 就能用，不用登入任何帳號。第一次大約 20–30 分鐘，以後改內容只要 2 分鐘。</p>
+  <nav class="route" aria-label="五個步驟">
+    <a class="stop" href="#s1" style="--c:#2f6fde"><div class="dot">1</div><div><b>註冊帳號</b><span>約 5 分鐘</span></div></a>
+    <a class="stop" href="#s2" style="--c:#7b4fd6"><div class="dot">2</div><div><b>開專案資料夾</b><span>約 3 分鐘</span></div></a>
+    <a class="stop" href="#s3" style="--c:#e0761c"><div class="dot">3</div><div><b>放進網頁檔案</b><span>約 2 分鐘</span></div></a>
+    <a class="stop" href="#s4" style="--c:#139a78"><div class="dot">4</div><div><b>打開網站功能</b><span>2 分鐘＋等一下</span></div></a>
+    <a class="stop" href="#s5" style="--c:#d6336c"><div class="dot">5</div><div><b>拿網址、做 QR</b><span>約 3 分鐘</span></div></a>
+  </nav>
+  <div class="toc scroll"><a href="#intro">先看懂</a><a href="#s1">第一步</a><a href="#s2">第二步</a><a href="#s3">第三步</a><a href="#s4">第四步</a><a href="#s5">第五步</a><a href="#update">放新工具・改內容</a></div>
+</header>
+
+<section class="intro" id="intro">
+  <div class="wrap">
+    <h2>先看懂：其實就是「租一個免費置物櫃」</h2>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card analogy">
+        <p>整件事可以這樣想：</p>
+        <ol>
+          <li><b>註冊帳號</b> ＝ 申請一個置物櫃</li>
+          <li><b>開專案資料夾</b> ＝ 打開其中一格</li>
+          <li><b>放進網頁檔案</b> ＝ 把東西放進去</li>
+          <li><b>打開網站功能</b> ＝ 打開對外展示的玻璃窗</li>
+          <li><b>拿網址</b> ＝ 把展示窗的地址告訴學生</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p style="margin-bottom:6px"><b>畫面上會看到的英文字</b></p>
+        <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>英文</th><th>意思</th><th>白話說明</th></tr></thead>
+          <tbody>
+            <tr><td>Repository</td><td>儲存庫</td><td>一個專案資料夾，一個工具開一個</td></tr>
+            <tr><td>Upload files</td><td>上傳檔案</td><td>把電腦裡的檔案放上去</td></tr>
+            <tr><td>Commit changes</td><td>確認修改</td><td>就是「存檔」</td></tr>
+            <tr><td>Settings</td><td>設定</td><td>齒輪圖示</td></tr>
+            <tr><td>Pages</td><td>網頁功能</td><td>把資料夾變成網站的開關</td></tr>
+            <tr><td>Public</td><td>公開</td><td>大家都看得到</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>開始前，準備好 3 樣東西</h3>
+    <div class="prep">
+      <div class="card"><span class="num">1</span><b>網頁檔案 index.html</b><p>從 Gemini 複製程式碼後存的那個檔案。先在自己電腦點兩下打開，確定能用。</p></div>
+      <div class="card"><span class="num">2</span><b>一個 Email</b><p>建議用自己常用的個人信箱，用來收驗證碼。</p></div>
+      <div class="card"><span class="num">3</span><b>一台電腦＋Chrome</b><p>用電腦操作比較順，不建議用手機做。</p></div>
+    </div>
+
+    <div class="note tip" style="margin-top:22px"><b>怎麼看每一步的示意圖</b>圖是照真實畫面畫的簡化版。<b style="display:inline;font-size:inherit;color:inherit">彩色框＝要點的地方，圈圈數字＝步驟編號。</b><br>顏色、位置可能和你看到的不完全一樣，但按鈕上的英文字一樣，照字找就對了。</div>
+    <div class="note warn"><b>放上去的檔案大家都看得到</b>檔案裡不要有學生姓名、成績或任何密碼。</div>
+  </div>
+</section>
+
+<!-- STEP 1 -->
+<section class="step" id="s1" style="--c:#2f6fde">
+  <div class="head"><div class="wrap"><div class="big">1</div><h2>註冊帳號</h2><span class="time">約 5 分鐘</span></div></div>
+  <div class="wrap body">
+    <div class="txt">
+      <p class="what"><b>先想好帳號名稱，它會變成網址的開頭。</b><br>例如取 <code>music-lin</code>，網址就是 <code>music-lin.github.io</code>。</p>
+      <ol class="do">
+        <li>打開 Chrome，網址列輸入 <code>github.com</code>，按 Enter。</li>
+        <li>點右上角的 <span class="k">Sign up</span> <span class="zh">（註冊）</span></li>
+        <li>照圖的順序填 4 格，再按 <span class="k">Continue</span> <span class="zh">（繼續）</span>
+          <ul><li>Password 密碼：至少 8 個字，要有英文小寫和數字</li><li>Country 國家：選 Taiwan</li></ul></li>
+        <li>跳出小遊戲確認你不是機器人，照指示做。</li>
+        <li>到信箱收 GitHub 寄來的一組數字，填回網頁。</li>
+        <li>後面問問題或推薦付費，都按 <span class="k">Skip</span> <span class="zh">（略過）</span>或選 <span class="k">Free</span> <span class="zh">（免費）</span></li>
+      </ol>
+    </div>
+    <div class="side">
+      <div class="note tip"><b>帳號取名規則</b>只能用英文小寫、數字和減號（-）。<br>不能有空格或中文。取了之後最好別改，改了網址和 QR Code 都會失效。</div>
+      <div class="note ok"><b>完成的樣子</b>看到 GitHub 首頁，右上角有你的小頭像。</div>
+      <div class="note stuck"><b>卡關怎麼辦</b><ul><li><b>收不到驗證信</b>看看「垃圾郵件」或「促銷內容」資料夾。</li><li><b>學校網路跳出「存取暫時受限」</b>照畫面完成驗證，或改用手機網路分享（熱點）。</li></ul></div>
+    </div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 400" role="img" aria-label="註冊頁示意圖" font-size="14" font-family="inherit">
+        <rect x="0.5" y="0.5" width="559" height="399" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="34" x2="560" y2="34" stroke="#c9ced6"/>
+        <rect x="90" y="9" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="21" font-size="12" fill="#6b7280">github.com/signup</text>
+        <g fill="#1b1d24">
+          <text x="150" y="76">Email*</text><text x="150" y="140">Password*</text><text x="150" y="204">Username*</text><text x="150" y="268">Your Country/Region*</text>
+        </g>
+        <g fill="none" stroke="#9aa3ad" stroke-width="1.25"><rect x="150" y="84" width="260" height="30" rx="6"/><rect x="150" y="148" width="260" height="30" rx="6"/><rect x="150" y="276" width="260" height="30" rx="6"/></g>
+        <rect x="150" y="212" width="260" height="30" rx="6" fill="#eaf1fd" stroke="#2f6fde" stroke-width="2.5"/>
+        <text x="162" y="232" font-size="13" fill="#2f6fde">例：music-lin</text>
+        <text x="420" y="228" font-size="12" font-weight="700" fill="#2f6fde">← 變成網址</text>
+        <rect x="150" y="332" width="260" height="34" rx="6" fill="#2f6fde"/>
+        <text x="280" y="354" text-anchor="middle" font-weight="700" fill="#fff">Continue</text>
+        <g font-weight="900" font-size="13" text-anchor="middle" fill="#fff">
+          <circle cx="124" cy="100" r="12" fill="#2f6fde"/><text x="124" y="105">1</text>
+          <circle cx="124" cy="164" r="12" fill="#2f6fde"/><text x="124" y="169">2</text>
+          <circle cx="124" cy="228" r="12" fill="#2f6fde"/><text x="124" y="233">3</text>
+          <circle cx="124" cy="292" r="12" fill="#2f6fde"/><text x="124" y="297">4</text>
+          <circle cx="124" cy="349" r="12" fill="#2f6fde"/><text x="124" y="354">5</text>
+        </g>
+      </svg>
+      <figcaption class="cap">示意圖：註冊頁。圖中 1～5 是填寫順序，對應第 3 步。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2" style="--c:#7b4fd6">
+  <div class="head"><div class="wrap"><div class="big">2</div><h2>開一個專案資料夾</h2><span class="time">約 3 分鐘</span></div></div>
+  <div class="wrap body">
+    <div class="txt">
+      <p class="what"><b>開一個專門放這個工具的資料夾，GitHub 叫它 Repository。</b><br>資料夾名稱也會變成網址：取 <code>chord-melody</code>，網址就是 <code>music-lin.github.io/chord-melody</code>。</p>
+      <ol class="do">
+        <li>點畫面右上角的 <span class="k">＋</span></li>
+        <li>選 <span class="k">New repository</span> <span class="zh">（新增儲存庫）</span></li>
+        <li>在 <span class="k">Repository name</span> 輸入名字，例如 <code>chord-melody</code>
+          <ul><li>出現綠色打勾 → 可以用</li><li>出現紅字 → 名字重複或格式不對，換一個</li></ul></li>
+        <li><span class="k">Choose visibility</span> 選 <span class="k">Public</span> <span class="zh">（公開）</span></li>
+        <li>其他都不用動，拉到最下面按 <span class="k">Create repository</span> <span class="zh">（建立）</span></li>
+      </ol>
+    </div>
+    <div class="side">
+      <div class="note warn"><b>一定要選 Public</b>免費帳號只有公開的資料夾，才能變成網站。</div>
+      <div class="note ok"><b>完成的樣子</b>跳到新頁面，上面寫著 Quick setup。這頁先別關，下一步從這裡開始。</div>
+      <div class="note stuck"><b>卡關怎麼辦</b><ul><li><b>名字出現紅字</b>名字被用過或格式不對，換一個，例如加上 -2026。</li><li><b>不小心選成 Private</b>Settings → General → 拉到最下面 Change visibility → 改成 Public。</li></ul></div>
+    </div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 430" role="img" aria-label="建立儲存庫示意圖" font-size="14" font-family="inherit">
+        <rect x="0.5" y="0.5" width="559" height="429" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="34" x2="560" y2="34" stroke="#c9ced6"/>
+        <rect x="90" y="9" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="21" font-size="12" fill="#6b7280">github.com/new</text>
+        <rect x="1" y="35" width="558" height="34" fill="#f3f4f6"/>
+        <rect x="472" y="41" width="50" height="22" rx="6" fill="#f1ebfd" stroke="#7b4fd6" stroke-width="2.5"/>
+        <text x="497" y="57" text-anchor="middle" font-weight="700" fill="#1b1d24">＋ ▾</text>
+        <rect x="372" y="76" width="160" height="70" rx="8" fill="#fff" stroke="#c9ced6"/>
+        <rect x="378" y="82" width="148" height="28" rx="5" fill="#f1ebfd" stroke="#7b4fd6" stroke-width="2.5"/>
+        <text x="390" y="101" font-weight="700" fill="#1b1d24">New repository</text>
+        <text x="390" y="134" font-size="12" fill="#6b7280">Import repository</text>
+        <text x="60" y="176" fill="#1b1d24">Owner*</text><text x="196" y="176" fill="#1b1d24">Repository name*</text>
+        <rect x="60" y="184" width="120" height="30" rx="6" fill="none" stroke="#9aa3ad" stroke-width="1.25"/>
+        <text x="72" y="204" fill="#6b7280">music-lin ▾</text>
+        <text x="185" y="205" fill="#1b1d24">/</text>
+        <rect x="196" y="184" width="220" height="30" rx="6" fill="#f1ebfd" stroke="#7b4fd6" stroke-width="2.5"/>
+        <text x="208" y="204" font-weight="700" fill="#1b1d24">chord-melody</text>
+        <text x="426" y="204" font-size="12" font-weight="700" fill="#7b4fd6">← 變成網址</text>
+        <text x="60" y="246" fill="#1b1d24">Description (optional)</text>
+        <rect x="60" y="254" width="356" height="30" rx="6" fill="none" stroke="#9aa3ad" stroke-width="1.25"/>
+        <text x="426" y="274" font-size="12" fill="#6b7280">可不填</text>
+        <text x="60" y="316" fill="#1b1d24">Choose visibility*</text>
+        <rect x="60" y="324" width="120" height="30" rx="6" fill="#f1ebfd" stroke="#7b4fd6" stroke-width="2.5"/>
+        <text x="72" y="344" font-weight="700" fill="#1b1d24">Public ▾</text>
+        <text x="192" y="344" font-size="12" fill="#6b7280">一定要選 Public</text>
+        <rect x="60" y="374" width="170" height="34" rx="6" fill="#7b4fd6"/>
+        <text x="145" y="396" text-anchor="middle" font-weight="700" fill="#fff">Create repository</text>
+        <g font-weight="900" font-size="13" text-anchor="middle" fill="#fff">
+          <circle cx="448" cy="52" r="12" fill="#7b4fd6"/><text x="448" y="57">1</text>
+          <circle cx="352" cy="96" r="12" fill="#7b4fd6"/><text x="352" y="101">2</text>
+          <circle cx="34" cy="199" r="12" fill="#7b4fd6"/><text x="34" y="204">3</text>
+          <circle cx="34" cy="339" r="12" fill="#7b4fd6"/><text x="34" y="344">4</text>
+          <circle cx="34" cy="391" r="12" fill="#7b4fd6"/><text x="34" y="396">5</text>
+        </g>
+      </svg>
+      <figcaption class="cap">示意圖：建立新的專案資料夾。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="s3" style="--c:#e0761c">
+  <div class="head"><div class="wrap"><div class="big">3</div><h2>把網頁檔案放進去</h2><span class="time">約 2 分鐘</span></div></div>
+  <div class="wrap body">
+    <div class="txt">
+      <div class="note warn" style="margin-top:0"><b>最重要：檔名一定要是 index.html</b>全部小寫。GitHub 只認這個名字當首頁，名字不對網址會打不開。</div>
+      <ol class="do">
+        <li>在 Quick setup 頁面找到藍色字 <span class="k">uploading an existing file</span> <span class="zh">（上傳現有檔案）</span>，點它。
+          <ul><li>找不到這行？改點 Add file → Upload files，結果一樣。</li></ul></li>
+        <li>打開電腦裡放 <code>index.html</code> 的資料夾，用滑鼠把檔案<b>拖進</b>網頁中間的虛線框。
+          <ul><li>框裡出現檔名，就是放進去了。</li></ul></li>
+        <li>下面的字都不用改，直接按綠色按鈕 <span class="k">Commit changes</span>
+          <ul><li>Commit 就是「存檔」的意思。</li></ul></li>
+      </ol>
+    </div>
+    <div class="side">
+      <div class="note ok"><b>完成的樣子</b>回到專案首頁，檔案清單裡看得到 index.html。</div>
+      <div class="note stuck"><b>卡關怎麼辦</b><ul><li><b>拖進去沒反應</b>改點虛線框裡的 choose your files，從資料夾選檔案。</li><li><b>打開後中文變奇怪符號</b>用記事本打開檔案 → 另存新檔 → 下方「編碼」選 UTF-8 → 重新上傳。</li></ul></div>
+    </div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 420" role="img" aria-label="上傳檔案示意圖" font-size="14" font-family="inherit">
+        <rect x="0.5" y="0.5" width="559" height="120" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="34" x2="560" y2="34" stroke="#c9ced6"/>
+        <rect x="90" y="9" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="21" font-size="12" fill="#6b7280">github.com/music-lin/chord-melody</text>
+        <text x="56" y="66" font-size="12" fill="#6b7280">Quick setup — if you’ve done this kind of thing before</text>
+        <text x="56" y="98" fill="#1b1d24">Get started by creating a new file or</text>
+        <rect x="300" y="80" width="190" height="26" rx="6" fill="#fdf0e4" stroke="#e0761c" stroke-width="2.5"/>
+        <text x="310" y="98" font-weight="700" fill="#1f5fbf">uploading an existing file</text>
+        <rect x="0.5" y="140.5" width="559" height="279" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="174" x2="560" y2="174" stroke="#c9ced6"/>
+        <rect x="90" y="149" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="161" font-size="12" fill="#6b7280">…/chord-melody/upload/main</text>
+        <rect x="56" y="192" width="460" height="96" rx="8" fill="#fffaf5" stroke="#e0761c" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="286" y="222" text-anchor="middle" font-size="13" fill="#6b7280">Drag files here to add them to your repository</text>
+        <rect x="236" y="238" width="100" height="30" rx="6" fill="#fff" stroke="#e0761c" stroke-width="2.5"/>
+        <text x="286" y="258" text-anchor="middle" font-weight="700" fill="#1b1d24">index.html</text>
+        <text x="344" y="258" font-size="12" font-weight="700" fill="#e0761c">← 拖進來</text>
+        <text x="56" y="318" font-weight="700" fill="#1b1d24">Commit changes</text>
+        <rect x="56" y="326" width="320" height="28" rx="6" fill="none" stroke="#9aa3ad" stroke-width="1.25"/>
+        <text x="68" y="345" fill="#6b7280">Add files via upload</text>
+        <text x="386" y="345" font-size="12" fill="#6b7280">不用改</text>
+        <rect x="56" y="368" width="150" height="34" rx="6" fill="#1f883d"/>
+        <rect x="53" y="365" width="156" height="40" rx="8" fill="none" stroke="#e0761c" stroke-width="2.5"/>
+        <text x="131" y="390" text-anchor="middle" font-weight="700" fill="#fff">Commit changes</text>
+        <g font-weight="900" font-size="13" text-anchor="middle" fill="#fff">
+          <circle cx="28" cy="93" r="12" fill="#e0761c"/><text x="28" y="98">1</text>
+          <circle cx="28" cy="240" r="12" fill="#e0761c"/><text x="28" y="245">2</text>
+          <circle cx="28" cy="385" r="12" fill="#e0761c"/><text x="28" y="390">3</text>
+        </g>
+      </svg>
+      <figcaption class="cap">示意圖：上方是剛建好的 Quick setup 頁，下方是上傳頁。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="s4" style="--c:#139a78">
+  <div class="head"><div class="wrap"><div class="big">4</div><h2>打開網站功能</h2><span class="time">2 分鐘＋等幾分鐘</span></div></div>
+  <div class="wrap body">
+    <div class="txt">
+      <p class="what"><b>前面只是把檔案放進資料夾。</b><br>這一步是按下開關，讓 GitHub 把它變成大家都能打開的網站。每個專案只要設定一次。</p>
+      <ol class="do">
+        <li>專案頁面上方一排選項，點最右邊的 <span class="k">Settings</span> <span class="zh">（設定，齒輪圖示）</span>
+          <ul><li>看不到？點「…」找找看。</li></ul></li>
+        <li>左邊選單往下找到 <span class="k">Pages</span>，點它。</li>
+        <li><span class="k">Source</span> 應該已經是 Deploy from a branch，不用改。</li>
+        <li><span class="k">Branch</span> 原本寫 None，點開改選 <span class="k">main</span>
+          <ul><li>旁邊的 / (root) 不用動。</li></ul></li>
+        <li>按 <span class="k">Save</span> <span class="zh">（儲存）</span></li>
+      </ol>
+    </div>
+    <div class="side">
+      <div class="note tip"><b>接下來要等一下</b>GitHub 需要時間把網站做出來，通常幾分鐘，最多大約 10 分鐘。<br>可以先去倒杯水再回來。</div>
+      <div class="note stuck"><b>卡關怎麼辦</b><ul><li><b>Pages 頁面叫你付費升級</b>資料夾是 Private，回第二步的方法改成 Public。</li><li><b>Branch 選單裡沒有 main</b>第三步還沒上傳成功，回去確認清單裡有 index.html。</li></ul></div>
+    </div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 360" role="img" aria-label="開啟 Pages 示意圖" font-size="14" font-family="inherit">
+        <rect x="0.5" y="0.5" width="559" height="359" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="34" x2="560" y2="34" stroke="#c9ced6"/>
+        <rect x="90" y="9" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="21" font-size="12" fill="#6b7280">…/chord-melody/settings/pages</text>
+        <rect x="1" y="35" width="558" height="34" fill="#f3f4f6"/>
+        <g fill="#6b7280" font-size="13"><text x="20" y="57">Code</text><text x="68" y="57">Issues</text><text x="124" y="57">Pull requests</text><text x="226" y="57">Actions</text></g>
+        <rect x="446" y="41" width="96" height="22" rx="6" fill="#e3f5ef" stroke="#139a78" stroke-width="2.5"/>
+        <text x="494" y="57" text-anchor="middle" font-weight="700" fill="#1b1d24">⚙ Settings</text>
+        <line x1="150" y1="70" x2="150" y2="359" stroke="#e2e5ea"/>
+        <g fill="#6b7280" font-size="13"><text x="20" y="100">General</text><text x="20" y="134" font-size="11">Code and automation</text><text x="20" y="160">Branches</text><text x="20" y="186">Actions</text></g>
+        <rect x="12" y="198" width="128" height="26" rx="5" fill="#e3f5ef" stroke="#139a78" stroke-width="2.5"/>
+        <text x="22" y="216" font-weight="700" fill="#1b1d24">Pages</text>
+        <text x="176" y="102" font-size="17" font-weight="700" fill="#1b1d24">GitHub Pages</text>
+        <text x="176" y="138" font-weight="700" fill="#1b1d24">Build and deployment</text>
+        <text x="176" y="168" fill="#1b1d24">Source</text>
+        <rect x="176" y="176" width="190" height="30" rx="6" fill="none" stroke="#139a78" stroke-width="2.5"/>
+        <text x="188" y="196" fill="#1b1d24">Deploy from a branch ▾</text>
+        <text x="376" y="196" font-size="12" fill="#6b7280">不用改</text>
+        <text x="176" y="238" fill="#1b1d24">Branch</text>
+        <rect x="176" y="246" width="90" height="30" rx="6" fill="#e3f5ef" stroke="#139a78" stroke-width="2.5"/>
+        <text x="188" y="266" font-weight="700" fill="#1b1d24">main ▾</text>
+        <rect x="274" y="246" width="90" height="30" rx="6" fill="none" stroke="#9aa3ad" stroke-width="1.25"/>
+        <text x="286" y="266" fill="#1b1d24">/ (root) ▾</text>
+        <rect x="372" y="246" width="64" height="30" rx="6" fill="#139a78"/>
+        <text x="404" y="266" text-anchor="middle" font-weight="700" fill="#fff">Save</text>
+        <text x="176" y="304" font-size="12" fill="#6b7280">None 改成 main，旁邊保持 / (root)</text>
+        <g font-weight="900" font-size="13" text-anchor="middle" fill="#fff">
+          <circle cx="424" cy="52" r="12" fill="#139a78"/><text x="424" y="57">1</text>
+          <circle cx="128" cy="236" r="12" fill="#139a78"/><text x="128" y="241">2</text>
+          <circle cx="400" cy="160" r="12" fill="#139a78"/><text x="400" y="165">3</text>
+                    <circle cx="160" cy="261" r="12" fill="#139a78"/><text x="160" y="266">4</text>
+          <circle cx="404" cy="300" r="12" fill="#139a78"/><text x="404" y="305">5</text>
+        </g>
+      </svg>
+      <figcaption class="cap">示意圖：Settings → Pages 設定頁。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="s5" style="--c:#d6336c">
+  <div class="head"><div class="wrap"><div class="big">5</div><h2>拿到網址、做 QR Code</h2><span class="time">約 3 分鐘</span></div></div>
+  <div class="wrap body">
+    <div class="txt">
+      <p class="what"><b>看到綠色框寫著「Your site is live at…」，網站就上線了。</b><br>這個網址和 QR Code 之後都不會變，做一次就能一直用。</p>
+      <ol class="do">
+        <li>在同一頁（Settings → Pages）按 <span class="k">F5</span> 重新整理。看到綠色框後，點 <span class="k">Visit site</span> <span class="zh">（前往網站）</span>
+          <ul><li>還沒出現？再等一下、再按一次 F5。</li></ul></li>
+        <li>在打開的工具畫面空白處按<b>滑鼠右鍵</b>，選 <span class="k">為這個網頁建立 QR 圖碼</span></li>
+        <li>按 <span class="k">下載</span>，就存成圖片了。放進簡報或印出來都可以。</li>
+      </ol>
+    </div>
+    <div class="side">
+      <div class="note ok"><b>上課前，檢查這 4 件事</b>
+        ☐ 用手機掃 QR Code，打開的是對的頁面<br>
+        ☐ 用無痕視窗（Ctrl＋Shift＋N）打開，不用登入也能用<br>
+        ☐ 按播放、彈鋼琴鍵，有聲音<br>
+        ☐ 在學生的電腦或平板實際開一次，學校網路沒有擋</div>
+      <div class="note stuck"><b>卡關怎麼辦</b><ul><li><b>打開網址顯示 404</b>先等 10 分鐘再試；還是不行，檢查檔名是不是全部小寫的 index.html。</li><li><b>按播放沒聲音</b>瀏覽器規定要先點一下網頁，再按一次；也確認電腦沒有靜音。</li><li><b>排版亂掉、字型怪怪的</b>網路不穩，連上網路後重新整理。</li></ul></div>
+    </div>
+    <figure class="shot">
+      <svg viewBox="0 0 560 400" role="img" aria-label="上線與 QR Code 示意圖" font-size="14" font-family="inherit">
+        <rect x="0.5" y="0.5" width="559" height="150" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="34" x2="560" y2="34" stroke="#c9ced6"/>
+        <rect x="90" y="9" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="21" font-size="12" fill="#6b7280">…/chord-melody/settings/pages</text>
+        <text x="56" y="66" font-size="17" font-weight="700" fill="#1b1d24">GitHub Pages</text>
+        <rect x="56" y="80" width="470" height="54" rx="8" fill="#e8f7ee" stroke="#1f9d55" stroke-width="1.5"/>
+        <text x="72" y="102" fill="#1b1d24">Your site is live at</text>
+        <text x="72" y="122" font-weight="700" fill="#1b1d24">https://music-lin.github.io/chord-melody/</text>
+        <rect x="430" y="92" width="86" height="30" rx="6" fill="#fff" stroke="#d6336c" stroke-width="2.5"/>
+        <text x="473" y="112" text-anchor="middle" font-weight="700" fill="#1b1d24">Visit site</text>
+        <rect x="0.5" y="170.5" width="559" height="229" rx="10" fill="#fff" stroke="#c9ced6"/>
+        <line x1="0" y1="204" x2="560" y2="204" stroke="#c9ced6"/>
+        <rect x="90" y="179" width="380" height="16" rx="8" fill="#eef0f3"/>
+        <text x="104" y="191" font-size="12" fill="#6b7280">music-lin.github.io/chord-melody/</text>
+        <text x="56" y="232" font-size="13" fill="#6b7280">（你的工具畫面）在空白處按滑鼠右鍵</text>
+        <rect x="56" y="246" width="220" height="126" rx="8" fill="#fff" stroke="#c9ced6"/>
+        <g fill="#6b7280"><text x="72" y="272">上一頁</text><text x="72" y="300">另存新檔…</text><text x="72" y="360">…</text></g>
+        <rect x="62" y="312" width="208" height="28" rx="5" fill="#fcebf1" stroke="#d6336c" stroke-width="2.5"/>
+        <text x="72" y="331" font-weight="700" fill="#1b1d24">為這個網頁建立 QR 圖碼</text>
+        <rect x="320" y="246" width="170" height="126" rx="8" fill="#fff" stroke="#c9ced6"/>
+        <g fill="#1b1d24">
+          <rect x="370" y="256" width="70" height="70" rx="4" fill="#fff" stroke="#1b1d24" stroke-width="1.5"/>
+          <rect x="376" y="262" width="18" height="18"/><rect x="416" y="262" width="18" height="18"/><rect x="376" y="302" width="18" height="18"/>
+          <rect x="400" y="286" width="8" height="8"/><rect x="412" y="298" width="8" height="8"/><rect x="424" y="310" width="8" height="8"/><rect x="400" y="310" width="8" height="8"/>
+        </g>
+        <rect x="362" y="334" width="86" height="28" rx="6" fill="#d6336c"/>
+        <text x="405" y="353" text-anchor="middle" font-weight="700" fill="#fff">下載</text>
+        <g font-weight="900" font-size="13" text-anchor="middle" fill="#fff">
+          <circle cx="28" cy="107" r="12" fill="#d6336c"/><text x="28" y="112">1</text>
+          <circle cx="28" cy="326" r="12" fill="#d6336c"/><text x="28" y="331">2</text>
+          <circle cx="298" cy="348" r="12" fill="#d6336c"/><text x="298" y="353">3</text>
+        </g>
+      </svg>
+      <figcaption class="cap">示意圖：上方是上線提示，下方是 Chrome 做 QR Code。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- UPDATE -->
+<section class="intro" id="update">
+  <div class="wrap">
+    <h2>之後要放新的工具、改內容</h2>
+    <p class="lead" style="margin-top:8px"><b>帳號只要註冊一次。</b>之後每多一個工具，就多開一個資料夾，熟了大約 5 分鐘。</p>
+    <div class="grid2 upd" style="margin-top:18px">
+      <div class="card newtool">
+        <p class="cardt">放一個新的工具 <span class="zh">（最常用）</span></p>
+        <div class="mini">
+          <div style="--c:#7b4fd6"><span>2</span><b>開新資料夾</b><em>取一個新名字，選 Public</em></div>
+          <div style="--c:#e0761c"><span>3</span><b>放進 index.html</b><em>拖進虛線框，按 Commit changes</em></div>
+          <div style="--c:#139a78"><span>4</span><b>打開網站功能</b><em>Settings → Pages → main → Save</em></div>
+          <div style="--c:#d6336c"><span>5</span><b>拿網址、做 QR</b><em>等幾分鐘，F5 看到綠色框</em></div>
+        </div>
+        <p class="eg">例如新資料夾取名 <code>rhythm-practice</code><br>→ 網址 <code>music-lin.github.io/rhythm-practice</code></p>
+        <div class="note tip"><b>每個工具的檔名都叫 index.html</b>它們放在不同的資料夾裡，所以不會互相蓋掉。</div>
+      </div>
+      <div>
+        <div class="card" style="--c:#2f6fde">
+          <p class="cardt">改已經放上去的工具</p>
+          <ol class="do">
+            <li>打開那個工具的專案首頁 <code>github.com/你的帳號/專案名稱</code></li>
+            <li>點 <span class="k">Add file</span> → <span class="k">Upload files</span></li>
+            <li>拖進新的 <code>index.html</code>（名字一模一樣），按 <span class="k">Commit changes</span></li>
+            <li>等幾分鐘，打開網址按 <span class="k">Ctrl＋Shift＋R</span> 強制重新整理 <span class="zh">（Mac：Cmd＋Shift＋R）</span></li>
+          </ol>
+          <p class="zh" style="margin:0">網址和 QR Code 都不用換。上傳後畫面還是舊的，就是瀏覽器記住了舊畫面，強制重新整理就好，也提醒學生這樣做。</p>
+        </div>
+        <div class="note warn"><b>改之前先留一份舊檔</b>在自己電腦複製一份，檔名加日期，例如 <code>index_20261202.html</code>。改壞了就把它改回 index.html 再上傳。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="wrap foot">
+  <span>資料參考：GitHub 官方說明文件（2026 年 12 月）。圖為依實際畫面繪製的示意圖。</span>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU4AAABsCAYAAAAFQFvgAABU8ElEQVR4Xu19B5hdVbn2WrufMiUBLklAOigJgihFvTSRq6AgCGYQERQRglyqCabNnH32OZMGREBQ6egvtgQsYBdsgAUBUZhRiiAIoabMzCm7r/95F2vN3Tk505IJJpP9Ps+QMDlll7W/9ZX3ez9CUmz1WLFihcoYo8kTmTlzprrVn1iKFClSbAbAWA4aTNu287ZttxNCFPFd6xnTFClSjA/SB2srhW3biuM4MQ6/VCqdTCk9I4qigwkhLaqq/iMMw7LjOD8SRpS/LkWKFOOD1HBuhZBG07btVkVRbtA07eOappEgCEgURcQ0TeK6rssYm+E4zjNJI5siRYpNhwzpUmwlSBjNdkrpXZZlfZwxRur1+rowDOs4jVqtFmqaZlFK4YEC6X1OkWIckT5QWxFkAci2bRjF71qWdaTv+/A0b2OMHcAYO4oQ4qmqqsRxjNf34fRmzJjBtqLTTJFii0dqOLce0JUrV8q85vWWZX0AxjEMw+WO43zGcZznCSH9jDGmaRoM5wuEkN/j9Do6OtIcZ4oU4whtHD8rxfiAIvQuFos8/zxjxgza09NDe3t7lY6ODt+27TmWZX0KRtP3/S86jjMHryuVSgdGUfTNbDZreZ5Xj6LovHK53J/mN1OkGH+kxaH/IBB6w0D29vbS6dOn83tRLBYjSmnT0Nq27aNVVf2Zpmk0CIJvx3E8h1L6PkLIyYqidGQyGeQ6HwiCYHa5XP5TajRTpNg8SA3nmwRpJKUHSQiJJZ2oEZdddllLNpttUxRl1ziO9yaE7KMoyi6MsQ+qqrq9yF8+o6rqHjCW1WqVUUp/Tgi5qVAo/ACfnRrNFCk2H9JQffOA2rad9CRjSinyjOt5krZtZzVN2y6O4z2iKNpPUZS3EUL2ED+7UEqzlmURUI1AM0IhCGE8Y2wNYyyI4/irAwMDv9F1/YHOzs4X5amga8hxnGjznFqKFClSj3N8wA2l9CYdxwkbPxacS0LIFELIfpTSAwkhMJL7MMb21DQtZxgG0XWdvw0eJQyl53n4cy2lFDSjHQghGmPsPELIXY7jvJz8Dni0KB6JQlBaRU+RYjMiNZwbCYTCMjfZaCjRO/7EE09Mi+N4ehzH76GU7o86DyFkd13XdRhJVVW5gcRPrVaDN/oaIeQlQsg/CCFPMsb+SQhZhf9njJXb2to+PTAw8L1isXiKOGQ6c+ZMReRGhwz7U6RIMf5IDecYAGMpvEqWzE/atq2pqrp7HMfvJoQcRgjhhlJV1RZ4kfiRRrJer8MbRVj9NKX0EcZYD6X0aU3Tnl64cOErTTzVd+u6/rs4jvG+g6Mo+jsI7c282hQpUrw5SHOcI0Aay5kzZ8o8JceCBQummqZ5UBRFx6JDJ47j/TVNM5GPVBSFG0rkIz3P63dd91lK6YNxHD9ICHk8m832zJ07d6DZV+P7RKeP/PNL2WxWX7du3S2lUqkH+cuVK1dukApIkSLFm4fUcDYHD4PxT8kii23be2ia9sEwDI8jhLxXVdXt4E1SSrmRhMF0XRdG7SnGGMjnv1FV9WHbtuElrgfkJDs6Onio3dvby1asWAHDzD3ZmTNnIl8JzuZ52Wz24IGBgX5K6RVQQpo+fXqav0yR4j+MNFRPIFFgGaxI27a9s6IoxzPGTmaMHWaaZgZGEsUb5ClhNIMgGGCM/ZVSejch5L4pU6Y8NGvWrCD52dKThJFcuXLlBhV2CdlWuWDBgu1N03wkl8vtXK1Wv1QsFi8W3mZaLU+R4j+M1OMkZNCoUUrhLUboBSeEHKMoyicJIR/Udb0dxjIIAhaGIacHxXEchGH4Z0rpyiiKftnd3d3TzFBKvqbIiY7Y+ggvdOXKlVGxWJyXyWRgNAdUVb069TZTpNhysE17nIKUDs4jzxnOnz9/x0wm80nG2Bmqqh4AjxKUIEJIqOu6Bu/S9/1/QWAjjuM7HMd5KOkpgg60cuVKMpxHORwEaZ3Ztr0vcqKZTCZXr9dvLhaL56TeZooUWw62WY8ThohSirA3tG17iqZp5xNCPqPr+k4Iw4MADmXIDMPQ4zjWgiC4nzF2k+u6P1y2bBlXHYIXuGLFCqWnpwedO/AmxyOMhk6HI4ymxxi7NvU2U6TYsrDNeZyyKINwGKMmFEW5QFGUi3VdnwIhYBhMFGlM09RhQOM4/hkh5GrbttHSyAGjiyLNUC2TGwNwPzs6OiLHcY6klP5K13Xqui6I7iel7ZMpUmxZ2KY8Thgg6Rk6jnMCY2yZaZr7opWxXq9HcPUQkiNED8PwgSiKuh3HgeFcrzMHRne8byO8Vhh127ZLpmkqyKVC3R3fA6L9eH9fihQpNh7bjOGU/duzZ8/Otba2LlFV9ULkLGEw6RsglmVpvu+/GkVRsaen50bhlfIOIRHWj7vBBKS3qSjKRw3DOAIWNIqivzLGfgljKox9ihQpthBsE4ZTGibbtvdRVfUbpmkeUq/XZYWb8zWFl3eHqqqXCMEMcDlHLZYhCzuNQh6jAPQ2URAyGGNFVO8hGxeG4e2iaIV7lBLeU6TYgjDhFeCl0ezq6vpvVVV/q+s6jCYMET93VVWpqqqR7/uzu7q6ZsJo4j0wgGMJyUW+E4ZzTGE1ikvivZ80TXP/KIqY53kVVVVXiHUyIoUpRYoUby4mtOGEx4iCi23bh+m6/hNFUaZ4ngejCS8uxmweQkgljuOTbdv+osgxQmFoTCE53tfZ2bk3YwyfNxbjyVs5kT5gjM0PwzCGAAgh5CddXV3/TotCKVJsmZiwhhNGBx5jqVTaV1GU7ymK0hoEAQwiN5qKoiiMsYEoik6wbftuCHXIlsfR3irhmUK1/fBsNttr2/adCLnF+0f0POFt4jvz+fzZmUxmryiKYhhhxtg38BkQFBntsaRIkeLNw0Q1nNzgLF++PIM5PLqu7wCjSSnlITgKQegSCoLgVMdxfnPuuefqG6M2BG8Robnv+08EQdA7efLkkxRFAR8UOUt813Dg3ubcuXPbCCFz4G2qqgq+6JP9/f334nPTIWspUmyZmJCGEwIdyBv29fV1ZrPZA33fBzdTGjKEw0oQBPPK5fJP4WneeOON6/WVjxbwFuE1LlmyBHJw8zzPi6IoOuuaa64xhTjIkB6j9DYtyzonk8m8JYoidCfhq79z1VVX1fHvG1FoSvEmAlENog78ibSQ0CNIsQ1gwlXVZV7Qtu29QGz3PA/hL7qEcDsjwzDUer1+T6lUWg6juakjJoRXSOM4/m21Wn1Z1/X9Xn311WmEkGcTlfZGcG9zyZIlkzzPuxQ98JRSzXVdUJLuwItRad8G1t9Wi6Hyz4I+lt67CY4JZzhFXhAh9PmmaaLXGyE696zxZxiGPqX0Mvw/lIrGwavjxSDHcWq2bT+Pls04jjEi49mh1o7wNlG0grc5zXVd3zAMw/O8B7q6uh7v6uoCdzN9+LZQSG6tbdvTVFW9GCr/qqq+GMfx1ZTSP6XGc+JjQoXqop0SBqmVUnqS8OS4qwlOuWEY4Ed+z3GcRxFijYVuNBzAvRQ0JBhl/B3qSkN1/HBv07btdkLIRThGvBdanpTS78NgFotFnoud+Mtv64PoPmOdnZ1vV1X196ZpfkHX9cN1Xf84pfQ3juMcinuYhu0TGxPKcEKSDbdLUZQDNE3bDZxIydfkrT8R76q8GYYKKkbjBWEs8V15YURdfHYz0WGZ24SgSCaT2QlFIUqp7rquGwQBRvsCo67sp3hzUSwW2Q033KBrmnazYRi71ut1PwiCuF6ve6ZpYsM8WxzRhHq2UqyPCXVzZ86cyc+OMXYQiO2wktIQaZqGgtAziqL8CS+B4vo4LgaGyjyldLKYLbR2iM/mlXLMTYe3CfUlRVHgCePlv120aNE/4TU7jpN6m1sgpLf58ssvvxPzn5A/J4SgogdaGaKEKI5jfjNnzJiR3sMJjAllOCUopW9N3jMYUAh3KIryiOM4FYTp45VDlCHZDjvssHMcxzv6vl/xfb+p4ZSV8mw2e0Ymk9kVngpjjOeZGWPfw59pmL7lIiG2kuVJaLEvY32JTVpljP0aZ9DT05NycP/DkIyHzXEYE644BMRx/F/NLlYcx4+P90UUxSjkKN+Wz+ezlUrlIcMwuOFs8By5twl1ecbYxfA2EeKDiO+6Lga3/Uh6x+N9jCnGB0KgGuOcH7Es69lsNrt7rVYDE0LFQL1KpfJLSum3RXFoTN1n2yCwsWxWr1x2AG6ODrzNYo23AMjuHQ6Rg8Sf/x7vYxO5UoTcR5qmCWP4F8dxMGgNm9LgwhCEePz7TMuy9kFuEx6Lruv43b2O46zaHDd4cwCGIbGbw/OCHJ6yDRREeNFHCFmf6XneP1TkhChdXa/XryeEnIx7n8h5pxgaDNxXOWNrvIEOPtu2O0ql0oEJ3dxxiwImpMeJ/vNmN0JRlOo43yAUmbgXiYfG8zzcGK7f2ZjjAl8UxjSO40tkiCfCPbxHFoX4jKJxPsZxRVLTVH7wtmQo8BAKj/L+2bNnH9TW1oYi5FpsfOJ6bHZPamvHhRdeaHqep9544401rB0hxDPkAMOxQI6YieP44Gw2+90wDAPbtq90HGeBbdvjVj+YkIaTUto0xxjH8UhtkGMCcpYIBxRFOcE0zb3q9frzmUwG7ZKyHZNDKjSpqvohVVXfKXKbCpwVz/NwrD/F64rFIgSWx3QMbyakzN68efO2M03zVELIhyil+8ZxvE7X9fvDMPyGmMM0oY2HpBs5joONmA/pw4aCivt45c4nIqRR23777d+tquptxWLx2nq9fmtHR4ccRbPJwLhtfIiiKDvGcYxOPiWbzc63bfsFx3G+Ml6zuyak4WSMbTDHXGDyJt+Z/0NSR/ML4Ii6rvu1efPm9Yni06BHJnraoSp/KSZkihAe84wUdDE5jvNqwpPbKOD9yLcmixLJee0b9aEJJEZ7HEcp/VIul9urVqthTHKPoijTJ0+e/M5XX3317Hnz5r1l6dKl2AwmtPGUnmexWOQPKv5/S970hkOTtSOnso4rwHpBaosxNt2yrN193/8ipfR827aXr1mz5rZrr70WkxE3ad0kIr19NE1TgyBwMQIH9L9zzz33phtuuAHt15t8XhPScBJCHsXF4rLub1Ss+YWK43ivTb5iAshZQhikUCjMzufzBw0MDKxijH0ZNz7ZLimGwiGcP0JV1SPhbQr6CotjUDjp98VHjjlMlwtezCpqGuLjEuB1qAhvLOFfyvMVCoWZlNLvQPR5YGDgEUVRPtPT0/P49OnTp7722mvnKIqSM01zvNMhWyyEd7nJm9J/CHzQIDb1ISYMIG+N0HbcUkeSO80Y2xPPged5gaZpe1mW9VVKaYdt2x9yHAcc6I02nrIFmjH2UYyfETxuVVGUZdCkOOaYYzhtbFOv+YQynNKzy2azf6nVas8KEjy/8TCeiqK8U4wE3qTFLryvcMGCBYfouj5fGOm58BwbVeMFCR7fd4kYwMatJarpnue9RgjhQ+DGEqbLgXPJPvuFCxfuqmna3pTSHcAlpJTCgK1yXbfHcRweCm2MSr0MbYTh/3849Hq9vjoIgg7wTsUifwEf37AYR32NEx4PE14zBuGNRzvseGKDh3ljrieAawrvCxuslA7E38dipGQhbizvkZD3NFF13g39GpTS7eI49jVN+0ehUPgr7sHmaB+llO4unAeogeH7UMx9DJMONiWUFu+Fk/IukRILLcsyXNf9I2PsblGIGpeNYEIZTqFWBPHigUKhcKeu61yuDeRktDbCcC5ZsmTPYrGIB14qr48JKPB0dHCjOdUwjG/kcrmWdevW3VwqlW6X4WxygWJh27a9P/Kbvu/jWOBZSrGRnziOsyYxqnhEJF4LY4YF30EpPVlwV9tBpofKEnirmNqpKEq9XC7/2Pf9LzmOc5/4glHt6CJvFxeLxSmKosBomkg1hGH4FRhNkP5vvPFGjFfGOXGGxljl+TaGSZD0tBMbwpgfiMTnjKYwscFGsDFGS5xvtDGda6OJMEZCYowM9GdPVRTlLELIuwgh7ZZlEawfpGDK5fKvwzCcRyl9UNzbMV/fRiQ66abBkWGMxTBsvu8/CiFvrB1hqEc6jaYQqQDcp09i6CIcGtd1/2BZVse8efPgyW7UM98ME8pwAiJMhlN3leu6Z2ua1gaB4DiOWSaTyddqtc9RSmefe+65XNB4LHdIqCmF8+fP39EwjO+1trbu09/f/1tK6aVCWqzZ5+FGXmQYhum6LlefBx8/DEN4nbzvU+Z+RoLcjefPn7+DZVmXMcbOzWQybQhJYCRh1NC5VKlU/s0Ye1AUyaZEUXRiPp//mOM417a3t1928cUXjyqXJIbUwfBfbZrmrlBviuM4UFX1uyL85wZHeIdjupZJg2fb9jt1XT8hDMPdGGPPRlF0dz6ff+aZZ56pNUr+NZsDNVYDhs9A51hjiCo2gqTEIN9gHMdZLNIsoB7lCCEZbH6U0h9blmXPnTtXsjiG9bIT4iCHaZp2bBiGO4MipyjKw0EQrG5vb39o9uzZ9cZ1IFMtyQjDtu1dCCH/VavVnrjiiivAAx4W0iCJtM77FEVZqmnaITBgmPIqDGalVqv9KI7j1lwu9yFCyC9t2z7ccZzHNmaDGwZ4BtCUooVhuDqO49MgkjMWB6IRkjtr2/ZkxhhSStjge1zX/XCxWFw7zsc/8Qyn8PCws4AXOU/X9RugdQlPDx6fruufg1K74zi/R8/xrFmzRtTiTMxRh3e1j6Io32ltbT2wr6/vT57nzVyyZElFtuPJGypv1MKFC3dXFOVU3/fxb8iv4BhwLP+qVqu/wetHEiwW6QX+4HR1dR1nGMbVhmHs43kevINAURRqmiYmdP6dMbbcMIwfLFiwYHXiWHZxXferbW1tF65Zs2aybdufQVg0XGtnIkQ/2bKsU2E0RbL9GULIE2M1Vo2QBrCrq+t8TdOu1nVdh5cMxHHsuK57/dSpU2czxvic+0TVGlX9PSzLgqf0QaQmGGO3Mwb75sADHdJ4JT8DDxY4fthUCCFHwGNnjH2KEHKPvHeSNUEp/aOqqvPxnv/r4iUwNrgHP8F7RggxeT4Rcgm2bXfrur4QUQE2OtEEgXP+Qn9//x8aHnAIwgymZMrl8u5RFH0c+TvDMPb2fX/1pEmTDsU1Gy6kloVH0c7rUEoLuNa4p7jcpmnqvu//XFGUuQjR8XnFYvHnbW1tH+jr6zuHEHJhb2/vJnO+ZecVY+wPqqoeFMexF4bhpx3H+UdjtDYSZLpKVtEvuugiLB6fEPKxbDY7zff9WhRF56BQCbpgb2/viM/5WDDhPE4AD7V4MG+0bfugXC53Tq1WC8MwVAzDyKiq+p3Ozs4TZ82a9ZdEmIlKIn/o8HCIailftLKoUiwWT1cUBRXlyf39/Xd5nvfZJUuWvNZsNxOLBEbyPNM080Lejiem0TcfhuFdy5cvr45iwUiJOagmlTVN68QxYuAcFo+qqjqUlYIg+KJlWcW5c+dy76MhfH7etu3T+vr6Hs/n86f39fUt6e7u7hlmF8aDHn/xi1/MVCqVK3zff5kx9pxhGIeGYfhysViE5zyqcL8ZZLhq2/axuq5/GV5yvV4PEBXgIY6i6H4RutVwH6SRRdXatu1LFEXpMk1zMkIxvNeyrE5ooRJCvtzseiY2Hl75dhznfZTSiwkhxyFUhAGrVCp/JoTcL40rXic3tCiKfhFF0Yuapk1F9CLUrGitVlujaRqnIzUTdJGQBti27Quy2ezCWq3GwjDkRgtygvV6fZnjOFckjZ88DzGieh8cbxiGaNVtkdFFEAQLsEEO56nJewx9hFKp9LVMJnNyvV7HQEB43DD+ehAEVxSLxS+IdQNOMkj8TzDG/ocxNmOk8xst5DVSVRX3/EKkfBzH+REcmI6OjuEMGy9UIdQGUwTXRBTmkkUeOQn2M5qmRa7r3l4ul/8g7AEX3RnPfO2ENJyAIKaDWzerVCppmUzmLNd1EZYEhmG8Rdf1e4vF4uxisXhbY8ieIHTz8NNxnPdQSudmMpkTXdeNK5VK2bZtFEO4J9Tofcnf2bYNXc6z4W0mKvwqQiPGGA/Th8t1JT7HUhTlZtM0TxfCzDAY2AQwN6k/CIJzHMfhUzGRTkChSYSh/CGHIv1FF100YNv2olqtdoiqqryoM5THmfCOZk2aNGmPtWvXnk0p/R9N0+DdDDIVNobWIRL0UL6f5LrujdikwLeDN47iWRiGr6iqelqhUFiH8+/o6OBsAGhfUkqvtyzrBFw/kfbA+XOuXhzHx8JwNvaIJ6hhrKur61AU8yilJ8JY4nM8z/ORNiGEfB4VXfF6ft8lYVrTtB2jKGrBMD4ZEgpB7B92dna+NNwYaXEOOH7kuS/HlADZ+CAKF78sFovzJdNCelJiyGC7qqrwui8yTbMVxwsVJhi7er3+t6lTp948XAiaWD/tiqL80DTNI8SEVy7sjXPwPM92HKckNlrQeQJsGI7joG2Zi4qN1jCOBBkNFgqFJ7q6ui5UFOVXYlMb/A4cx0svvaROnTqVCSPZNB1k2/b2hJC3McYQ0U1hjO0gik4Hw0EihJxSLBZR8HqeMYYOr/sg+yeOcaM3fYkJazhFbgpeIi7yZ4rF4t9VVS1YlgXvD//ermnarY7jfDqO42+oqvqHgYGB57PZrOd5Xksmk9mDMXYIaBJYcAhtqtXqvVEULSyXy1BY4m2GzUJWKaZMKZ1lWdZ2CW+Tj+3wfR8VRCTduWfXzACJBUVg9NatW/ftTCZzErxmOWwOnxPH8StRFJ3kOM4fpZo9EuySTyiPDznNiy+Gg0VuED/DgeuFLl26FLnTeX19fWghvbVYLM4UfLjtNyUXtXLlSm4UCoVCKZfLvQW93lJZCOmUOI5n2bbNRzTDCK5cuRLpkXdqmvZtXdf3wbWUFVlxEjwFoihKb/KkpCEQBghGF+rQ5yAjgBQHPD54LaZpwuO7o1Qq3S9pV/JzZMU7iqIPwXAJo4eHEpsfHugbh72SAuJYvqTregbhMe43og7P85BO+axIRfCwXBgq3McTFUVZouv6vjhesVHA4OG8QcpwkGYSAwM3yC/L9XPFFVfkqtXqnVjDWD/oq0fUg9SO67rwdGE0k5MQsOHnoyg6EN48ZGX5f3p7N65i0wDxvNByuXydcEr4sypfJv59vfNBqK2q6r44JsGMwQaOynxbNpuFU4Trw/P8Inq5U1GU20D3Q1deNpvlzorjON+I4/g8QXkaNh8tNk5O4xPP6Hqvn8iGk98QubtTSq+wbfunURRB/R05ohax6x6BHBcWVS6X42GuZVngIxqmaZL+/n54JT9QFOWGYrHI2yllPquZx5YoAIBsP6tBTFmqNK2wbdtvJMonAIPB0wSO43zdsqyTqtVqAN1OeMd46OI4ftn3/WO7u7v/KotWDWtUcvCURYsWvcfzPBiP1TDahmHgPOFVICe0HqS3WSgULmppadmxv7//dPGCmqiE7rj//vvvsnLlSjkaZNRFIdlaJwzhOcKIcK8xk8lgpMktjuPchfPp6enhFXrkdDVNw9TP7WA8hOEYBIwtKC2MsW+LB5z3QMtCim3bn1BVtdswjN3xcMnvxPtgsMIwdDVNK2ETawy3sYEIA/SpRG4TOUEIs/zacZwHZdqhmQGVx4EUj2maRyYMLx9N7Xne57u7u58XotrYVOCZbq8oymJFUc7B+sQ5i9EvKKjA4MHw31csFn8IT7vZKGtxzJxnbNv2Tdls9miRC8f6AUVH8zzv647jzEukNiC1yMdpQ3dBVdV9cL0YY7yrbZyxQaSW8I7fa5rmu13XRfF0F8bYvsiEQLjHsiw+lAvFUKF2huvzSr1ev4kQ8u5sNvu+Wq0GMemPyeMtFAp/CYLgHfBCM5nMGb7vQ1Pg98N56pIuJq+tyG2vN5VhohtOaTzlIoY60qcWLlxYEO2C743jeF9K6VTG2CRCuFxYH2PsMd/3/+a67gOMsV86jvO8vBHDPSgADJ6ouJ5tWdbUhLcJN0F1XddjjPGweqi5QjInVigUlqAwg/AKRlNUImE01wZB8JGhjGZiEb5N07SvoW8XHioWXCaT6Y/j+EHP8z5JCHlVnBffTfE+GItFixbtQAiZXalUfloul3kLKSHkeXichmFM8n3/vzEaZKzji8X54jQcTdPAMuBeHzYC13X/bZrmXBGqUVTTC4XCabqufw15QHgTwtseBAyJZVm4pvc5joMNBN1TfMEvWLBgJ9M0v5TP508WTAPu0cqhffK99XodbaKPNYbbicaFQ1HIEMU9GHlumBRFuRYHMtQ1kJzBOXPm5HC+QlQbxOwYmwSq193d3f9PisHAaC5cuBCRza1tbW17VqtVpBKwKYE2xM8ZTy7ywISQkhwU2MygiU0XRnNBJpM5LbF+uKfped798Lzk/W4sqCH/mMvlWH9//yPbbbfdr6UzMJ7GszFSQ2SISCmO44xhGMtzuRzSEtxIYt3huiFNhbWCnH4Yhk/GcXyz7/u377rrrn0vv/zyP/BaxhivAYAhccwxx8S9vb3tcRzz0d/1ev2ZfD7/pIxGGiF/L+oapLOzc4aqqjsYhvF3SikGMg5iWzCc0qBhN5dcw+cIIV/FDxLTq1atAr1EsywLD7F/2WWX1ZKLSeadkDcdrpqc8DZb4zi+QEjHyRAnFDkleCr85jX7LJkTQ5eOaZrzZIgmjCan0Pi+f1q5XP5zM09TFjc8z5tEKb0L1VcUI2DM4eXAeDDGujCZs/EYJP2oq6sL3VBtjLEFsgiEzUQQ/XGeUDm/XTYcjAaJls3DKaUfTnBa4YXTIAguQ6ED98NxHBjN/83lctchxKrVaj/FxqEoyjHCcPBrKgwJNiRuxHAPOzo6/K6urg8bhnG7oijt/f39d4tq60mJ/Cz/Ts/zBjRNW9bM21yxYoXsO/8k7pu4D1SkWsA7/KnMdw5lvGDAi8XiZy3L2lNsoCjm8e+1LOvShLFGMeoLlmUtc123b926dV9mjO2kKMpJIlxOGvpflEolXvlv5m3KdIPjOIcrilISYsuczQGjg0p8EASfXLRokYvPkL31iftzgqqq/wPBGlVVHaR5pk6dOi7dNsNB5OQRwt9r2/Zxuq7PjqLoMF3XLTAQkNP3PC+M4/g3cRzfnsvlVlx22WW8S62rq+vm7bff/i2vv/76N8vlskxbBVOnTkWedhLWrWVZaIn+1Zw5c17He3CdRLqNF51EdCdrGkfGcXwC5pZRSjNhGPYVi8WVjLH/xdrcYAef6JCGShhQ3uIo6EgbVPRkjg2vETd1xCT5UUcdhZuBkPnMbDa7S9LbxM0RnsrXxXXeoMVSGDKGLiBVVb8CI4GChEzSgw7ked4F5XL550OE59IzQSi0JJPJwGji3LBNowGAua77qe7u7j82Vp+lEV20aNGOlNL/rdVqoGw9Kr8niqKHsdPjgAzDOMK27aOQbB9tpwe8TRFCdolFzD0deIz1ev1npVKJc0NxP2zbLra2ttrVavVPURTNcxznN52dnXtrmvYYSPhCNFjSuh6ePHkyUigwPn65XO40DKPsed4PK5VK55IlS7gGa7FY/LOu6weJllecA4zhbV1dXf9s9DblBiimkJ4CbxfhMr8ZioI1gWYCf8aMGU0NijBq8v1zZLpGXDuc7+ULFix4GscFpaDtt9/+a5ZlfTwIgivjOF7uOM7Ls2fPzrW0tLyGB1e276CiTyldhPc1yzmK64t7jxEuNyLCkSwAsY5RfDtv0aJFzyXvvzS2ixcv3g7945lMRunr67u1VCrdPZSBHisS3Fm8daj8In6PFBPu589QUAuC4JgoinaJ4xiDEH+2cOHCwVy2eEbfY5rmGf39/X3YKPD+l156STormHSL2V5Y93CGPtzd3f1713XPAasEB5LkICOFhCIhIeQTmUwGGxwvXIIrXa/XD+YHzhgP3bcZjzOJhgT0oJK3BC5Ms918OEjvA8n4SqXCx2LISrrc7T3Pe65Wq/1Y3LChDDG83mtN09xeGt5EDvAmx3GuH2qssTQAtm1jpz5HvB8hPg/RqtXqNd3d3d+T3U/J85H0Kc/z5qBRgBCCdMZgQSAIgn+pqvqcqqq7irxxF8Z9iLzgsFXKRO7s/bquw5uJYYBwnYMgqGuaNk8eS6lUuj6fz8+qVqtXCaOJ/CXENHZSVdVIXFe8HyHzMnhFOPf99tvvZlVVPx0EwdmFQuFW6VkccsghVrVaBTGaG36RX+wDhauZtylU+EPXdU+0LGuKSClQVP0R7lFKv4v3DcW/ldfS9/3PWZa1s/Q2wd+t1+tPZbPZa3BsUJnKZrM/0TRtn0qlcoxMi+D+qKqKijFaEXm0IEJsdJr9bqh0kcyLd3V1zcvlcm9rsn5u6+7uviN5/0WEAgcCXM7bWltb9+rv7/9jNpv9vIxexkO8RFCIBpdcMq/b8FzxHDVe7zjO3wgh+FkPIr1B1q5diw+8HOyEdevWXV4qlZ4UxpQbZkrpDGyQ+LvruhAUacvn8xdFUXRPsVgEx/snvu/DUTicEAI+7/tzuRz40IOsDREhwCifXigUUBPgDs8mk1onAHhIlvwZZkccEmJQHKtWq2dalrW3FPMQuxSMIULK76DLo1HkWD7ggq6BKv4JDZV4eJogJl8iFnMzojcvbogq6+VIBImCBvfMPM/rVRSlM/H+QeB3SEN0d3dPtSzr/Fqt9k3HcXoFHYe3VEK8l1L6ODpMQOkyTfNo27Y/Kjizw64j2c0FQ4ikPowXvGmEvVEU3QrSNTwsVVXvyGQys/r7+8/v6uoCPQiC0Oi7xz05HoYLi1ZMLMU5PTBlypQfoOq6//7736Vp2sxqtXp4Z2fnrXj4EPbjAaxUKjMNw9hD5AyRp0Wu8GbheW2QMgGdS9y3waIQjlnTNHz/9ehykWNQmjzU/FrCe2OMXZgsDmKzQL4TXFtEFblc7veKovxXtVo9SISoWsLDvxgPPc4VD6toHV6K72vmbUovt1QqvVXX9UvFufKHXOSQXzQMY26S/iO+C0ZT22mnnW5pbW09YWBg4DHoEEDlSxifobzDESFTY7Ztn1cqla5A3hm5R7wRjslQojPi91Icm18T8cPXGRSQUPh68cUXL2hpaXlPX1/fP7PZ7JU4N6w1MfYbOAiPged5fZMnT4Y3/y/f93E9pyD3HwTBs6ZpPjZ58uSvtLS0fFDTNK1SqTwRBMGf0NUkm1WiKCoVCoUePFsyat0mPc7xhgztxBC2OSgEJLxNhHfILblxHH9NfPd6iXZZSLjyyitBHVkEoyK8OrwX4QLe+1k8sIgWm2k+yg6TYrF4mmmaqKLLefJcjYkQ8gXMW5JFj+Q1kB5SEARzDcPIGoYBjiq8PJ6wl7ssY+xRhDsJVSBQWRBWuUORixO90UdrmnaMyG3CU0TOaR3Caly3lpaWH2madnh/f/9J5XL5h9JzQE5JhMynIWTmbialvGAQx/HCWbNmhaVS6WeU0gMrlcohS5YsgcHni37WrFkR3uv7fhdyhSJdAYPbB6++UckKkEwH27bfoSjKf0sOLrxU13VfM00T95BTtpqto4S3eT68VUGfIqiGu67751Kp9M158+btlcvlfhNFUf/atWsPXb58OWQFNRgEQZ86Wtf10xOGHt+N3OZ9Q+VV5fdGUTQ/k8lkxcbLDSeOHWyShQsXvub7Pv8eeLEwPjBmhmHc1NbWdty6dese8H3/1MWLF784HDd1tEgWztrb2+esXr367GnTpj1XLBZfVlX1ed/3v4Oe+CHWTtNWXpk6KJfLezLGCkIBaR4M/cMPPzw48hufiVHN8BgJIbddfPHF/cVicU0URSrahkEpw17ouu6t6OKL4/h1XdefmjFjxq97enquAmcZr/U87+VsNnuTfEbluace5zhAepvZbBaV9D2S3qYQ9IC39VO0ljUrCiHEgjGqVqsoJOyVeD+nvoRhCL7dQ3i4mkmA4abC27z00kuRD+salLRhDO+HwMmPbdv+cbN8pPQ2y+XyW0zTnOV53s3I+wla0htEvt5e6XX8UVQuEdahOjyDUnoWdmHBJtgACebAPNFLzwebmaYJ72vJwoULX2lpafm+pmlHVKvVD8BoilAyEg8ez8taljUN3EvxXlCQVpbL5d+Wy+Xvoertuu6h0mjCIEgubb1enyfuCd7Lvc0oir7e1dX13JFHHjnoQTSCUgoKEdIc/IBRoCCEfAPGR/Ath/Q2EYKjkCCNrhzsBjL7nDlzprS2tv4qjuNqGIZHwGjivsDLxbWC9wydBcFpxXfA6OEQLhee2gbPrLiHUalU2hfNA57nYePl3qqgL907ffr0FfD2cG0Sqkgfz2Qyj7S0tMBo3soYO1YazY2VIExCbC4wXLevWbPmB/l8fpJpmu/Qdf3YbDZ7Ljr4QL96Y+4dn4QwEqj0toMguKqlpaW9Vqt9z3GcO+Talp9TLBb3JIS8tVqtVhhjfJNkjD3l+z7nQguxndcdx/ksOvJKpdJXu7q67vnb3/72NkVR8ByAsYH3/AERAjrYkg5Lajg3EbhRokupHWIfydAMQEpNEMfBH2tGX+F6mghVGWOXJnJ4ILnDS3l8t912W9osxJYQua04n8+fk8lk9hWeCk8BBkGAhYKk+XBgQRBc/oZ90HmCPUmVkvxGFGeiKHJlfhLHivTBsmXLWpDva1z8MrRxHOcU0zR5bhMHBRI6coXTpk27ynGc71iW9f5arXbiokWLUC3mhg+fhQfPtu1WSqnMGcP4oAJfpZReUiqVlquqepLrukd3d3c/Jd+bDFs1Tftf+b1Cyq+i6/qXcI5HHXVUo9fI7wXOB9Gk9HDF+9wwDDnhfaj2SvFQIwVxXiaTQbcRN7qWZcHL/cHrr7/+YHt7+724zkEQvN9xnNflAy/vISHkAsuy9hchJQw9Ns77EcqLtdY0N45zj6LoGki0CeqTZCug8nwBzgsUL1xP27bPdBznkdbWVnBf+/r7+2cWi8WzEZFII4zzFKE2QuZ32Lb9I3FdgNEYOalXiqilUiwWT65Wq+cFQdCLDbC/vx+8ZFS9dx5qQ2gENiwY9EKhcHoul0Na4VVd11HMGeTgivw0oosDWltbrTiOv+84zjPYNGu12mNxHK9WVZXfFxQai8XiDtisrrvuOuT1sb4+mMlkDGyYSI8oCi/mDhpsidRwbiKktwnqmGVZu+BiS4k1kYtDTvChl156iYckjUUnMcSN5PN5DHHjI4OTbY2MsblnnXWWK6hCTb0cYWC2V1V1XqKCC28T3tWPJVG70YsQ4Ri8nOnZbPbjaIHs6ur6twj7B42KJPqHYfhaHMfPCjEOGDB8B0aGfAR7RKPXKTwoPNC8D1oq38PzZIwtXLVqld3e3n5qf3//2d3d3XdJjwgvlF44xJKhFi7GjYBWAkMCI39CLpf7fL1eR2j/cBOWAXoxbcMwcsJj415uHMcrRSW9Wassp6jU6/UPGYaxi6hIYwPD++7u7u5+YjgamdhAJ1NKB3ObMLpBEHiqqi7eYYcd0NECL+g4x3FewDEL0juoRTHCZkVR5ic9VfEwXy2vSeNyTeTdjsDmhE2TEx3fyG3iHt2hqipSOBc6jnMnpfS1TCYDY6D39fV99umnn94fHps0kkmKnNwIKKWXodDywgsv8ELdGB8ZXikX+g83YINkjFUURYGoC+4vd+VHgnRQkIdH6ypeH0XRpYgckutVKsCj6w+vURTlTnz/jTfeqAkVqR/l83l0muGY8N0uOokuuOACbBq7KIoyUzxDehiG0Ar9I9Zt42aZGs5NAG4m2rFQCIAIQxNvk+fyKKVfxm7fLJyVhQhI+wuaDSf7IkQPggDh/U9EBbKpp4GQVIQ680G4l4Ybv4RHqCgKKrgb7JgJrwFf2w1P0jTNsgz7Gy4L36CRYyWEvCALPNIYMsZOwd+TXqp8oDVNO8o0zUMQPuI7ETrW6/UHKKW7tre3L1yzZk25u7v7VhgRKSGX8DZRCZ+N64rPh6daq9X+hQ6oXC53faVSQfsrD+2lDqjYDOCpQmT6FOltCnUsVEXhbTaFuBc4n7ME6RyeCSQA4W1/Bcc/FOFdphWQuoC3Ke4DN9ZBEHyXMfaZfD7/4Xq9fsrixYsHaV44EGmgwC4Q4iV80xJFPXj5fHR0M6ZH4ppfklSkF5EO+uE/ZRjGk2gGYIwdAc2Der1+pG3bby+VSrd8/etf5/35wmCup+6FjQCKTFD3UhRlNkZbiDU81oIRBGr4ZFTTNCHGshq2XdQBRmWD5PeCLtXa2jqtWq1CIORbogA4uMknrhFSP4OGb9KkSTwi8n1/fn9//9WMMXTP/b6/vx/aDqeXSiWwMB5UFOXdYq2Cd236vr+w2WIZ1UE3wWDFS1Rxt0nA28Ri9X1eCEAObtDbFMo3nL6Sz+ch6LEBfUUSkEul0tsppe/2fZ+TcUWIHYmweUjIRDn4bpqmnZ+spOKhC4LgoUKhwIUNGr3NG264QXo7B7W2tn7U9/1rIFiRCBnXgwyBYLTEoucFrCiKcMz7C29x0FuWD3QYhnPecIDeEBwJ3mgBelnTtKX9/f3ITxVkjk9+ofQ2kScEnUdUlMESADDjaCl4mrZtLxYP/eB7E54BKviG4MJyAxZF0c8FN3UD71sU3UCHmqEoylGiU4jrVEZR9BDCZXhNzShIMpIAFQ3HLEJ82SkGKks+l8udt27dukKjoZc5Ztu294CosMhP8nMV1/mrYBc0e86kwevu7n63pmnHoUVSFD24Vx9F0dOgXNXr9YuRA+7p6ZmCxgJQmvBC8ZkbREFJYx4EQTGO4+deeOEFrqA+VpqehGBfIG2D1MHrovsH7Apoww4LyTMtFAqn5nK5j6OKTinFALZ28H5xX6THjA9CQZAxdkAQBI8/+uijnPCO+4ZnFWpmxWLxUs/zDsTYmu222+6h1tbW29va2viGJzcs5EGxtrPZ7IW2bR+D40/egzFX1SW3K6G+s01CVtK7u7t3iqLoEhFeDW5Egr6CsPJ6dDg0Es4FeEgFZR/04cruFOGV/bxUKqELommHSIMXeTk6LBK93wjXYOSg2o5QfNAjE6CCaA7VnCtqtdqLhBBOVRpJGzSO4/VGLwtCcG7vvfdGy+qrwrjwXnHbtvFAI7fJixWiGu7ruv6RIAgwUO8sySOUiXd5DIKMfb704gH0pBuG8T5I29XrdVCFOD1J0scSFfyDNE07PtmdhDyzoiiYCdW0TRIqTOJefCaTyZgQH8E1Rk41DENMZETBqSnhXbbZViqV05BWQGFBGDApe4f83vdLpVIZxzhz5szBaaayGo4uFWgkSM6naHaAnB84o80M9mAeGl5RJpPBg86/V9BokFu/vFgsoo97EEn+5FBGUKYjOjs732oYxplBEJwxHvN6RFoLx/hHXdcPCYIA6w4eKI5rSLEb2BqE6GEYLuc7cBx3lUqlftu2H4IsHaW0iDWA4uh73vMe/+9///s7W1paMgMDA38SqZDk+ufaqB0dHf+88MILX5gyZcqTfX19cFz2JoTgZ3ehtNQWx3G/53lo+YUoz3pMirEYzsHhTUIXEX3QHVEUTYIF39asp3xYfN8vZLPZyQ1dQpw7V6vVXrYsCyFAU/pKQtEbLV6SloQqKv7OCxhDhYYyUV4qlT6u6/oHRUgqu1tAo6hlMpm7xH2RoQzPNcFIFQqFsqqqZymKslMcx5CZey88EbEhDHk7hfe4AdasWcPfJKc+AsjPCu1RroAE709V1SxyXLAFjuP0N9KrZDXc933kjDmdR74XPDscfxRFnwCv9F3vehcXpZAHI71cqFKhyoWNCK168DZ93/8LIURSX9ZLe0jjXSwW/4tSeqbMMSJXiPlKhmFIpf5mFCRZxEJB4VJRCHyjPeaNlEsbmgfQrSKLbh0dHYPaAFgDUPSnlH4K34vUDq4TqvhRFH0Lo1WabboJjU/QvHgLq/Q2hSZCnTF2H9573333aZMnTw6Qqx6NxyjvgaZpV4Zh+CzsGq7RqaeeOmL33HCQkw4opfdgKoJohd1AaCYJ+ZwFQbC8tbV1p76+vvt32mmnO3AtFUX5UVtbm10sFqE10YWZX1dddRXu5ylinfJoK8EK4bdFUL5w7eHt/lb8yDVL58+f357JZPZSVfUFRGGD3kZiOuaoDKfcgXDhIQLLGPu8qqrHIxwIgoBXYcWHjzX3sVVCPOwwWgcSQj4tjNZ63iZC5SiKrkP/teQGNjlZTj8hhECJnBs0kLx93+955ZVXfiVu8gYPqwhL8N7t4zj+su/7j8dxvJumaZADk9X4B+bNmwctQr5j47ulbBmU8VtaWjoxWwbqzuilRvvhNddcA/1CLOThOoF49TEJxhg0TuV0S4TBkLY7FPPmpUGXBhyelOu6s0ul0uOCXjXYwSSPFeMPCCEIedfrvgLLoFqtzoesX5PuJ17sgUCJ7/snyjZJXEPB5YOEYNM2SZEnjguFwoXo2BKeP69oe553t6AgwWPe4B5KNalSqfQxXden1+t1WZzhTRVvcP1jKJFzweHk+Au5KRqGcbplWbJTDPYaawCFGGjFgrXReL3578T1W/qG9gcfmcpTR8JLhh7DkyKCGLXBk0a6q6vrg9ls9vhKpfKJUqnEUwVJ9fuNgeS+apr2YLVaxQhpiMlkCSFrxIa7nv2QxwKxF8MwToPmAlpORbSkVCoVeKAz8/n8uZVK5YPFYvHbItI7q7+/fyAIggdwnM282cb2a6n9KSIfHBuErQfboBubYkbMcco8CmgMGOiOMQGtra3HgwxdrVbfUSqVOFl6Y7pttlaAGA5EUbRI13WeR0tsHrJT4zXGGMKkpt6m7KoghOxBCJksxRyEXNb3BHUEG1uzzYgbCUVRrmOMwbO4FcR1PKS48dhtFUXBrj6Ym5Q0E8xLQrdfrVbDs8a7UoQ48tQ1a9bsKsSZG11OPrZDHPO0pFcldvZ1xWKxCsMnd/coioowkvL4E0pGd5VKpZuEEVmv7VMWABhj0DHdSeaME0pGPy6VSleJNbnee1esWMGP2XXdw0zT3AFha0J5aY2u66iuDj68Eok88W6qql74hr3ifem8KBTHMZerg7fUBDxcxvGgK0qS7PG6BIcWOcp7mhX4pOdDKT1NNE3w9wmuKRSfHoexasxPS01TNEVomnZwEAS/EzqbPEUkind/l8LBo33OZOcNet0xcqZWqz263377cW9zNJ7qSJAjUMDdJYT8zrKsFghEN3ufTNmAaaCq6pViSCDW9C/guCDFIarkF0CPAa3AlmWhuDYfaas4ju9bvHgxxuc0bRiRwDVCYVFcY/ms8RqOKIhuoB4FDHtRZVK2s7Pz7Yqi3G8YxuewC2NsRBRF74OsmVAZaRbCTEgkNpLjDcM4VnToSI+KL1zRGngtQgfhkWxg/CSRN45j9MpaYjfngqsYkiU9tMaLKI2GbdvHZzIZVDtPJYTkUYUX7XnohoCbA6HkZJjC77VhGMchfBSGGl4UL0ZhLQRB0DrEIpYbI1S3Z8h51aKAAS8AslsMlA/RY/xh0zRxbQbDR1BjfN9fq+v6JUnenYQsPMybN2+SoiifSwpjCFrNa+Bk4nuayfFJr0xV1fcKY87z8Ah5GWP3SqX2xq4r6fWBdG4YBh/sl/D8n+zv7+eTQZvlfiUNpqenBwT9twvu5eBcKdd14fXx3HHjMcuNMwxDCPJCL1IWBvkloZRyGo0syiUNPTy3yy+/fEo2m10WBAEoRj+X91+0DmND+5e4/42b4JDAd8GQxHF8ZSaT2TWKIs7/HM8HOZF6+o6YyArHYYOUlGQpgM1gGMY0saYxVyqWUwHwLNi2/esoihABQzfXBfAcUErhbfIGgo04fj6quVmHnsSQHyqJuZgdbhjGL1VVfTseNs/zfrR69Wrkp9YNR5OZoOAeBvqnCSHdTYjA3Nus1+svMsYgDdbU2wSkB6MoSk5WnUV+a41hGFLRZz2DK3d+eI2YNFmr1b5k2zY0Q98ljBniPBhjJLWR0OYjRPAnFGNEKHwA+HNiceGfKlEULVMxvEjXYRg3KJ6IRYwXv9cwDMze5hVy8ZDi90grkFWrVjFRWYZUW/LYeZU/iqJyV1fXs9hMGiX1JFXLNE0Y9rckGAr8moZhuBCcvQR1Zj0kqun7i00B5yv79TmdRw72kkgUkz5tmuZJkC0Tep34Tpzgz6+66qp6M20BSUVDWgFq7A2iLrIvHW2u63D9Gs9XGhBN0w4EaV1U//GdXLNVRAy4hsnNkxsY0WV2HaW0Vdf1ixP3Uhpd/NmfXGcjQRYQUblub2+HXsCXy+XyA0PxVjcWcgNyXfenlUplHdIYjVGV7BwrFArzTdP8iFDlug3Hk+x+w2eJ9XCd53ll0zShFI8fbF686CR5neONpoZThnUgRpumiarVjnjSgiBAeP4J8LnGy33fmiA9DIxgsCzrgISHwZHwNq9EUl/SakY4R/5gJEKsf+6555580SeT0YnQnqLowxjr7enp+bzoPQf9gn+MqKb/e8mSJWsavxcPHERdhdFDSxmMLKq2iw3DQBsa5msPhUF+o+Cb8h5o6EdCm1I8YOHAwADEc2ckqFFyPs9ftttuu6+MVLnHPKBkeC96vH+73377ceGOoar+CTV+zJ/h1X7hRftRFGHUCTBohGQ0hb5xTdO+7Hnew6DJCHI/F31GWgr/aSgucMA7E9dzqWmanDIlpANxzLy3HHOg5Pc0XlQ5G4lS+hZhpLm3KL7/ya6uLi47l5wygGYJMXbkU21tbadUKpUFnZ2dL1JK6zjehD6CvEejgjSanZ2dB2YymVtqtRooX/PEPR1p/Y4VPLWB4l4URYvz+fyJyKeKtAXEPLCpQvn/FF3XHVyPWq32y0wmwwVukK9MfCEKPXIwY8F13YKu669A2Fpu5rIQN97YwHDKzgDspJTSOzRN20E0xaPn8wzkFYba9ScyEnw7zMK2BbcwGQbBqwK5+ylCyM0i9BwyhSFDN6i5i3wcX/eYhS7Co8HPlkYTXkupVPoGpRSFoOMTuS9UdLmxEN7ry4kwgy9U5EwRBquqepQsnIhcJR7w/nq9jnD7zMQ95N+fKBYcKlITg33QYljcjVDIF/m0owzDmCNpUcIA8ko+OmIg/ybJ3sm1IsN027aRpz3gjfQkDzfBvcT448sSIWOzB5mnEkTaCNEA3yREhxI6nUB7gbEbrGbDEz/33HOz+Xz+DsYYFPXRusevo1AjAikSoiYbtFgKsWWkSz5hWZYcAcLzuThm0KYw3G+450FqRsZxnE8wFbAZ4dj/KvOBchORxm3BggXvzGQyNyCFoKoqn4zJGHtYMDHeIMzGMT5jKv4+1JQBiYTR3BdOEs7f87wz0CYpXjPehpN7iiL3eC2MtK7rt2FtogEB6wM0NsMwboNWgOu6d+bz+Y+KfnEpLr3e8sFzgOuAnnPDMPYrFApHOI7DUxWNgxjHC42GEwRXHkYxxr5qWRb6nj2cQBAEi5Cslm70eB3A1gKZcyGEwMPYQfRpD14/URjA6RSw6BKtmE0hPYlMJvMkJlUKb4U/tPgPvFv8SOkvYTSvp5SeWqvV3o8EO0JRYTy9pHeK4EAUpbi0GowOCOrZbPabmqbtB6EDhITCcHLFJHid+Xx+n87Ozs+I13MpL+TTZs6caaiqCuEJqQ+JSjwmLfZYlrUExysI3LcL4wNDxsdEiA4oCOJCfHkD4rkwaHKT2AUemDgukNaRd/22bdt/TpxrM/DiHIyhyPMOevCU0pdAupY0K3k98SE777zzt3RdB1H6VE3Tfi8I9rxAxxh7KZPJcGk1aXDxHbieqOpi8qmqqjeJdk5+z+T5RlF0G4j2w4k8Y4qjOBEoXw12YYnv/rdwYHiBQraiLly4cM9MJvNjxtg6xtgn4ZmJ+/5oHMf/MAyDFzKwFqMo4i2HiWNPgo9clt4d0nGmad6jadq0SqVyRnd3919kB9Z4P5/Ca+Q5dbQ6giOqquqUfD7POcdCt/OmXC7XglTU9OnTTwUPWqxR/n75IzYNvtbkRiMV3jeiNXRMWI+OJLmBEAGwLKsDs67RdlSv15+glF4jLvQ2ZzSl1+U4znGqqn5CeFTJghCffYMhWr29vStHeZ2EzgBdbdv2g7quf0DM1Xm7YDDwcB2A2k4+n4fAxMme5x0BVXMck3woKKWrIFyAxSOMzl6id1zO5UYuDEPfjuvr6ztZVdVjM5nMuSiERFF0wMqVK39yww03fPell146qaWl5Rbbttc4jvMDfLeYQ369YRiQquMPEoZ9+b7/EmPspPnz56/t7Ow8gFJ6N6V0WqJXmntfYRiiTxvMiyGR0JdsBc9T9IijUFYzTROGmUvcDQehHYrje0FRFMyR4sZIfBYKV1A6gqGBp2hpmnY7xj2vW7fu9O7ubk5bsW37UV3XjxYeuYniEgytmJTKebeCCnMYYwxyeqbw7jjvSKQu1mqatkh4QEN6azL8x/xyWRjC4QoDDAEM3riA4yWEBCjQwiMU40COXrp06fMwJsiVd3R0uIVCAZVnzOAB5xE52rd3dXUdTCnFiBWjt7c3wmuRIhAzdaSQx5mGYWD6qVGpVD6+ePHi7w/RrDEuSOZ6cVyO4/wFoh0tLS3grIJTCd3Z3fr6+i52HOdL2DSkLmxibDdHQmAZXiq3ZSI6k1MbNhsGDafk0GF0ApRyRFWTh36qqn6xUChgRgle3zhNcUJDPgBiHAF4Y3yHS560CCnx0M7Djil3x5Egyb0Qx1UU5YMgBGOGdxiGX3McZ5kYbwptRsz2zXied5hI2GO2DgwA152MoggP/mnCUGDExt7FYnEZY+zrjLFDETZalvXWgYGBC8vl8vdt276vXq9jKiBGE1wEb3DWrFmPEEI+5jjONw3DQJfLjVEUfRvKRIZhfFSG31gP6KGv1WpnmKZZR/ODpmlXgCgdhuEqXddBI+L0I3Sz1Ov175ZKpb8MV2RIFHb6oygCKVmDt1mv1+8qFApNpfgakaiO/xgKN7guwoBMh6c2a9asf65atUrp6uo6DB1Euq6/vVKpfLK7u/tb4gEGnQHjJt7PGEN309RarXYkOlOS31UsFs9BpTcMQ8wd2lNV1UmisMN5pvV6/ToIpbz1rW9dj7PZCFG0Q776t7VabZVpmth00JGKDecocUwutEqz2SyEmK/FNXVd99ilS5f+IaGqJI3FbbVa7fBcLveparWK+VIw5lDVOkFoDAwyDwDMmFdVtau1tfXD1Wr1mVqt9uklS5Zwwvx4V9KlQYPRRF+4pmmILG4GP1ZEAN8uFAoY133tpEmTjli9evUTMJp4n9QvwHH19PTkYOCxPgzDYAMDAyHWIM5PahVIyE0FbAusLzgZjYZ3UzBoABJkU0yY+zy4UZqmQSEE+aHpjuPw0bnbEl8TSFyXK7LZ7JyGDiFpIEDMvqlcLp87XHjWDDIBXywWV+Tz+Y8NDAyg0spfij8xMxrTBmu12qlLly59umFh8/s3b968dsMw7s/n8yBg82MSlUX+fsxO8TwPKtw3YAfHYgQ/zrKsb2ez2cMhhhDH8S2U0j9EUVRRVRUtfLxSj2PA+5GHRRgZx/Ff4zj+FqV0X0VRPtbS0tLW399/I2Ps74ZhLA2CgG8sKNIzxrwoit7hOA5UhTaoLCeB6zBt2jR11apVv81kMu8BMT8IAqgI3Su7ZEZY6PxaLFu2LF+r1e7N5XIH41qINs9nFUV5iDG2dzabfQfEaWu12ieXLFmCwWB8pjiOD57v9OnTVyKnJs4Z6RCIpECWjJ8vCl/1en1uHMfbZzKZSxMtkhjrgZbTGcViEfPSB2XVhoJcK7Ztn6Rp2ncw+VPQ0XAPcbzPUUoPbWtr23lgYOAR3/fPxKycJmuMd/Vh8+jt7e3WNA36AJgzheo1uKAghuMaoHlhP0rpYZZlvRP3NwzDr7qua6OHe6xrdyxIMBg629vbywMDAy/EcXx1sVjkbZTA3Llz2yzLmkkphbDIA2EYogUS+phog4T8HLQ7MU+JTwUAhxk1AUIIWCxPU0ofZoz92fO8p9BwMMTzxh8uVNulURVpszHlcmVrmMwRTEMRUVXV1iiKwkwmo3uehxD9ks15UbdUyHPu6uo63DTNX6FoIYeniWPmFCJCyCtRFB1YLBZfQQdEI/VkpAdeSG5hN71OVdUOTdMyIk+Fzp8b+/r6vghaTLN7ICIFeMQ7Q7oMCu2qqqKwh4cC2pn3B0FgO47z+8Ti5bs/envb2trOgySepmlvQ5Ud74PBEcUGpAtgDNpQJBTTBvlrUABB5ZIxdmV7e/v9a9eufa61tXVHGBxRqAKlzi6Xy5ePhtIiXwNVI03Tfgy7mc/n9xYTR0e7YfMiETqqMKERqWJFUXYwTZPnoOv1Ooaf3QqeYlILU9wf+V4Yl25FUTpUVZ2azWb5iFrX5cPlkAf9gqIoL1BKn8fniuuEz4ehhyju10dzvhLytahom6YJEWq0ULaB44iUged5/wK1DfSgodZA8vjxd8dxDlYU5ZI4jo9EBIDNE+cvzgP35zlFUb4LQWeMSMF7xnLMG4PE/Z2uqupfIMCCdRIEwS2qqt6DMd2iGQQNGihU7YxrgM0ao5KDIHidMYb795po1YTniQ4zaCQgR8p9BVyzer2ONQtGBO4XhrK94Hne6qVLl8LINgU2UKRPkvJxyREl+H3yueYGQFbWisXixZZlXS1l94Vm3TG2bf9qlLv+RALfxSuVSqalpQWiBPuJIWPJ1kqe26zX6+eiG2YTwpzBziuo80RRhJ22AoqMvNkjLOzB99u2vZvYpfU4jv+NIgVuSqPRTX4ejG+5XJ6OXT2OY1MszJqqqq/kcrnnV69ePRm6m2EYtmJNKIqyOo5jhFNceUaoM8FLfAXpBUhQEkL+hWLiWLrKEpsAphruVC6X/zCW9zcaEAiwBEGA5g30yeOBe1yGrSMZCtu2IbL7NjQX4HwURXkaHFRxvkeDa4oRHDhfTdNAbcW1RrpjzF10yWOxbRv56X3EuawSx8zTYyMdM7476dmLc8BnQcwFnUZoi30Bwr7yYmFdiJbEMXlcGwl+baDQZJrm5chny+hKdLvxjxWtwPBIH4rj+AeUUugMPJOo9Cc3HhjQaXEc766q6jsIIcdAaSyfz3PnQQxeA0Pi3+B2MsZwTZ9E04aiKE9GUYTiIX43Ggze22S+DuHivVCfQdUVoVYYhi9NmzZtr1mzZkGHccwLYmtGghDcNETHk4Ixqq7rosvnWOxOIm+1sQtwvUWfXNij+dwkZanhujf9XGlkZEFwY+4VvlOc91Cq5E1nxw+HURiHESHoTU0r+KMwFENek+E+F5CGf8QDbIJh7p/c9Jq2/o31s5LrqtGLejOQ2Bz303X9o0EQoJCXgb2M4xiziEDneyKO48fkxiwh6g2D6UWRt9zgeqNOE0URZgadRCk9Stf13eG9wusWYjo8KhJe+GuKojyFFvIoir6nKApEPVA34D0h+A+YE67rrlm2bJmkOHHKiAzTQRx+SlVV5BCQdNU8z7urWCxCsXm9eRsTHYkQ/X8Mw/ipuNjYDmVqAxVU3DDs4AcXCoUhlcHHCvEAKcjBgAo0XNvXUA8Ncl2CYM1pTKM4hsEcGd7XmP9J5P/4+SOkafRSRPJ+PV7rKL97A4xkkEcLfI68FlLEYbQ5emkk0W2E6wE+ZOJ8uDSZJLELbPT5JiGPGb9DDm40m+ZQaDwHvK7hPP4jGO3mmLh/w+UhB9dus/ODZieG7hFCTqGUvk9RlN1EgZPT9jDJRUyg5YZUTGAALxQjmnknHtIxmqYN+L6PFA8GFCpclVmw9j+E3JKYVxJms1nw9Mq2bRea6DlOWEj+1+LFi7cPw/BBVVV3axAoHiwI1Wq1z0vRic1RiUyRYqIiaRTlOSJ6ka3IG+M0SOAZBmNFbDyD0RA0Xuv1+lGapkHfAc0aO8DzRO5XisIIHjX0GwbTB6KNGUb1vGKxeAMcK+2ee+6R/LHpQgOQK+aI8auDuZBtBULoAD2712Uymd2G4mzWarVfgNsqNp7ReHUpUqQQGCoaaZTQ2xiIKE1yYgeNKCQeCSEQT7lz4cKFb2GMfYAxhgLi2wkhU6FKhe8TqljVKIpejaLoOU3T7kf0XS6XudQcKIea7GDADJgEz0lDdUrE+017dScihBFEnyymFHYI0Yck15WTnFHh03X9vK6uLt46NtrwL0WKFG8uhjKiixYtQrHoFvyIItou9Xq9RbBkXFVV11ar1VXoqZdHnEwxcAK1+If/En26vE9YyPDz8v1Q41AnEqQYA6gckBgTuY7B7iDRhwxyOWTbLiqVSlD5SUP0FCm2EiSNaEP+9FXQ7pqdRsPrBiNLkH/fkNVhTGo0ckDtmjGGavqEh9xJli9fPrlSqXwD0lSCepQsdoB6pFWr1etKpRL6p3n3zoS/OClSTEAkUwWyiCbzqw3dRk3TcIMK4xjOLgzooDqVqBxPdEgR1XhgYOAmtCaCxyoVtcU14UbTdd0/rl27do4wtBtF4UmRIsWWBemJNuZXE73wGyCpjrRe/7UoEHFjOpEhNQ6LxaJtWdbJmDcjxGwl+Jwc3/dfC4LgTGiRin/YKL5eihQptn4MchMJIYPzjcUkRHijfJRCsvVoIiHRMXWarutFOdZVnqOQL8KOhGmJEIR4anPJbaVIkWLrAbTtJKm7Twjpcrl+IajKB7QPMahqq4YwgFAYwoyaW6CviVGySeUjtKlBrDcMwzmO4/wChrZxcFaKFCm2PcCrhLGAWMXLSSVqzIgJwxB9z4My/xMFcrwvxHc1TYN0WiahIynBu6dqtdrVpVIJQidcRWeiXIMUKVJsPJIK5pDOGuycEdSk/cRHTxiCN2+XekOgFgo631dVdZcgCFAMSuZ7oQwFo7miVCpdmigGpXnNFClSEE1OgUNTPZRExKhYJoZVHSpHBUwEkY+EtFVWUZTv67q+f2NnEBoHUEGv1+s/32677c6UIxdSknuKFCkk+Ixm/M/kyZMx8Gm1YM6j7Qi8pD1XrVp1oJSr2povW8JoWpTSlaZpHpYYBzsYnouxEL+pVqszMVwM+pqba+BTihQptk4gbIX6jXLppZeuI4T8Ttch3M1H/fExp3Jca2KQ/FYHaTSvueYazJH5rmVZHwLtCCLriZPh4bnrug9EUXQKpnmOVsUlRYoU2xZkXo//SSm9U4Sm8LLkbOnTZs+enRPzrLc6rzNpNNeuXQuj+ZGhjKbnefcyxo7HTPTUaKZIkWIocIOJecb4M5PJ3OX7/vPQocP/h2EIr3P3fD5/uhhJkOzd3uIhOZcYeLVu3bo7LMs6scFowrPmnqbv+3f19fWd6DjOutRopkiRYjhITxOiuSqGvjPGrtV1nU9CghMKfU5K6XyMrBW5vq3C65RixPPnz9+hpaXlR6ZpHt9gNLlIsGilvOlvf/vbycuXL6+mRjNFihQjYdAISln6Wq2Wy2Qyj2DGDIQuYFwymQz0J8FnBDUHfMYtWtxCHiPGwlqWdaemaQegECRzmpgCiTZKMJA8zyuWSiUM9uJD08aquJ4iRYptD4PcRRgMFIBQFFFV9SIYEUVRuCIyWhF1Xcf87WNhNOXw9y0NMP6QesMxLly48CjLsn6jqup6RhOhuWmaSDms9n1/JowmvMzUaKZIkWK02CDsTsx6vjybzV5Wr9fhqSliwP2rvu8f2d3djRk7W5TnmZzi6DjO+dDUVBTFALldiHbAeyZgCvi+D+rVZxzH+Zt436hn0aRIkSJFs3wln/KH/vTe3t4fWJYlc4MK2jCjKHrS87wPLFq06LktwXgmB3shn2kYxnLTNM+Agj1jDAYR3iQ8Zl7YiuP46iiK5juO424Jx58iRYqtD00LPXJg2eWXX553Xfcuy7KOgueJ3yPMjaLoKc/zTunu7n4MxgdV+Tc7NygHMskhaY7jfJgQcpVpmnu7rhuLc4CXqVqWhfnKTzLGvmDb9g9xm9IiUIoUKTYWQ1bIE502raqqfsc0zeMg8BvHMYP4BbqMGGOfs217Jb48MbRss/ZzNxpMFIB0XS+oqnomQvHwjV5RPi8eykYiVL929erVzjXXXLPuzTrOFClSTFwMSy1KGE/MGL5a07T/xfTLKIp85A/FfOJbdF23Ozs7X5QGdDPMbpZzrAdnWy9atGiHIAjOJ4RcbJrmJNd1QZviEzqRUsCxBEFwTxAEzqJFi+5PGPdU4ShFihSbhBE5mcJ4wotkhULhdE3TrjAMY2q9XgfVMwJ53PO8lyilV+fz+Ztnz569Rh4RwniIiIgZyfj1aL1RPmReSt4l54OUy+Xdoyg6kxByjmVZO3meh7wlRJgN0zQ5pSiKogejKFruOM4KfCkKQCtWrODUqk26WilSpEiRFO0dAdyQwYDNnTt3l2w2axNCPo1QWHA9FcMwwIl8gTH2TUTujuM80uQz+eeA9tTT07Oe0YaBHcpTveKKK3K1Wu1o2EDG2EdM02yDkhNjzKeUwmDCu8TXoc/8WsbYnYJrOnjcI51gihQpUowWI3qcSSTH4dq2/W5K6aWEkJMsyzJgyABN01CIgQf4V0LILxhjfwahfo899nhJFnJGgm3bWV3X9wmC4J2KohzOGDsauplIDSCFCVcXw+OR03Rdd4BSejdj7DZCyK+kd5rmMlOkSLG5MCbDCcgOI2mgSqXSjCiKTqeUnkwpfSs8TyGCjCmZMGz4/7WMsZcJIc8QQlZRSlcTQiqMMe4mIl+K8cSMsR0ppbsSQvaglE7WdR26mQi9+Wfi8/D3MAwrlNLfxXF8t67rd8v8KpAazBQpUmxujNlwSiD3ib9LA3rppZdm2tvb3x1F0bGKoryXELI/IaQFeUd4oRLwEoeDUKHnL0H4LfiY8Cr/TghB+P+7TCbz27lz565KHgsGyq1cmRLZU6RIsfmx0YazwYAqDf3ryC1i0BuM536U0t0ZY2+hlA9/a8f0TMYYtDFVFJgIIchVeozxgXHwRl8nhDxPCPkXCPeKojzW29v7WsOgNHyH+p/gkKZIkWLbxiYbzgR4x9H06dMRxjcVARFeqoFUqOu6IKbTTCbDVq9eHQP77LOPP2vWLB6+NwPCcPxeVOnTCnmKFCn+IxhPw7meEUXI3dHRwQ0p/mEsnqEwsDwV0NvbywSVCP+bGssUKVL8x/H/AfqL0lg0+FCzAAAAAElFTkSuQmCC" alt="Jasmine 迦">
+</footer>
+
+<script>{for(const t of document.querySelectorAll("table.stack")){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||"")}}</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音樂課自助站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday lookup tool for students: calm, clear, quick to scan
+   IDEA a printed recorder fingering chart: staff on top, a little fingering column under every note
+   PICTURE the full staff with all alto recorder notes and their mini fingerings, plus one big recorder for the chosen note
+   COLOUR white paper, deep ink, seven fixed rainbow colours for the seven note names, warm wood for the recorder
+   TYPE LXGW WenKai TC for names and titles + Noto Sans TC for text and English
+   LAYOUT title and two controls, chart full width, then big recorder beside the facts; phone stacks with the chart scrolling sideways */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14171e);--ink:light-dark(#1c2230,#e9ebf1);--soft:light-dark(#5b6272,#a6adbd);
+--paper:light-dark(#ffffff,#1b1f28);--line:light-dark(#d9dce3,#323846);--staff:light-dark(#2a3040,#c9ceda);--chip:light-dark(#f3f4f7,#232835);
+--wood:light-dark(#e9c79a,#b98d5c);--wood2:light-dark(#d4a971,#8f6a42);--hole:light-dark(#1c2230,#0d0f14);--open:light-dark(#fffaf2,#f5efe4);--dimnum:#c6cad3;
+--c0:light-dark(#e5383b,#ff6b6e);--c1:light-dark(#ef7d1a,#ff9f4d);--c2:light-dark(#d4a000,#f2c53d);--c3:light-dark(#2e9e4f,#4cc46f);
+--c4:light-dark(#2477d1,#5aa2f0);--c5:light-dark(#6247c7,#9a86f2);--c6:light-dark(#c93d8e,#ef6ab4);
+--disp:"LXGW WenKai TC","Kaiti TC","DFKai-SB","BiauKai",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4.6vw,46px)/1.1 var(--disp);letter-spacing:.02em;margin:0;text-wrap:balance}
+.en{font:500 clamp(15px,1.8vw,18px)/1.3 var(--sans);color:var(--soft);margin:4px 0 8px;letter-spacing:.01em}
+.lead{color:var(--soft);margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:16px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp>span{font-size:14px;color:var(--soft)}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:4px;flex-wrap:wrap}
+.seg button,.tog{font:500 15px/1 var(--sans);color:var(--ink);background:none;border:0;border-radius:9px;padding:0 13px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:700}
+.tog{background:var(--chip);border-radius:12px;display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.tog i{width:34px;height:20px;border-radius:10px;background:#b9bdc7;position:relative;transition:background .2s}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-pressed=true] i{background:linear-gradient(90deg,var(--c0),var(--c2),var(--c3),var(--c4),var(--c6))}
+.tog[aria-pressed=true] i::after{left:17px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:8px 4px 10px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#chartBox{min-width:660px}
+#chart{display:block;width:100%}
+#chart .col{cursor:pointer;outline:none}
+#chart .col:focus-visible .hit{stroke:var(--c4);stroke-width:3}
+.nm{font-family:var(--disp);font-weight:700}
+.ph{display:none}@media(max-width:700px){.ph{display:inline}}
+.hint{font-size:14px;color:var(--soft);margin:8px 4px 0}
+.detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:22px;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+#big{display:block;width:230px;height:420px}
+.head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.dot{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 34px/1 var(--disp);flex:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.head h2{font:700 clamp(30px,4vw,40px)/1.1 var(--disp);margin:0}
+.head p{margin:2px 0 0;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid var(--line)}
+.facts div{padding:12px 4px;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--soft)}
+.facts dd{margin:2px 0 0;font:700 24px/1.3 var(--disp)}
+.facts .wide{grid-column:1/-1}
+#fNum{font:700 46px/1.15 var(--sans)}
+.jp{position:relative;display:inline-block}
+.jp i{position:absolute;left:50%;width:.15em;height:.15em;margin-left:-.075em;border-radius:50%;background:currentColor}
+.jp .lo{bottom:-.1em}.jp .hi{top:-.12em}
+#fCode{font:700 30px/1.3 var(--sans);letter-spacing:.06em}
+.facts dd small{display:block;font:400 14px/1.3 var(--sans);color:var(--soft)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.nav button{flex:1 1 auto;font:500 15px/1.2 var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;min-height:48px;padding:0 16px;cursor:pointer}
+.nav button.play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin-top:14px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:18px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font:700 18px/1.4 var(--disp);min-height:44px;display:flex;align-items:center}
+details ul{margin:6px 0 0;padding-left:1.2em;max-width:60em}
+details li{margin-bottom:6px}
+footer{font-size:13px;color:var(--soft);padding:10px max(5vw,16px) 28px}
+#measure{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden}
+@media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr);justify-items:center}.detail>div{width:100%}#big{width:200px;height:370px}}
+@media(max-width:420px){.dot{width:76px;height:76px;font-size:28px}.facts dd{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{font:700 19px/1 var(--disp);background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);padding:12px 16px;min-height:52px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--c4)}
+.tabs .share{margin:4px 0 6px auto;color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:44px;font:700 16px/1 var(--sans);background:var(--paper)}
+.qrOv{position:fixed;inset:0;background:rgba(10,12,18,.72);display:grid;place-items:center;z-index:50;padding:16px}
+.qrBox{background:#fff;color:#1c2230;border-radius:24px;padding:26px 24px 20px;text-align:center;width:min(580px,100%);position:relative;display:grid;gap:12px;justify-items:center}
+.qrBox h2{font:700 clamp(22px,3vw,30px)/1.2 var(--disp);margin:0}
+#qrSvg{width:min(440px,74vw,60vh);height:auto;aspect-ratio:1;display:block}
+.qrUrl{margin:0;font-size:14px;color:#5b6272;overflow-wrap:anywhere}
+.qrX{position:absolute;top:6px;right:6px;width:48px;height:48px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:#1c2230}
+#qrCopy{background:#f3f4f7;color:#1c2230}
+.met{max-width:820px;margin:0 auto;display:grid;gap:22px;justify-items:center;text-align:center;padding:12px 0 6px}
+.beats{display:flex;gap:clamp(10px,3vw,22px);justify-content:center;flex-wrap:wrap;min-height:clamp(56px,13vw,96px)}
+.beat{width:clamp(56px,13vw,96px);aspect-ratio:1;border-radius:50%;background:var(--chip);border:3px solid var(--line);display:grid;place-items:center;font:700 clamp(22px,4vw,34px)/1 var(--disp);color:var(--soft);transition:transform .08s,background .08s}
+.beat.on{background:var(--c4);border-color:var(--c4);color:#fff;transform:scale(1.1)}
+.beat.on.first{background:var(--c0);border-color:var(--c0)}
+.bpmRow{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.bpm{min-width:190px;display:grid}
+#bpm{font:700 clamp(68px,13vw,110px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.bpm span{font-size:14px;color:var(--soft)}
+.bpm em{font:700 19px/1.4 var(--disp);font-style:normal;color:var(--c4)}
+.adj{width:60px;height:60px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 18px/1 var(--sans);cursor:pointer}
+#bpmR{width:min(580px,100%);accent-color:var(--c4);height:36px}
+.go{font:700 26px/1 var(--disp);min-height:76px;width:min(340px,100%);border-radius:38px;border:0;background:var(--c3);color:#fff;cursor:pointer}
+.go.on{background:var(--c0)}
+.row2{display:flex;gap:14px 24px;flex-wrap:wrap;justify-content:center;align-items:center}
+.metHint{font-size:14px;color:var(--soft);max-width:38em;margin:0}
+.sig{display:block;height:26px;width:auto;opacity:.75;margin:16px 0 0 auto}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<h1>音樂課自助站</h1>
+<p class="en">Music Class Practice Station</p>
+<p class="lead" id="lead">點譜上的任何一個音，就能聽到聲音，看到它的指法、唱名、音名和位置。Tap any note to see how to play it.</p>
+<nav class="tabs" role="tablist"><button role="tab" data-t="fing">中音直笛指法 Fingering</button><button role="tab" data-t="metro">節拍器 Metronome</button><button class="share" id="shareBtn">分享 QR</button></nav>
+<div class="bar" id="bar">
+<div class="grp"><span>顯示 Show</span><div class="seg" id="modeSeg"><button data-v="all">唱名＋簡譜</button><button data-v="sol">唱名 Do Re Mi</button><button data-v="num">簡譜 1 2 3</button></div></div>
+<div class="grp"><span>記譜 Notation</span><div class="seg" id="octSeg"><button data-v="book">課本譜（高八度）</button><button data-v="low">低八度</button></div></div>
+<button class="tog" id="colorTog"><i></i>彩色 Colour</button>
+</div>
+</div>
+</header>
+<main class="band" style="padding-top:0">
+<div class="wrap">
+<div id="tFing">
+<div class="sheet scroll"><div id="chartBox"><svg id="chart" role="group" aria-label="五線譜與中音直笛指法對照 Staff and fingering chart"></svg></div></div>
+<p class="hint">● 按住 Closed　○ 放開 Open　◐ 拇指孔留一點縫 Half-hole<br><b>課本譜</b>：直笛譜通常高一個八度記譜，比較好讀，課本和樂譜大多這樣寫。<b>低八度</b>：同一個音往下寫一個八度。兩種寫法的指法和聲音完全一樣，只是在譜上的位置不同。<span class="ph">手機上可以左右滑動看全部的音。</span></p>
+
+<section class="detail" aria-live="polite">
+<svg id="big" aria-label="指法圖 Fingering"></svg>
+<div>
+<div class="head"><div class="dot" id="dDot"></div><div><h2 id="dName"></h2><p id="dSub"></p></div></div>
+<dl class="facts">
+<div class="wide"><dt>指法 Fingering（按住的孔 holes closed）</dt><dd id="fCode"></dd></div>
+<div><dt>唱名 Solfège</dt><dd id="fSol"></dd></div>
+<div><dt>簡譜 Number</dt><dd id="fNum"></dd></div>
+<div><dt>位置 Position</dt><dd id="fPos"></dd></div>
+</dl>
+<div class="nav"><button id="prev">‹ 低一個音 Lower</button><button class="play" id="again">再聽一次 Play</button><button id="next">高一個音 Higher ›</button></div>
+<div class="legend">
+<span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--hole)"/><text x="9" y="12.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text></svg>按住 Closed</span>
+<span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="var(--open)" stroke="var(--hole)" stroke-width="1.6"/></svg>放開 Open</span>
+<span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="var(--open)" stroke="var(--hole)" stroke-width="1.6"/><path d="M9 2a7 7 0 0 0 0 14z" fill="var(--hole)"/></svg>留縫 Half (pinch)</span>
+</div>
+</div>
+</section>
+
+<details>
+<summary>怎麼看指法圖 How to read the chart</summary>
+<ul>
+<li><strong>0 號是背面的拇指孔</strong>（左手拇指），1、2、3 是左手食指、中指、無名指，4、5、6、7 是右手食指到小指。<br>Hole 0 is the thumb hole on the back. Holes 1–3: left hand. Holes 4–7: right hand.</li>
+<li><strong>左手在上，右手在下。</strong>Left hand on top, right hand below.</li>
+<li><strong>◐ 半孔：</strong>用拇指指甲輕輕頂開一點縫，高音區（La 以上）才會用到。Half-hole: bend the thumb to leave a small gap at the top of the hole for the high notes.</li>
+<li><strong>數字指法：</strong>寫出要按住的孔，例如 Do 是 0 1 2 3；Ø 表示拇指孔留一點縫。Fingering numbers list the holes you cover; Ø means half-hole thumb.</li>
+<li><strong>6、7 是雙孔</strong>，本表的音都是兩個小孔一起按或一起放，所以圖上畫成一個孔。Holes 6 and 7 are double holes; here both halves are always covered together, so each is drawn as one hole.</li>
+<li><strong>課本譜／低八度：</strong>用上方的「記譜」切換。看課本時選「課本譜」，譜上的位置就會跟課本一樣，例如最低的 Fa 在第一間。Switch to match the notation in your book; fingering stays the same.</li>
+<li>本表使用巴洛克式（英式）指法，不含升降記號。Baroque (English) fingering, natural notes only.</li>
+</ul>
+</details>
+</div>
+<section id="tMetro" hidden>
+<div class="met">
+<div class="beats" id="beats" aria-hidden="true"></div>
+<div class="bpmRow">
+<button class="adj" data-d="-5" aria-label="慢 5">−5</button><button class="adj" data-d="-1" aria-label="慢 1">−1</button>
+<div class="bpm"><output id="bpm">80</output><span>每分鐘拍數 BPM</span><em id="tName"></em></div>
+<button class="adj" data-d="1" aria-label="快 1">+1</button><button class="adj" data-d="5" aria-label="快 5">+5</button>
+</div>
+<input type="range" id="bpmR" min="40" max="208" value="80" aria-label="速度 Tempo">
+<button class="go" id="go">開始 Start</button>
+<div class="row2">
+<div class="grp"><span>拍號 Meter</span><div class="seg" id="meterSeg"><button data-v="2">2/4</button><button data-v="3">3/4</button><button data-v="4">4/4</button><button data-v="6">6/8</button><button data-v="1">不分拍</button></div></div>
+<div class="grp"><span>常用 Presets</span><div class="seg" id="preSeg"><button data-v="60">60</button><button data-v="72">72</button><button data-v="80">80</button><button data-v="92">92</button><button data-v="100">100</button><button data-v="120">120</button></div></div>
+<button class="tog" id="tap">點拍子測速度 Tap</button>
+</div>
+<p class="metHint">第一拍是紅色、聲音比較高。「點拍子」：跟著音樂連點 4 下以上，就會算出速度。沒有聲音的話，請打開平板的音量並關掉靜音模式。<br>Beat 1 is red and higher. Tap 4+ times to set the tempo.</p>
+</div>
+</section>
+</div>
+</main>
+<div class="qrOv" id="qrOv" hidden role="dialog" aria-modal="true" aria-label="分享 QR code"><div class="qrBox"><button class="qrX" id="qrX" aria-label="關閉 Close">×</button><h2>掃描打開音樂課自助站</h2><svg id="qrSvg" role="img" aria-label="QR code"></svg><p class="qrUrl">jiayeah5.github.io/pdf/music/</p><button class="tog" id="qrCopy">複製連結 Copy link</button></div></div>
+<footer><div class="wrap">每個音名固定一個顏色：Do 紅、Re 橘、Mi 黃、Fa 綠、Sol 藍、La 紫、Si 粉紅。<svg class="sig" viewBox="-5.6 -50.4 239.4 75.3" aria-label="Jasmine 迦" role="img"><path fill="#8a847c" d="M16.62 22.919999999999998Q10.92 22.919999999999998 6.33 21.0Q1.74 19.08 -0.9299999999999998 15.419999999999998Q-3.5999999999999996 11.76 -3.5999999999999996 6.6Q-3.5999999999999996 1.7999999999999998 -1.7399999999999998 -1.29Q0.12 -4.38 2.34 -5.9399999999999995Q3.5999999999999996 -6.84 4.68 -7.23Q5.76 -7.62 6.12 -7.62Q6.4799999999999995 -7.62 6.4799999999999995 -7.319999999999999Q6.4799999999999995 -7.02 6.18 -6.84Q3.06 -4.9799999999999995 1.4100000000000001 -1.5599999999999998Q-0.24 1.8599999999999999 -0.24 5.9399999999999995Q-0.24 10.62 1.92 14.07Q4.08 17.52 7.92 19.38Q11.76 21.24 16.8 21.24Q25.32 21.24 33.06 14.52Q40.8 7.8 48.0 -4.2Q50.699999999999996 -8.82 53.099999999999994 -13.74Q55.5 -18.66 57.66 -23.46Q59.82 -28.14 61.769999999999996 -31.89Q63.72 -35.64 65.19 -38.22Q66.66 -40.8 67.32 -41.82Q52.14 -39.78 43.83 -35.34Q35.519999999999996 -30.9 35.519999999999996 -23.939999999999998Q35.519999999999996 -20.34 37.379999999999995 -18.57Q39.24 -16.8 41.64 -16.8Q43.98 -16.8 46.349999999999994 -18.3Q48.72 -19.8 50.31 -22.47Q51.9 -25.14 51.9 -28.68Q51.9 -30.419999999999998 50.82 -31.5Q50.82 -32.1 51.419999999999995 -32.1Q52.14 -32.1 52.71 -31.02Q53.28 -29.939999999999998 53.28 -28.32Q53.28 -24.3 51.39 -21.39Q49.5 -18.48 46.59 -16.92Q43.68 -15.36 40.62 -15.36Q38.28 -15.36 36.18 -16.38Q34.08 -17.4 32.73 -19.5Q31.38 -21.599999999999998 31.38 -24.72Q31.38 -28.799999999999997 34.11 -31.83Q36.839999999999996 -34.86 41.78999999999999 -37.019999999999996Q46.739999999999995 -39.18 53.489999999999995 -40.739999999999995Q60.239999999999995 -42.3 68.34 -43.44Q70.02 -45.78 71.43 -47.1Q72.84 -48.42 74.52 -48.42Q75.48 -48.42 76.05 -47.94Q76.61999999999999 -47.46 76.61999999999999 -46.5Q76.61999999999999 -45.12 75.47999999999999 -44.25Q74.34 -43.379999999999995 72.6 -42.87Q70.86 -42.36 69.12 -42.059999999999995Q66.89999999999999 -38.22 65.25 -34.17Q63.599999999999994 -30.119999999999997 62.19 -25.89Q60.78 -21.66 59.19 -17.25Q57.599999999999994 -12.84 55.44 -8.219999999999999Q50.94 1.3199999999999998 45.06 8.309999999999999Q39.18 15.299999999999999 32.04 19.11Q24.9 22.919999999999998 16.62 22.919999999999998ZM70.2 -43.559999999999995Q72.66 -43.98 73.5 -44.61Q74.34 -45.239999999999995 74.34 -45.78Q74.34 -46.5 73.61999999999999 -46.5Q72.96 -46.5 72.03 -45.51Q71.1 -44.519999999999996 70.2 -43.559999999999995Z M74.88 0.18Q73.5 0.18 72.45 -0.6Q71.4 -1.38 71.4 -3.78Q71.4 -4.8 71.55000000000001 -5.699999999999999Q71.7 -6.6 71.94 -7.62Q71.4 -6.72 70.44 -5.4Q69.48 -4.08 68.31 -2.8200000000000003Q67.14 -1.56 65.91 -0.72Q64.68 0.12 63.6 0.12Q62.04 0.12 61.08 -1.2899999999999998Q60.12 -2.6999999999999997 60.12 -4.9799999999999995Q60.12 -7.4399999999999995 61.26 -10.26Q62.4 -13.08 64.38 -15.66Q66.36 -18.24 68.94 -19.86Q71.52 -21.48 74.34 -21.48Q75.72 -21.48 76.97999999999999 -21.03Q78.24 -20.58 79.2 -19.56Q79.62 -19.14 79.62 -18.599999999999998Q79.62 -18.24 79.32 -18.0Q79.02 -17.759999999999998 78.53999999999999 -17.88Q77.88 -19.98 75.72 -19.98Q74.7 -19.98 73.38 -19.32Q71.76 -18.48 69.93 -16.65Q68.1 -14.82 66.50999999999999 -12.51Q64.92 -10.2 63.900000000000006 -7.859999999999999Q62.88 -5.52 62.88 -3.5999999999999996Q62.88 -1.6199999999999999 64.38 -1.6199999999999999Q65.7 -1.6199999999999999 67.11 -2.88Q68.52 -4.14 69.81 -6.029999999999999Q71.1 -7.92 72.18 -9.78Q73.26 -11.639999999999999 73.86 -12.78Q74.75999999999999 -14.399999999999999 75.53999999999999 -15.479999999999999Q76.32 -16.56 77.75999999999999 -16.56Q78.42 -16.56 79.08 -16.38Q79.74 -16.2 80.46000000000001 -16.32Q78.66 -14.52 77.31 -12.059999999999999Q75.96000000000001 -9.6 75.24000000000001 -7.2299999999999995Q74.52 -4.859999999999999 74.52 -3.2399999999999998Q74.52 -1.44 75.72 -1.44Q76.68 -1.44 77.79 -2.5199999999999996Q78.9 -3.5999999999999996 79.95 -5.25Q81.0 -6.8999999999999995 81.9 -8.61Q82.8 -10.32 83.34 -11.58Q83.64 -11.58 83.85 -11.52Q84.06 -11.459999999999999 84.06 -11.04Q84.0 -10.799999999999999 83.85 -10.53Q83.7 -10.26 83.4 -9.6Q82.92 -8.64 82.08 -7.02Q81.24 -5.3999999999999995 80.1 -3.75Q78.96000000000001 -2.1 77.64 -0.9600000000000001Q76.32 0.18 74.88 0.18Z M84.6 0.24Q82.14 0.24 80.61 -1.29Q79.08 -2.82 79.08 -4.5Q79.08 -5.88 79.77 -7.049999999999999Q80.46 -8.219999999999999 81.6 -8.219999999999999L81.66 -8.34Q82.97999999999999 -10.74 84.21 -13.23Q85.44 -15.719999999999999 86.94 -18.54Q88.2 -20.88 89.67 -22.38Q91.14 -23.88 93.12 -23.88Q93.6 -23.88 94.44 -23.67Q95.28 -23.46 95.28 -22.8Q95.28 -22.32 94.74 -22.32Q94.32 -22.32 93.81 -22.560000000000002Q93.3 -22.8 93.0 -22.8Q91.86 -22.8 91.08 -21.48Q90.3 -20.16 90.3 -18.66Q90.3 -17.04 90.84 -15.75Q91.38 -14.459999999999999 92.1 -13.259999999999998Q92.82 -12.059999999999999 93.35999999999999 -10.829999999999998Q93.89999999999999 -9.6 93.89999999999999 -8.16Q93.89999999999999 -5.279999999999999 92.78999999999999 -3.51Q91.67999999999999 -1.74 89.88 -0.84H89.94Q93.12 -0.84 95.19 -3.8099999999999996Q97.25999999999999 -6.779999999999999 99.3 -11.58Q100.02 -11.58 100.02 -11.04Q98.88 -8.34 97.5 -5.76Q96.12 -3.1799999999999997 94.25999999999999 -1.4999999999999998Q92.39999999999999 0.18 89.7 0.18Q88.56 0.18 87.6 -0.06Q86.22 0.24 84.6 0.24ZM83.7 -6.12Q83.7 -4.68 84.36 -3.36Q85.02 -2.04 86.75999999999999 -1.38Q88.32 -2.28 89.19 -4.17Q90.06 -6.06 90.06 -8.1Q90.06 -9.78 89.7 -11.52Q89.34 -13.26 88.95 -14.940000000000001Q88.56 -16.62 88.56 -17.939999999999998Q88.56 -18.36 88.59 -18.689999999999998Q88.62 -19.02 88.67999999999999 -19.32Q87.6 -17.7 86.49 -15.54Q85.38 -13.379999999999999 84.36 -11.399999999999999Q83.34 -9.42 82.5 -8.16Q83.7 -7.9799999999999995 83.7 -6.12ZM81.72 -3.12Q81.72 -2.16 82.38 -1.44Q83.03999999999999 -0.72 84.36 -0.72Q84.96 -0.72 85.5 -0.84Q84.24 -1.6199999999999999 83.49 -2.82Q82.74 -4.02 82.74 -5.58Q82.2 -4.9799999999999995 81.96000000000001 -4.35Q81.72 -3.7199999999999998 81.72 -3.12Z M93.53999999999999 0.3Q95.75999999999999 -3.96 97.74 -8.25Q99.72 -12.54 101.75999999999999 -16.38Q102.96 -18.54 103.77 -19.409999999999997Q104.58 -20.279999999999998 105.96 -20.279999999999998Q106.44 -20.279999999999998 106.97999999999999 -20.13Q107.52 -19.98 108.05999999999999 -19.98Q108.41999999999999 -19.98 108.6 -20.04Q107.75999999999999 -19.56 106.44 -17.669999999999998Q105.11999999999999 -15.78 103.74 -13.32Q102.36 -10.86 101.27999999999999 -8.7Q102.41999999999999 -10.08 103.64999999999999 -11.46Q104.88 -12.84 106.38 -14.1Q107.69999999999999 -15.24 109.16999999999999 -16.59Q110.63999999999999 -17.939999999999998 112.07999999999998 -18.9Q113.52 -19.86 114.6 -19.86Q115.02 -19.86 115.13999999999999 -19.8Q116.28 -19.32 116.28 -18.24Q116.28 -17.88 115.97999999999999 -17.16Q115.19999999999999 -15.12 113.97 -12.989999999999998Q112.74 -10.86 111.66 -8.7Q112.55999999999999 -9.78 113.91 -11.34Q115.25999999999999 -12.9 116.63999999999999 -14.1Q117.96 -15.299999999999999 120.0 -16.619999999999997Q122.03999999999999 -17.939999999999998 124.02 -18.9Q126.0 -19.86 127.19999999999999 -19.86Q127.61999999999999 -19.86 127.8 -19.8Q127.8 -19.8 127.13999999999999 -18.630000000000003Q126.47999999999999 -17.46 125.49 -15.57Q124.5 -13.68 123.47999999999999 -11.55Q122.46 -9.42 121.64999999999999 -7.47Q120.83999999999999 -5.52 120.6 -4.2Q120.41999999999999 -3.42 120.41999999999999 -2.76Q120.41999999999999 -1.7999999999999998 120.77999999999999 -1.5Q121.13999999999999 -1.2 121.55999999999999 -1.2Q122.75999999999999 -1.2 123.92999999999999 -2.2199999999999998Q125.1 -3.2399999999999998 126.24 -4.83Q127.38 -6.42 128.31 -8.219999999999999Q129.24 -10.02 129.89999999999998 -11.58Q130.62 -11.58 130.62 -11.04Q129.95999999999998 -9.42 128.96999999999997 -7.47Q127.97999999999999 -5.52 126.72 -3.78Q125.46 -2.04 123.96 -0.9Q122.46 0.24 120.72 0.24Q119.46 0.24 118.35 -0.6Q117.24 -1.44 117.24 -3.7199999999999998Q117.24 -6.18 118.41 -8.64Q119.57999999999998 -11.1 120.83999999999999 -13.139999999999999Q121.44 -14.16 121.44 -14.76Q121.44 -15.479999999999999 120.72 -15.479999999999999Q120.11999999999999 -15.479999999999999 119.07 -14.879999999999999Q118.02 -14.28 116.46 -12.78Q115.5 -11.879999999999999 114.21 -10.29Q112.91999999999999 -8.7 111.6 -6.84Q110.27999999999999 -4.9799999999999995 109.32 -3.1799999999999997Q108.35999999999999 -1.38 108.05999999999999 0.0Q107.16 0.0 106.62 -0.75Q106.08 -1.5 106.08 -2.52Q106.08 -2.6999999999999997 106.08 -2.88Q106.08 -3.06 106.13999999999999 -3.3Q106.44 -5.16 107.1 -6.449999999999999Q107.75999999999999 -7.739999999999999 108.6 -9.48Q109.02 -10.26 109.56 -11.309999999999999Q110.1 -12.36 110.52 -13.35Q110.94 -14.34 110.94 -15.0Q110.94 -15.6 110.46 -15.6Q109.91999999999999 -15.6 109.04999999999998 -15.059999999999999Q108.17999999999999 -14.52 107.39999999999999 -13.829999999999998Q106.61999999999999 -13.139999999999999 106.19999999999999 -12.78Q104.69999999999999 -11.34 102.57 -8.64Q100.44 -5.9399999999999995 97.91999999999999 -0.96Q97.55999999999999 -0.3 97.07999999999998 -0.15Q96.6 0.0 95.58 0.0Q94.91999999999999 0.0 94.47 0.03Q94.02 0.06 93.53999999999999 0.3Z M131.57999999999998 0.0Q129.35999999999999 0.0 128.45999999999998 -1.29Q127.55999999999999 -2.58 127.55999999999999 -4.26Q127.55999999999999 -5.16 127.76999999999998 -6.09Q127.97999999999999 -7.02 128.27999999999997 -7.8L132.29999999999998 -18.06Q132.48 -18.54 132.48 -18.9Q132.48 -19.5 132.18 -19.95Q131.88 -20.4 131.76 -20.58L135.05999999999997 -20.7Q135.95999999999998 -20.759999999999998 136.34999999999997 -20.49Q136.73999999999998 -20.22 136.73999999999998 -19.86Q136.73999999999998 -19.5 136.32 -18.54Q135.71999999999997 -17.099999999999998 134.7 -14.939999999999998Q133.67999999999998 -12.78 132.69 -10.5Q131.7 -8.219999999999999 131.01 -6.239999999999999Q130.32 -4.26 130.32 -3.1799999999999997Q130.32 -2.4 130.70999999999998 -1.8599999999999999Q131.1 -1.3199999999999998 132.05999999999997 -1.3199999999999998Q133.32 -1.3199999999999998 134.54999999999998 -2.3099999999999996Q135.77999999999997 -3.3 136.85999999999999 -4.859999999999999Q137.94 -6.42 138.87 -8.219999999999999Q139.79999999999998 -10.02 140.45999999999998 -11.58Q141.17999999999998 -11.58 141.17999999999998 -11.04Q140.57999999999998 -9.54 139.62 -7.619999999999999Q138.66 -5.7 137.43 -3.99Q136.2 -2.28 134.73 -1.14Q133.26 0.0 131.57999999999998 0.0ZM136.92 -24.419999999999998Q136.14 -24.419999999999998 135.57 -25.019999999999996Q134.99999999999997 -25.619999999999997 134.99999999999997 -26.459999999999997Q134.99999999999997 -27.48 135.83999999999997 -28.29Q136.67999999999998 -29.099999999999998 137.7 -29.099999999999998Q138.54 -29.099999999999998 139.14 -28.56Q139.73999999999998 -28.02 139.73999999999998 -27.18Q139.73999999999998 -26.099999999999998 138.89999999999998 -25.259999999999998Q138.05999999999997 -24.419999999999998 136.92 -24.419999999999998Z M134.7 0.48Q136.85999999999999 -3.9 138.83999999999997 -8.19Q140.82 -12.48 142.92 -16.38Q144.11999999999998 -18.54 144.95999999999998 -19.409999999999997Q145.79999999999998 -20.279999999999998 147.17999999999998 -20.279999999999998Q147.66 -20.279999999999998 148.2 -20.13Q148.73999999999998 -19.98 149.27999999999997 -19.98Q149.64 -19.98 149.82 -20.04Q148.98 -19.56 147.63 -17.669999999999998Q146.27999999999997 -15.78 144.89999999999998 -13.32Q143.51999999999998 -10.86 142.44 -8.7Q143.57999999999998 -10.08 144.83999999999997 -11.46Q146.1 -12.84 147.6 -14.1Q149.04 -15.36 151.05 -16.71Q153.06 -18.06 154.98 -18.96Q156.89999999999998 -19.86 158.04 -19.86Q158.45999999999998 -19.86 158.64 -19.8Q158.64 -19.8 157.98 -18.630000000000003Q157.32 -17.46 156.32999999999998 -15.57Q155.33999999999997 -13.68 154.32 -11.55Q153.29999999999998 -9.42 152.48999999999998 -7.47Q151.67999999999998 -5.52 151.44 -4.2Q151.26 -3.42 151.26 -2.76Q151.26 -1.7999999999999998 151.62 -1.5Q151.98 -1.2 152.39999999999998 -1.2Q153.54 -1.2 154.74 -2.2199999999999998Q155.94 -3.2399999999999998 157.05 -4.83Q158.16 -6.42 159.12 -8.219999999999999Q160.07999999999998 -10.02 160.73999999999998 -11.58Q161.45999999999998 -11.58 161.45999999999998 -11.04Q160.79999999999998 -9.42 159.81 -7.47Q158.82 -5.52 157.58999999999997 -3.78Q156.35999999999999 -2.04 154.85999999999999 -0.9Q153.35999999999999 0.24 151.61999999999998 0.24Q150.42 0.24 149.13 -0.6Q147.83999999999997 -1.44 147.83999999999997 -3.7199999999999998Q147.83999999999997 -4.38 147.95999999999998 -5.13Q148.07999999999998 -5.88 148.38 -6.779999999999999Q148.85999999999999 -7.9799999999999995 149.51999999999998 -9.36Q150.17999999999998 -10.74 151.67999999999998 -13.139999999999999Q152.1 -13.799999999999999 152.19 -14.16Q152.27999999999997 -14.52 152.27999999999997 -14.76Q152.27999999999997 -15.479999999999999 151.61999999999998 -15.479999999999999Q151.07999999999998 -15.479999999999999 150.02999999999997 -14.879999999999999Q148.98 -14.28 147.42 -12.78Q145.92 -11.34 143.84999999999997 -8.7Q141.77999999999997 -6.06 139.07999999999998 -0.8999999999999999Q138.66 -0.12 138.14999999999998 -0.06Q137.64 0.0 136.73999999999998 0.06Q136.14 0.12 135.59999999999997 0.15Q135.05999999999997 0.18 134.7 0.48Z M165.06 0.24Q162.83999999999997 0.24 161.07 -1.1999999999999997Q159.29999999999998 -2.6399999999999997 159.29999999999998 -5.58Q159.29999999999998 -8.04 160.40999999999997 -10.799999999999999Q161.51999999999998 -13.559999999999999 163.34999999999997 -15.989999999999998Q165.17999999999998 -18.419999999999998 167.42999999999998 -19.95Q169.67999999999998 -21.48 171.95999999999998 -21.48Q173.1 -21.48 174.18 -20.82Q175.26 -20.16 175.26 -18.54Q175.26 -17.04 174.12 -15.239999999999998Q172.98 -13.44 170.88 -11.879999999999999Q169.98 -11.219999999999999 168.6 -10.62Q167.22 -10.02 165.83999999999997 -9.629999999999999Q164.45999999999998 -9.24 163.56 -9.24Q163.26 -8.52 162.99 -7.32Q162.72 -6.12 162.72 -4.859999999999999Q162.72 -3.36 163.32 -2.16Q163.92 -0.96 165.54 -0.96Q167.51999999999998 -0.96 169.23 -2.0999999999999996Q170.94 -3.2399999999999998 172.29 -4.9799999999999995Q173.64 -6.72 174.6 -8.52Q175.56 -10.32 176.1 -11.58Q176.82 -11.58 176.82 -11.04Q176.04 -9.36 175.05 -7.379999999999999Q174.06 -5.3999999999999995 172.70999999999998 -3.6899999999999995Q171.35999999999999 -1.98 169.46999999999997 -0.87Q167.57999999999998 0.24 165.06 0.24ZM163.98 -10.32Q164.82 -10.32 166.8 -10.95Q168.78 -11.58 170.39999999999998 -12.959999999999999Q171.95999999999998 -14.34 172.79999999999998 -15.99Q173.64 -17.64 173.64 -18.779999999999998Q173.64 -20.099999999999998 172.67999999999998 -20.099999999999998Q171.95999999999998 -20.099999999999998 170.7 -19.14Q169.44 -18.18 167.57999999999998 -15.899999999999999Q166.44 -14.459999999999999 165.42 -12.78Q164.39999999999998 -11.1 163.98 -10.32Z M195.11 -0.9Q202.76 -2.5500000000000003 208.51 -1.2000000000000002Q211.01 -0.65 211.185 -0.5Q211.36 -0.35000000000000003 214.66 0.15000000000000002Q222.86 1.3 223.61 1.8Q224.11 2.1 227.335 1.9500000000000002Q230.56 1.8 231.185 2.225Q231.81 2.6500000000000004 231.81 2.85Q231.81 3.3000000000000003 231.185 3.8500000000000005Q230.56 4.4 230.01 4.45Q229.21 4.7 228.61 4.800000000000001Q223.91 5.800000000000001 220.76 4.7Q211.81 1.4500000000000002 208.435 0.6250000000000001Q205.06 -0.2 201.76 -0.1Q198.96 0.05 196.81 0.8500000000000001Q194.51 1.6 192.08499999999998 1.7750000000000001Q189.66 1.9500000000000002 188.46 1.4500000000000002Q187.36 0.9500000000000001 186.96 0.4Q186.51 -0.1 186.26 -1.1Q186.01 -2.1 186.31 -2.375Q186.61 -2.6500000000000004 186.985 -2.3000000000000003Q187.36 -1.9500000000000002 188.085 -1.7750000000000001Q188.81 -1.6 189.51 -0.875Q190.21 -0.15000000000000002 190.735 -0.15000000000000002Q191.26 -0.15000000000000002 195.11 -0.9ZM187.66 -33.9Q187.86 -33.9 189.96 -32.8Q192.06 -31.700000000000003 192.31 -31.5Q192.66 -31.150000000000002 192.20999999999998 -30.675000000000004Q191.76 -30.200000000000003 191.76 -30.025000000000002Q191.76 -29.85 190.26 -28.05Q188.76 -26.25 188.76 -25.75Q188.76 -24.700000000000003 187.91 -25.85Q187.51 -26.400000000000002 187.16 -27.25Q186.86 -28.0 186.835 -28.575000000000003Q186.81 -29.150000000000002 187.01 -30.650000000000002Q187.31 -33.050000000000004 187.435 -33.475Q187.56 -33.9 187.66 -33.9ZM212.96 -35.0Q214.11 -34.75 214.96 -33.45Q215.51 -32.7 215.58499999999998 -32.425Q215.66 -32.15 215.36 -32.0Q214.96 -31.650000000000002 214.96 -31.450000000000003Q214.96 -31.0 214.435 -30.275Q213.91 -29.55 213.31 -29.200000000000003Q212.91 -28.900000000000002 212.11 -27.725Q211.31 -26.55 211.21 -26.05Q211.16 -25.900000000000002 212.76 -25.75Q215.31 -25.55 216.31 -24.65Q217.31 -23.75 216.46 -22.400000000000002Q215.86 -21.450000000000003 216.36 -21.1Q216.46 -21.0 216.71 -21.150000000000002Q216.96 -21.3 218.06 -20.275Q219.16 -19.25 220.06 -19.25Q220.81 -19.25 222.61 -19.875Q224.41 -20.5 225.11 -21.025Q225.81 -21.55 226.36 -21.55Q226.91 -21.55 227.21 -22.0Q227.66 -22.6 229.385 -22.25Q231.11 -21.900000000000002 231.11 -21.150000000000002Q231.11 -20.85 230.135 -19.575000000000003Q229.16 -18.3 228.985 -17.275Q228.81 -16.25 228.36 -15.600000000000001Q228.11 -15.200000000000001 228.185 -14.925Q228.26 -14.65 228.81 -13.8L229.66 -12.600000000000001L228.96 -12.05Q228.46 -11.700000000000001 227.66000000000003 -11.425Q226.86 -11.15 226.56 -11.350000000000001Q226.41 -11.4 223.96 -11.700000000000001Q219.71 -12.25 219.86 -12.950000000000001Q220.06 -13.25 220.485 -13.25Q220.91 -13.25 221.61 -13.625Q222.31 -14.0 222.66 -14.0Q223.01 -14.0 223.91 -14.425Q224.81 -14.850000000000001 224.81 -15.55Q224.81 -16.25 225.435 -17.325000000000003Q226.06 -18.400000000000002 225.885 -18.55Q225.71 -18.7 224.81 -18.325Q223.91 -17.95 222.16 -17.8L220.41 -17.650000000000002L220.46 -15.850000000000001Q220.56 -14.100000000000001 220.11 -13.65Q219.26 -12.8 218.86 -13.450000000000001Q218.71 -13.75 218.26 -13.75Q217.81 -13.75 217.26 -14.350000000000001Q216.56 -15.05 216.06 -19.35Q215.91 -20.5 215.735 -20.5Q215.56 -20.5 215.06 -19.450000000000003L213.81 -16.900000000000002Q213.06 -15.350000000000001 212.61 -13.150000000000002Q212.16 -10.950000000000001 211.66 -9.5Q211.16 -8.05 211.16 -7.15Q211.16 -6.5 211.01 -6.275Q210.86 -6.050000000000001 210.26 -5.800000000000001Q209.41 -5.45 208.885 -5.75Q208.36 -6.050000000000001 206.91 -7.65Q205.86 -8.75 205.01 -10.15Q204.16 -11.55 204.16 -12.100000000000001Q204.16 -12.9 205.21 -12.200000000000001Q205.51 -12.0 205.76 -11.700000000000001Q206.46 -11.0 207.41000000000003 -10.475000000000001Q208.36 -9.950000000000001 209.03500000000003 -9.950000000000001Q209.71 -9.950000000000001 210.06 -10.575000000000001Q210.41 -11.200000000000001 210.81 -12.950000000000001Q211.21 -14.850000000000001 212.06 -18.400000000000002Q213.46 -24.25 212.56 -24.8Q212.21 -25.05 211.21 -24.8Q210.41 -24.6 210.06 -24.25Q209.71 -23.900000000000002 209.06 -22.6Q205.96 -16.900000000000002 203.96 -14.3Q203.11 -13.3 201.56 -10.3Q200.01 -7.300000000000001 199.635 -6.800000000000001Q199.26 -6.300000000000001 197.70999999999998 -4.9Q196.16 -3.5 195.56 -3.1Q195.11 -2.8000000000000003 195.085 -2.6750000000000003Q195.06 -2.5500000000000003 195.26 -2.2Q195.56 -1.7000000000000002 195.21 -1.4000000000000001Q194.76 -1.2000000000000002 193.66 -1.475Q192.56 -1.75 192.06 -2.25Q189.96 -4.3500000000000005 188.76 -6.800000000000001Q188.21 -8.0 187.46 -10.55Q186.71 -13.100000000000001 186.71 -14.0Q186.71 -15.5 186.16 -15.5Q185.91 -15.5 184.70999999999998 -16.225Q183.51 -16.95 183.36 -17.85Q183.16 -18.75 183.36 -19.0Q183.56 -19.25 184.26 -18.75Q184.96 -18.2 186.81 -18.05Q188.76 -17.95 189.26 -17.425Q189.76 -16.900000000000002 189.76 -14.850000000000001Q189.81 -12.75 189.61 -12.3Q189.41 -11.850000000000001 189.61 -9.75Q189.76 -8.35 189.95999999999998 -7.675Q190.16 -7.0 190.91 -5.95Q192.91 -2.8000000000000003 194.01 -3.25Q194.31 -3.35 194.41 -3.85Q194.56 -4.55 195.535 -5.575Q196.51 -6.6000000000000005 197.91 -8.55L200.01 -11.700000000000001Q202.61 -15.55 204.985 -19.4Q207.36 -23.25 207.36 -23.6Q207.36 -23.75 207.31 -23.775Q207.26 -23.8 206.91 -23.700000000000003Q206.56 -23.6 206.035 -23.35Q205.51 -23.1 204.56 -22.700000000000003Q202.26 -21.55 200.51 -21.0Q199.26 -20.6 198.83499999999998 -20.6Q198.41 -20.6 197.36 -20.85Q195.56 -21.450000000000003 195.035 -21.725Q194.51 -22.0 194.21 -22.6Q193.81 -23.400000000000002 193.81 -23.475Q193.81 -23.55 195.285 -23.55Q196.76 -23.55 200.635 -24.450000000000003Q204.51 -25.35 206.61 -25.55L208.71 -25.700000000000003L210.11 -29.05Q211.51 -32.5 211.485 -33.275000000000006Q211.46 -34.050000000000004 211.66 -34.65Q211.86 -35.15 212.03500000000003 -35.175Q212.21 -35.2 212.96 -35.0Z"/></svg></div></footer>
+<svg id="measure"><text id="mt" font-family="Noto Music" font-size="100"></text></svg>
+<script>
+{
+const SOL=['Do','Re','Mi','Fa','Sol','La','Si'],LET=['C','D','E','F','G','A','B'],NUM=['1','2','3','4','5','6','7'],SEMI=[0,2,4,5,7,9,11];
+const CN=['零','一','二','三','四','五'],ORD=['','1st','2nd','3rd','4th','5th'];
+/* thumb, 1..7 : 1 closed, 0 open, .5 half (pinched thumb). Baroque fingering. Written an octave below sounding: F (3 ledger lines below) to G (space above); sound plays an octave higher. */
+const FING=[[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,0],[1,1,1,1,1,1,0,0],[1,1,1,1,0,1,1,0],[1,1,1,1,0,0,0,0],[1,1,1,0,0,0,0,0],[1,1,0,0,0,0,0,0],[1,0,1,0,0,0,0,0],
+ [0,0,1,0,0,0,0,0],[.5,1,1,1,1,1,0,0],[.5,1,1,1,0,1,0,0],[.5,1,1,1,0,0,0,0],[.5,1,1,0,0,0,0,0],[.5,1,1,0,1,1,0,0],[.5,1,0,0,1,1,0,0],[.5,1,0,1,1,0,1,0]];
+const N=FING.map((f,i)=>{const s=i-6,d=30+s,l=d%7,o=Math.floor(d/7);return{i,s,l,f,midi:12*(o+2)+SEMI[l]}});
+const posZh=s=>{if(s>=0&&s<=8)return s%2===0?`第${CN[s/2+1]}線`:`第${CN[(s+1)/2]}間`;if(s===9)return'上一間';if(s===-1)return'下一間';if(s<0)return s%2===0?`下加${CN[-s/2]}線`:`下加${CN[(-s-1)/2]}間`;return s%2===0?`上加${CN[(s-8)/2]}線`:`上加${CN[(s-9)/2]}間`};
+const posEn=s=>{if(s>=0&&s<=8)return s%2===0?`${ORD[s/2+1]} line`:`${ORD[(s+1)/2]} space`;if(s===9)return'Space above the staff';if(s===-1)return'Space below the staff';if(s<0)return s%2===0?`${ORD[-s/2]} ledger line below`:`Below ${ORD[(-s-1)/2]} ledger line`;return s%2===0?`${ORD[(s-8)/2]} ledger line above`:`Above ${ORD[(s-9)/2]} ledger line`};
+let st={mode:'all',color:true,sel:4,oct:'book'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('altorec.v2')||'{}'))}catch(e){}
+if(st.mode==='both'||st.mode==='let')st.mode='all';
+/* 簡譜 octave dots like the textbook: 1 = Do in the 3rd space; Fa Sol La Si below it get a dot under, high Do and up a dot over */
+const oc=nt=>nt.midi<72?-1:nt.midi>=84?1:0;
+const dot=(cx,y,fs,o)=>o?`<circle cx="${cx}" cy="${o<0?y+fs*.3:y-fs*.88}" r="${Math.max(2,fs*.075)}" fill="var(--ink)"/>`:'';
+const h=+location.hash.replace('#n','');if(location.hash.startsWith('#n')&&N[h])st.sel=h;
+const save=()=>{try{localStorage.setItem('altorec.v2',JSON.stringify({mode:st.mode,color:st.color,oct:st.oct}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const nm=(l,m=st.mode)=>m==='let'?LET[l]:m==='num'?NUM[l]:SOL[l];
+const col=l=>st.color?`var(--c${l})`:'var(--staff)';
+
+let ac=null;
+function play(midi){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const t=ac.currentTime,f=440*2**((midi-69)/12),g=ac.createGain();g.connect(ac.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.05);g.gain.setValueAtTime(.3,t+.75);g.gain.linearRampToValueAtTime(0,t+1.05);
+ [[1,'sine',1],[2,'sine',.08],[3,'triangle',.05]].forEach(([m,ty,v])=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=ty;o.frequency.value=f*m;gg.gain.value=v;o.connect(gg).connect(g);o.start(t);o.stop(t+1.1)})}catch(e){}}
+
+const M={};
+function meas(ch){if(M[ch])return M[ch];const t=$('mt');t.textContent=ch;let b;try{b=t.getBBox()}catch(e){}if(!b||!b.height)return null;return M[ch]={x:b.x,y:b.y,w:b.width,h:b.height}}
+function clef(x,yb,sp){const g='\u{1D11E}',b=meas(g);if(!b)return{svg:'',w:2.8*sp};const top=yb-sp-4.392*sp,k=7.024*sp/b.h;
+ return{svg:`<text x="${x-b.x*k}" y="${top-b.y*k}" font-family="Noto Music" font-size="${100*k}" fill="var(--staff)" aria-hidden="true">${g}</text>`,w:b.w*k}}
+/* a hole with its number inside: closed = dark with white digit, open = light with pale digit, half = left half dark with Ø */
+function hole(cx,cy,r,v,d){const sw=Math.max(1.2,r/5),st2=`stroke="var(--hole)" stroke-width="${sw}"`,fs=r*1.25,ty=cy+fs*.36;
+ const txt=(t,fill,extra='')=>d==null?'':`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${fill}" ${extra}>${t}</text>`;
+ if(v===1)return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--hole)" ${st2}/>`+txt(d,'#fff');
+ let o=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--open)" ${st2}/>`;
+ if(v===.5)return o+`<path d="M${cx} ${cy-r}a${r} ${r} 0 0 0 0 ${2*r}z" fill="var(--hole)"/>`+txt('Ø','#e5383b','paint-order="stroke" stroke="#fff" stroke-width="'+(r/3.2)+'"');
+ return o+(d==null?'':`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="${fs*.9}" fill="var(--dimnum)">${d}</text>`)}
+/* mini fingering column: thumb offset left, gap between hands; 6 and 7 drawn single since both halves move together here */
+const GAP=2.45;
+const rowY=(k,y0,r)=>{const gap=r*GAP;if(k===0)return y0;return y0+gap*1.1+(k-1)*gap+(k>=4?gap*.25:0)};
+const code=f=>f.map((v,k)=>v===1?String(k):v===.5?'Ø':'').filter(Boolean).join(' ')||'—';
+function mini(cx,y0,r,f){let o='';const gap=r*GAP;
+ o+=hole(cx-r*.9,y0,r,f[0],0);
+ o+=`<line x1="${cx-r*1.7}" x2="${cx+r*1.7}" y1="${rowY(4,y0,r)-gap*.62}" y2="${rowY(4,y0,r)-gap*.62}" stroke="var(--line)" stroke-width="1.5"/>`;
+ for(let k=1;k<=7;k++)o+=hole(cx,rowY(k,y0,r),r,f[k],k);
+ return o}
+
+const svg=$('chart'),box=$('chartBox');let lastW=0;
+function draw(){const W=box.clientWidth;if(!W)return;lastW=W;const n=N.length;
+ const sp=Math.min(17,Math.max(9.5,W/62)),padL=12,padR=12,off=st.oct==='book'?7:0,topS=N[n-1].s+off,minS=N[0].s+off,yb=sp*1.2+(Math.max(topS,9)/2+.9)*sp,cl=clef(padL+sp*.4,yb,sp);
+ const x0=padL+Math.max(cl.w+sp*1.1,3.4*sp),cw=(W-x0-padR)/n,f1=Math.max(13,Math.min(20,cw*.33)),f2=Math.max(12,f1*.72),two=st.mode==='both',all=st.mode==='all';
+ const ly=yb+Math.max(2.1,-minS/2+1)*sp,fn=f1*1.45,lh=all?f1*1.25+fn*1.5+12:two?f1*1.25+f2*1.35+12:f1*1.3+12,r=Math.max(8,Math.min(12,cw*.2)),fy=ly+lh+r*2,H=rowY(7,fy,r)+r*2;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ const selL=N[st.sel].l;let o='';
+ N.forEach(nt=>{const x=x0+nt.i*cw+2;if(nt.i===st.sel)o+=`<rect x="${x}" y="${sp*.3}" width="${cw-4}" height="${H-sp*.3-2}" rx="10" style="fill:color-mix(in srgb,${col(nt.l)} 15%,transparent)"/>`;
+  else if(nt.l===selL)o+=`<rect x="${x}" y="${sp*.3}" width="${cw-4}" height="${H-sp*.3-2}" rx="10" fill="none" style="stroke:color-mix(in srgb,${col(nt.l)} 55%,transparent)" stroke-dasharray="4 4"/>`});
+ for(let k=0;k<5;k++)o+=`<line x1="${padL}" x2="${W-padR}" y1="${yb-k*sp}" y2="${yb-k*sp}" stroke="var(--staff)" stroke-width="${Math.max(1,sp/12)}"/>`;
+ o+=cl.svg+`<line x1="${W-padR}" x2="${W-padR}" y1="${yb}" y2="${yb-4*sp}" stroke="var(--staff)" stroke-width="${Math.max(1,sp/12)}"/>`;
+ N.forEach(nt=>{const cx=x0+(nt.i+.5)*cw,ss=nt.s+off,y=yb-ss*sp/2;
+  let g=`<g class="col" data-i="${nt.i}" tabindex="0" role="button" aria-label="${SOL[nt.l]} ${LET[nt.l]}，${posZh(ss)}">`;
+  g+=`<rect class="hit" x="${cx-cw/2}" y="0" width="${cw}" height="${H}" fill="transparent" rx="10"/>`;
+  for(let s=-2;s>=ss;s-=2){const yy=yb-s*sp/2;g+=`<line x1="${cx-sp*1.1}" x2="${cx+sp*1.1}" y1="${yy}" y2="${yy}" stroke="var(--staff)" stroke-width="${Math.max(1.2,sp/10)}"/>`}
+  for(let s=10;s<=ss;s+=2){const yy=yb-s*sp/2;g+=`<line x1="${cx-sp*1.1}" x2="${cx+sp*1.1}" y1="${yy}" y2="${yy}" stroke="var(--staff)" stroke-width="${Math.max(1.2,sp/10)}"/>`}
+  g+=`<ellipse cx="${cx}" cy="${y}" rx="${sp*.82}" ry="${sp*.6}" fill="${col(nt.l)}" stroke="var(--staff)" stroke-width="${Math.max(1,sp/11)}"/><text x="${cx}" y="${y+sp*.31}" text-anchor="middle" font-size="${sp*.86}" font-weight="700" fill="#fff" paint-order="stroke" stroke="rgba(0,0,0,.45)" stroke-width="${sp*.12}" style="font-family:var(--sans)" aria-hidden="true">${LET[nt.l]}</text>`;
+  const pw=Math.min(cw*.88,f1*3);g+=`<rect x="${cx-pw/2}" y="${ly}" width="${pw}" height="${lh-6}" rx="${Math.min(12,pw/3)}" style="fill:color-mix(in srgb,${col(nt.l)} ${st.color?20:8}%,var(--paper))"/>`;
+  g+=`<text x="${cx}" y="${ly+f1*1.05+3}" text-anchor="middle" class="nm" font-size="${f1}" fill="var(--ink)">${nm(nt.l)}</text>`+(st.mode==='num'?dot(cx,ly+f1*1.05+3,f1,oc(nt)):'');
+  if(all){const yN=ly+f1*1.25+fn*1.05;g+=`<text x="${cx}" y="${yN}" text-anchor="middle" font-size="${fn}" font-weight="700" fill="var(--ink)">${NUM[nt.l]}</text>`+dot(cx,yN,fn,oc(nt))}
+  if(two)g+=`<text x="${cx}" y="${ly+f1*1.22+f2*1.1+4}" text-anchor="middle" font-size="${f2}" fill="var(--soft)">${LET[nt.l]}</text>`;
+  g+=mini(cx+r*.3,fy,r,nt.f);o+=g+'</g>'});
+ svg.innerHTML=o}
+const ro=new ResizeObserver(()=>{if(box.clientWidth!==lastW)draw()});ro.observe(box);
+
+/* big recorder */
+function big(){const nt=N[st.sel],f=nt.f,s=$('big'),W=230,H=420,cx=140;let o='';
+ o+=`<defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="var(--wood2)"/><stop offset=".45" stop-color="var(--wood)"/><stop offset="1" stop-color="var(--wood2)"/></linearGradient></defs>`;
+ o+=`<path d="M${cx-24} 18 q24 -14 48 0 l-3 58 h-42z" fill="url(#wd)" stroke="var(--wood2)"/><rect x="${cx-9}" y="58" width="18" height="9" rx="2" fill="var(--hole)"/>`;
+ o+=`<path d="M${cx-21} 78 h42 l-4 300 q-17 8 -34 0z" fill="url(#wd)" stroke="var(--wood2)"/><path d="M${cx-24} 376 h48 l4 30 h-56z" fill="url(#wd)" stroke="var(--wood2)"/>`;
+ o+=`<rect x="${cx-23}" y="74" width="46" height="8" rx="3" fill="var(--wood2)"/><rect x="${cx-23}" y="232" width="46" height="7" rx="3" fill="var(--wood2)"/>`;
+ const ys=[0,102,136,170,262,296,330,360];
+ o+=`<path d="M${cx-30} 118 h-40" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 3"/>`+hole(cx-84,118,14,f[0],0);
+ o+=`<text x="${cx-84}" y="150" text-anchor="middle" font-size="13" fill="var(--soft)">0 拇指</text><text x="${cx-84}" y="166" text-anchor="middle" font-size="12" fill="var(--soft)">Thumb</text>`;
+ for(let k=1;k<=7;k++){const y=ys[k];o+=hole(cx,y,13,f[k],k);
+}
+ o+=`<text x="${cx+56}" y="140" font-size="13" fill="var(--soft)">左手</text><text x="${cx+56}" y="156" font-size="12" fill="var(--soft)">L.H.</text>`;
+ o+=`<text x="${cx+56}" y="300" font-size="13" fill="var(--soft)">右手</text><text x="${cx+56}" y="316" font-size="12" fill="var(--soft)">R.H.</text>`;
+ o+=`<text x="${cx-84}" y="${f[0]===.5?190:0}" text-anchor="middle" font-size="12" fill="var(--soft)">${f[0]===.5?'留一點縫':''}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o}
+function detail(){const nt=N[st.sel],ps=nt.s+(st.oct==='book'?7:0);
+ $('dDot').style.background=col(nt.l);$('dDot').textContent=nm(nt.l,st.mode==='both'?'sol':st.mode);
+ $('dName').textContent=SOL[nt.l];$('dSub').textContent=`${posZh(ps)} · ${posEn(ps)}`;
+ $('fCode').textContent=code(nt.f);$('fSol').textContent=SOL[nt.l];{const o=oc(nt);$('fNum').innerHTML=`<span class="jp">${NUM[nt.l]}${o?`<i class="${o<0?'lo':'hi'}"></i>`:''}</span>`}
+ $('fPos').innerHTML='';$('fPos').append(posZh(ps));const sm=document.createElement('small');sm.textContent=posEn(ps);$('fPos').append(sm);
+ $('prev').disabled=st.sel===0;$('next').disabled=st.sel===N.length-1;big()}
+
+function render(){draw();detail()}
+function select(i,sound=true,focus=true){if(i<0||i>=N.length)return;st.sel=i;history.replaceState(null,'','#n'+i);render();if(sound)play(N[i].midi);
+ if(focus){const g=svg.querySelector(`.col[data-i="${i}"]`);g&&g.focus({preventScroll:true})}}
+svg.addEventListener('click',e=>{const g=e.target.closest('.col');if(g)select(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.col');if(!g)return;const i=+g.dataset.i;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}else if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();select(i+1)}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();select(i-1)}});
+$('prev').onclick=()=>select(st.sel-1,true,false);$('next').onclick=()=>select(st.sel+1,true,false);$('again').onclick=()=>play(N[st.sel].midi);
+const seg=$('modeSeg'),sync=()=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.mode));
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;sync();save();render()});sync();
+const oseg=$('octSeg'),osync=()=>oseg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.oct));
+oseg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.oct=b.dataset.v;osync();save();render()});osync();
+const tog=$('colorTog');tog.setAttribute('aria-pressed',st.color);tog.onclick=()=>{st.color=!st.color;tog.setAttribute('aria-pressed',st.color);save();render()};
+render();
+const redo=()=>{for(const k in M)delete M[k];lastW=0;draw()};
+if(document.fonts){document.fonts.load('100px "Noto Music"','\u{1D11E}').then(redo).catch(()=>{});document.fonts.ready.then(redo)}
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* tabs: #metro opens the metronome; the fingering chart keeps its #n hashes */
+const tabs=document.querySelectorAll('.tabs [role=tab]');
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));const m=t==='metro';
+ $('tFing').hidden=m;$('tMetro').hidden=!m;$('bar').hidden=m;$('lead').hidden=m;
+ if(m)history.replaceState(null,'','#metro');else if(location.hash==='#metro')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+show(location.hash==='#metro'?'metro':'fing');
+
+let ms={bpm:80,meter:4};try{Object.assign(ms,JSON.parse(localStorage.getItem('altorec.met')||'{}'))}catch(e){}
+const msave=()=>{try{localStorage.setItem('altorec.met',JSON.stringify(ms))}catch(e){}};
+const NAMES=[[60,'緩板 Largo'],[76,'慢板 Adagio'],[108,'行板 Andante'],[120,'中板 Moderato'],[168,'快板 Allegro'],[999,'急板 Presto']];
+let ctx=null,on=false,next=0,beat=0,timer=null;const pend=[];
+function setBpm(v){ms.bpm=Math.max(40,Math.min(208,Math.round(v)));$('bpm').textContent=ms.bpm;$('bpmR').value=ms.bpm;
+ $('tName').textContent=NAMES.find(n=>ms.bpm<n[0])[1];
+ $('preSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===ms.bpm));msave()}
+function beats(){$('beats').innerHTML=Array.from({length:ms.meter},(_,i)=>`<div class="beat${i===0?' first':''}">${i+1}</div>`).join('');
+ $('meterSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===ms.meter))}
+function click(t,lv){const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=lv===2?1760:lv===1?1320:990;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lv?0.35:0.22,t+.002);g.gain.exponentialRampToValueAtTime(.0005,t+.06);
+ const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=4000;o.connect(f).connect(g).connect(ctx.destination);o.start(t);o.stop(t+.07)}
+function flash(b){const el=$('beats').children;for(let i=0;i<el.length;i++)el[i].classList.toggle('on',i===b)}
+function tick(){while(next<ctx.currentTime+.12){const b=beat%ms.meter,lv=ms.meter===1?0:b===0?2:(ms.meter===6&&b===3)?1:0;click(next,lv);
+ pend.push(setTimeout(()=>{flash(b);pend.shift()},Math.max(0,(next-ctx.currentTime)*1000)));next+=60/ms.bpm;beat=b+1}}
+function start(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){return}
+ on=true;beat=0;next=ctx.currentTime+.08;tick();timer=setInterval(tick,25);$('go').textContent='停止 Stop';$('go').classList.add('on')}
+function stop(){on=false;clearInterval(timer);pend.splice(0).forEach(clearTimeout);flash(-1);$('go').textContent='開始 Start';$('go').classList.remove('on')}
+const restart=()=>{if(on){stop();start()}};
+$('go').onclick=()=>on?stop():start();
+document.querySelectorAll('.adj').forEach(b=>b.onclick=()=>setBpm(ms.bpm+ +b.dataset.d));
+$('bpmR').oninput=e=>setBpm(+e.target.value);
+$('preSeg').onclick=e=>{const b=e.target.closest('button');if(b)setBpm(+b.dataset.v)};
+$('meterSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ms.meter=+b.dataset.v;msave();beats();restart()};
+let taps=[];$('tap').onclick=()=>{const t=performance.now();taps=taps.filter(x=>t-x<2500);taps.push(t);if(taps.length>=4){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/d)}if(taps.length>8)taps.shift()};
+document.addEventListener('keydown',e=>{if(!$('tMetro').hidden&&e.code==='Space'&&!e.target.closest('button,input')){e.preventDefault();on?stop():start()}});
+setBpm(ms.bpm);beats();
+/* share: QR of this page's public link, drawn from its module rows */
+const QR=['1fd9877f','10529041','174af35d','17522d5d','1744f25d','10454e41','1fd5557f','17c900','16e7fc4b','72e1ff1','2645986','1690f7d1','375392c','a0bb247','15584f67','f1cb012','17cc13ba','f80a92e','144339f4','48e1e34','f6cbffc','16d11f','1fda9b5a','1058211b','174349f4','1759e839','175195a5','104ed50a','1fdbc5b2'];
+const URL0='https://jiayeah5.github.io/pdf/music/',qn=QR.length,qp=3,qw=qn+qp*2;let qd='';
+QR.forEach((h,y)=>{const b=parseInt(h,16).toString(2).padStart(qn,'0');for(let x=0;x<qn;x++)if(b[x]==='1')qd+=`M${x+qp} ${y+qp}h1v1h-1z`});
+const qs=$('qrSvg');qs.setAttribute('viewBox',`0 0 ${qw} ${qw}`);qs.setAttribute('shape-rendering','crispEdges');qs.innerHTML=`<rect width="${qw}" height="${qw}" fill="#fff"/><path d="${qd}" fill="#000"/>`;
+const qclose=()=>{$('qrOv').hidden=true;$('shareBtn').focus()};
+$('shareBtn').onclick=()=>{$('qrOv').hidden=false;$('qrX').focus()};
+$('qrX').onclick=qclose;$('qrOv').onclick=e=>{if(e.target.id==='qrOv')qclose()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('qrOv').hidden)qclose()});
+$('qrCopy').onclick=async()=>{try{await navigator.clipboard.writeText(URL0);$('qrCopy').textContent='已複製 Copied'}catch(e){$('qrCopy').textContent='請長按上面的網址複製'}setTimeout(()=>{$('qrCopy').textContent='複製連結 Copy link'},2500)};
+}
+</script>
+</body>
+</html>
