@@ -37,7 +37,7 @@
 | [五線譜音名對照表](https://jiayeah5.github.io/pdf/staff/) | 點音符聽聲音、看音名 |
 | [音樂課自助站](https://jiayeah5.github.io/pdf/music/) | 中音直笛指法與節拍器 |
 | [音樂術語典藏](https://jiayeah5.github.io/pdf/terms/) | 術語原文、發音、解釋 |
-| [樂團座位圖](https://jiayeah5.github.io/pdf/band/) | 貼上名單排座位、輸出圖檔 |
+| [對號入座](https://jiayeah5.github.io/pdf/band/) | 樂團座位圖，貼上名單排座位、輸出圖檔 |
 
 ## 自學
 

@@ -1,7 +1,7 @@
 {
- "name": "樂團座位圖",
- "short_name": "樂團座位圖",
- "description": "貼上名單自動排位，拖曳微調",
+ "name": "對號入座",
+ "short_name": "對號入座",
+ "description": "樂團座位圖：貼上名單自動排位，拖曳微調",
  "id": "./",
  "start_url": "./",
  "scope": "./",
