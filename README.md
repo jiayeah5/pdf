@@ -42,6 +42,7 @@
 
 | 工具 | 用途 |
 |---|---|
+| [英文口說練習](https://jiayeah5.github.io/pdf/english/) | 跟讀、情境對話、開車免手練習，每天五分鐘 |
 | [現在完成式](https://jiayeah5.github.io/pdf/perfect/) | 時間軸互動圖解與練習 |
 | [網址新手教學](https://jiayeah5.github.io/pdf/github-guide/) | 把網頁放上 GitHub 的圖文步驟 |
 
