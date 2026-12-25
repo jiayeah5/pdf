@@ -923,7 +923,8 @@ function fit(){b.classList.remove('jx-ic');if(tt)tt.style.height='';
  var al=q('.jx-all');var bad=function(){return below(b)||below(al&&al.parentNode===b.parentNode?al:null)};
  if(!bad())return;b.classList.add('jx-ic');if(!tt)return;
  var h=tt.getBoundingClientRect().height,n=0;while(bad()&&h>24&&n<30){h-=2;n++;tt.style.height=h+'px'}}
-if(ico){fit();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)}
+var row=b.parentNode&&b.parentNode.classList&&(b.parentNode.classList.contains('jx')||b.parentNode.classList.contains('bh'));
+if(ico&&row){fit();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)}
 if('serviceWorker' in navigator&&location.hostname===C.host)navigator.serviceWorker.register(C.sw,{scope:C.scope}).catch(function(){});
 })();</script><!--/jx-app-->
 </body>
