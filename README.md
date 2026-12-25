@@ -21,6 +21,7 @@
 
 | 工具 | 用途 |
 |---|---|
+| [點到為止](https://jiayeah5.github.io/pdf/rollcall/) | 班級、社團點名，印出出缺席清冊 |
 | [來分組吧](https://jiayeah5.github.io/pdf/group/) | 登記或抽籤分組、計分表 |
 | [分組座位表](https://jiayeah5.github.io/pdf/seat/) | 抽座位、加扣分、成績貼到 Excel |
 | [課堂黑板](https://jiayeah5.github.io/pdf/board/) | 分組加分、抽籤、計時器 |
