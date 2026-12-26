@@ -71,6 +71,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
 .bigq{font-size:58px;line-height:1.3;letter-spacing:.03em;margin-top:8px}
 .lines p{font-size:36px;line-height:1.6}.lines{margin-top:14px}
 .cmp{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:80px}.cmp b{font-weight:400;font-size:82px;line-height:1.2}.hole{width:104px;height:104px;border:3px dashed #a9a083;border-radius:50%;text-align:center;font-size:58px;line-height:96px;color:var(--green)}
+.paper{-webkit-user-select:none;user-select:none}.mk.kn{white-space:nowrap}
 .figbox{margin-top:14px;text-align:center}.fig{display:block;margin:0 auto;height:auto;max-width:100%}
 .figbox [data-dot],.figbox [data-col]{cursor:pointer;touch-action:none}
 .cap{text-align:center;margin-top:8px;font-size:24px}
@@ -593,7 +594,7 @@ function line(f,v){const a=axes(f.T,f.s,f.T.x),p=f.v.map((n,i)=>[a.x(i),a.y(n)])
   return svg(CH.w,CH.h,b,f.T.t+'折線圖',CH.w).replace('class="fig"','class="fig chart"')}
 /* 自己畫長條圖：每一直排可以點或拖 */
 function maker(f,cur,mark){const a=axes(f.T,f.s,f.T.c);let b=a.o;cur.forEach((n,i)=>{const w=a.cw*.56,x=a.x(i)-w/2,y=a.y(n);b+=`<rect x="${x}" y="${y}" width="${w}" height="${CH.h-CH.b-y}" fill="${mark&&n!=f.v[i]?'#dfa07f':'#8fa978'}"/>`;
-    b+=`<path d="M${x-4} ${y}H${x+w+4}" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>`;b+=`<rect data-col="${i}" x="${a.x(i)-a.cw/2}" y="${CH.t-24}" width="${a.cw}" height="${CH.h-CH.b-CH.t+44}" fill="#fff" fill-opacity="0"/>`});
+    b+=`<path d="M${x-4} ${y}H${x+w+4}" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>`;b+=`<rect data-col="${i}" x="${a.x(i)-a.cw/2}" y="${CH.t-24}" width="${a.cw}" height="${CH.h-CH.t+24}" fill="#fff" fill-opacity="0"/>`});
   return svg(CH.w,CH.h,b,'可以自己畫的長條圖',CH.w).replace('class="fig"','class="fig chart"')}
 const makerVal=(y,s)=>{const H=CH.h-CH.t-CH.b;return Math.max(0,Math.min(10,Math.round((CH.h-CH.b-y)/H*10)))*s};
 const table=f=>`<table class="data"><caption>${f.T.t}</caption><tr>${f.T.c.map(c=>`<th>${c}</th>`).join('')}</tr><tr>${f.v.map(n=>`<td>${n}</td>`).join('')}</tr></table>`;
@@ -621,7 +622,7 @@ const I=(n,s=26)=>`<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}
 const LF='M3 21C2 11 8 4 21 3c0 13-6 19-16 17M4 20C8 14 12 11 16 8';
 const leaf=(st,s=26)=>{const c={full:['#7c9f5e','#3f6a4f'],half:['#dfe3b4','#7c8f5a'],part:['#dfe3b4','#7c8f5a'],again:['#ecd0b2','#b0764f'],none:['#fffaf0','#b7ad95'],now:['#fffaf0','#3f6a4f']}[st];return`<svg class="leaf ${st}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M3 21C2 11 8 4 21 3c0 13-6 19-16 17z" fill="${c[0]}" stroke="${c[1]}" stroke-width="${st=='now'?2.4:1.6}" stroke-linejoin="round"/>${st=='none'||st=='now'?'':`<path d="M3 21C7 15 11 11 16 8" fill="none" stroke="${c[1]}" stroke-width="1.300" stroke-linecap="round"/>`}</svg>`};
 /* 運算符號放大一點、左右留空，減號用長的，才不會看成連字號 */
-const op=s=>s.replace(/[+−×÷＋]/g,o=>`<span class="op">${{'−':'－','＋':'+'}[o]||o}</span>`),mt=s=>String(s).replace(/([\d.()]+(?:[+−×÷＋][\d.()]+)+)|[+−×÷＋]/g,(m,e)=>e?`<span class="nw">${op(e)}</span>`:op(m));
+const op=s=>s.replace(/[+−×÷＋]/g,o=>`<span class="op">${{'−':'－','＋':'+'}[o]||o}</span>`),mt=s=>String(s).replace(/(\d) (?=[\u4e00-\u9fff])/g,'$1\u00a0').replace(/([\d.()]+(?:[+−×÷＋][\d.()]+)+)|[+−×÷＋]/g,(m,e)=>e?`<span class="nw">${op(e)}</span>`:op(m));
 const lv=k=>{const s=D.sk[k];return!s||!s.a?'none':s.done?'full':'half'};
 const snd=()=>`<button class="round-b" data-do="snd" aria-label="${D.snd?'關掉音效':'打開音效'}">${I(D.snd?'on':'off')}</button>`;
 const go=h=>{if(location.hash=='#'+h)route();else location.hash=h};
