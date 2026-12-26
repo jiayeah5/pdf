@@ -178,7 +178,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
  .pad [data-key="1"]{order:1}.pad [data-key="2"]{order:2}.pad [data-key="3"]{order:3}.pad [data-key="4"]{order:4}.pad [data-key="5"]{order:5}.pad [data-key="6"]{order:6}.pad [data-key="7"]{order:7}.pad [data-key="8"]{order:8}.pad [data-key="9"]{order:9}.pad [data-key="0"]{order:10}.pad [data-key="."]{order:11}.pad [data-key="⌫"]{order:12}
  .opts,.opts.short.n4{grid-template-columns:1fr 1fr}.opts.n3,.opts.n5,.opts.short.n6{grid-template-columns:repeat(3,1fr)}.opts.pics{grid-template-columns:repeat(4,1fr)}
  .jump{display:inline-flex}.book .pic{position:static}.book .pic img{width:260px}.gate .pic img{width:300px}.pinpad{margin:0 auto 18px;grid-template-columns:repeat(3,minmax(0,1fr))}.pinpad button{order:0!important}.pinpad [data-pin="0"]{grid-column:span 2}.pin{justify-content:center}.gate .menu{text-align:center}
- .look .a{padding-bottom:20px}.look .paper{min-height:300px}
+ .look .a{padding-bottom:20px}.look .paper{min-height:300px}.play.look{grid-template-rows:78px auto auto;align-content:start}
  .cols{grid-template-columns:minmax(0,1fr);max-width:700px;gap:44px;padding:4px 32px}
 }
 @media (orientation:portrait),(max-width:899px){.sheet{margin:0 28px;padding:22px 34px 34px}.exam .pic img{width:300px}.result .pic img{width:220px}.kp{grid-template-columns:minmax(0,1fr)}.kf{grid-column:1;grid-row:auto;padding-top:6px}.opts.chips{grid-template-columns:repeat(4,1fr)}.test .a{padding-top:16px}}
@@ -199,7 +199,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
  .a{padding:12px 0 0;gap:10px}.field{min-height:52px}.pad button{height:46px}.act .go{min-height:50px}.say{line-height:1.45;padding:8px 12px 8px 8px}.say p+p{margin-top:4px}.figbox{margin-top:8px}.figbox .fig{max-height:23vh}.figbox .fig[aria-label=點點板]{max-height:42vh}.figbox .fig.chart{max-height:none}.figbox .fig.same,.figbox .fig[aria-label=兩個全等的三角形]{max-height:none}.pens{margin-top:10px}
  .steps li{font-size:19px}.trace{font-size:24px}.data{font-size:15px}.data th,.data td{padding:2px 5px}.data caption{font-size:18px}
  .pb{display:inline}.peak{top:11.6%;width:17%;margin-left:-8.5%}.title h1{font-size:min(38px,9.6vw)}.tools{gap:4px}.tool{width:48px}.tool small{font-size:14px}.tool .round-b{width:44px;height:44px}
- .look .paper{min-height:0;padding-bottom:22px}.book .pic h1{font-size:28px}.menu h2,.log h2{font-size:21px}.wb{font-size:19px;padding:10px 14px;grid-template-columns:28px minmax(0,1fr) auto;gap:10px}.wb small{font-size:15px}.blank{font-size:19px}.mine dd{font-size:22px}.mine dt{font-size:17px}.mine div{grid-template-columns:62px minmax(0,1fr);padding:6px 0}
+ .play.look{grid-template-rows:62px auto auto}.look .paper{min-height:0;padding-bottom:22px}.book .pic h1{font-size:28px}.menu h2,.log h2{font-size:21px}.wb{font-size:19px;padding:10px 14px;grid-template-columns:28px minmax(0,1fr) auto;gap:10px}.wb small{font-size:15px}.blank{font-size:19px}.mine dd{font-size:22px}.mine dt{font-size:17px}.mine div{grid-template-columns:62px minmax(0,1fr);padding:6px 0}
  .gate .menu h1{font-size:32px}.gate .pic img{width:200px}.pinmsg{text-align:center;font-size:18px;min-height:28px}.log h1{font-size:28px}.lead{font-size:20px}.idle{font-size:21px}.mini{font-size:16px}.dlg{padding:20px;font-size:18px}.dlg h2{font-size:24px}
  .cols{padding:4px 16px}.log table{font-size:18px}
  .s6 small{font-size:14px;margin-left:7px}.ring{gap:4px 6px}.cell{padding:4px 2px 2px}.cell small{font-size:15px}.cell b{font-size:32px}.nums.r6{margin-top:10px;gap:8px}.figbox .fig.match,.story~.figbox .chart{max-height:none}
@@ -872,8 +872,12 @@ const mark=o=>{try{history.replaceState({trail,id:me,...o},'')}catch(e){}},spot=
 /* 沒有走過的路可以參考時（從網址直接打開），上一頁是哪一頁 */
 const UP=h=>{const[a,b,c]=h.split('/');return h=='home'?'':a=='key'?b:a=='play'||a=='done'?(D.round?D.round.u:'home'):a=='again'?'wrong':a=='test'?(b?'test':'exam'):a=='result'?(c==null?'exam':'result/'+b):a=='wrong'&&b?'wrong':a=='parent'&&b?(/^x\d+-/.test(b)?'parent/'+b.split('-')[0]:'parent'):'home'};
 const land=()=>{me=stamp();mark();route()};
-function push(h){if(moving)return;mark(spot());trail=[...trail,h];location.hash=h;land()}
-function swap(h){if(moving)return;trail=[...trail.slice(0,-1),h];if(location.hash!='#'+h)location.replace('#'+h);land()}
+/* 換網址要「安靜」：直接改 location.hash，瀏覽器會當場送出 popstate，moved() 會以為有人自己改網址，把同一頁記兩次 */
+let quiet=0;const addr=(h,rep)=>{try{history[rep?'replaceState':'pushState']({trail,id:me},'','#'+h)}catch(e){quiet=1;if(rep)location.replace('#'+h);else location.hash=h;quiet=0}};
+/* 舊版曾把同一頁連記兩次，讀進來時收成一次 */
+const tidy=t=>t.filter((x,i)=>!i||x!=t[i-1]);
+function push(h){if(moving)return;mark(spot());trail=[...trail,h];addr(h);land()}
+function swap(h){if(moving)return;trail=[...trail.slice(0,-1),h];if(location.hash!='#'+h)addr(h,1);land()}
 /* 退 n 格。連按兩下只算一次；瀏覽器沒有動的話，改用換掉這一格 */
 function step_(n,to,then){if(moving)return;after=then||null;moving=setTimeout(()=>{moving=0;const f=after;after=null;trail=trail.slice(0,n);swap(to);f&&f()},700);history.go(n)}
 const go=(h,then)=>{if(h==here())return route();const i=trail.lastIndexOf(h);if(i>=0&&i<trail.length-1)step_(i-trail.length+1,h,then);else push(h)};
@@ -1137,14 +1141,14 @@ function route(){hush();lap();const[h,id,j]=here().split('/'),u=unit(h);ask=null
 /* 回到上一頁時，停在剛才看的地方。轉過方向的話高度會變，改找剛才按的那顆按鈕 */
 function scrollHere(){const s=history.state||{};let y=s.y||0;if(y&&s.w&&s.w!=innerWidth&&s.a){const b=$$(s.a)[s.n||0];if(b)y=Math.max(0,b.getBoundingClientRect().top+scrollY-innerHeight/2)}window.scrollTo(0,y)}
 /* 手機的返回鍵、手勢、瀏覽器的上一頁和下一頁都會到這裡 */
-function moved(){const s=history.state,h=here();if(s&&s.id&&s.id==me&&!hold)return;
+function moved(){if(quiet)return;const s=history.state,h=here();if(s&&s.id&&s.id==me&&!hold)return;
   if(hold){if(!s||s.id!=me)return;hold=0;clearTimeout(moving);moving=0;return}
-  if(s&&s.trail){const up=s.trail.length<trail.length;
+  if(s&&s.trail){const was=tidy(s.trail),up=was.length<trail.length;
     if(ask&&up&&!moving){ask=null;const v=$('.veil');if(v)v.remove();hold=1;moving=setTimeout(()=>{moving=hold=0},700);return history.forward()} // 問到一半按返回：只關掉問題
-    clearTimeout(moving);moving=0;trail=s.trail;me=s.id;const f=after;after=null;if(f)return f();return route()}
+    clearTimeout(moving);moving=0;trail=was;me=s.id;const f=after;after=null;if(f)return f();return route()}
   clearTimeout(moving);moving=0;after=null;trail=[...trail,h];land()} // 自己改網址
 /* 打開或重新整理：瀏覽器還記得就照原來的路；沒有的話，從首頁鋪一條路過來 */
-function boot(){try{history.scrollRestoration='manual'}catch(e){}const s=history.state,h=here();if(s&&s.trail&&s.trail[s.trail.length-1]==h){trail=s.trail;me=s.id;return route()}
+function boot(){try{history.scrollRestoration='manual'}catch(e){}const s=history.state,h=here();if(s&&s.trail&&s.trail[s.trail.length-1]==h){trail=tidy(s.trail);me=s.id;return route()}
   const way=[h];for(let x=UP(h);x&&way.length<6;x=UP(x))way.unshift(x);
   try{way.forEach((x,i)=>{trail=way.slice(0,i+1);me=stamp();history[i?'pushState':'replaceState']({trail,id:me},'','#'+x)})}catch(e){trail=[h];me=stamp();mark()}route()}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
