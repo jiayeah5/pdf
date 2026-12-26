@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心中有數</title>
+<meta name="claude:search" content="國小四年級上學期數學練習：除法、三角形與全等、兩步驟問題與併式、二位小數、統計圖表。水彩剪紙風的森林地圖，選一個地方做五題，答錯有分步提示，再換數字練一次，可以在題目上畫重點、寫計算過程，也可以按一下聽題目。另有多步驟的進階區。平板優先，進度留在自己的裝置。">
+<meta name="description" content="國小四年級上學期數學練習，答錯有提示，離線也能用">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f3ecd9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="心中有數"><meta property="og:title" content="心中有數"><meta property="og:description" content="國小四年級上學期數學練習">
+<style>@font-face{font-family:Iansui;src:url(iansui.woff2) format("woff2");font-display:swap}:root{--strip:url(img/strip.webp)}
+/* 森林繪本：綠色是主角，磚紅只用在提醒；能點的東西才做成卡片 */
+:root{color-scheme:light;--ink:#2f3f36;--soft:#5d6a5d;--paper:#fffaf0;--desk:#f3ecd9;--line:#d5cab0;--green:#3f6a4f;--green2:#2f533d;--sage:#dfe6c8;--brick:#a8523d;--wheat:#f6e7bd;--f:Iansui,"Kaiti TC","BiauKai","DFKai-SB","PingFang TC","Noto Sans TC",serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:22px/1.55 var(--f);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+h1,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h1{font-weight:400;line-height:1.2}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:10px}
+button:disabled{cursor:default}
+img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
+.leaves{display:flex;align-items:center;gap:3px}
+.go{background:var(--green);color:#fffdf5;border-radius:14px;min-height:60px;padding:10px 28px;box-shadow:0 4px 0 var(--green2);font-size:25px;text-align:center}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green2)}.go:disabled{background:#a9b5a0;box-shadow:0 4px 0 #909d88}
+.big{display:block;width:100%}
+.plain{color:var(--green2);min-height:52px;padding:8px 6px;border-bottom:2px solid #b8c8a6;display:inline-flex;align-items:center;gap:8px}.red{color:var(--brick);border-color:#d9a893}
+.round-b{width:54px;height:54px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:var(--green2)}
+.tip{color:var(--soft);font-size:18px}.ask,.sum,.hint,.say p,.tip{text-wrap:pretty}
+
+/* 首頁 */
+.home{position:relative;overflow:hidden;min-height:100vh;background:#8fab74}.home.more{padding-bottom:max(0px,calc(162px - 11.4vw))}
+.map{position:relative;width:100%;padding-bottom:62.5%}
+.scene{position:absolute;left:0;top:0;right:0;bottom:0;background-size:100% auto;background-repeat:no-repeat}.scene.p{display:none}
+.nook{position:absolute;bottom:0;width:20.7%;height:auto;max-width:none;pointer-events:none}.nook.l{left:0}.nook.r{right:0}
+.title{position:absolute;left:4.6%;top:4.6%}
+.title h1{font-size:78px;letter-spacing:.06em}
+.title p{font-size:24px;color:#43544a;margin-top:2px}
+.tools{position:absolute;right:2.4%;top:3.4%;display:flex;gap:12px}
+.spot{position:absolute;width:23%;margin-left:-11.5%;text-align:center}
+.hit{position:absolute;left:0;right:0;bottom:70%;height:200px}
+.tag{position:relative;z-index:2;display:inline-block;background:var(--paper);border:1.5px solid #bcae8b;border-radius:9px 12px 8px 13px;padding:6px 18px 8px;box-shadow:0 3px 0 #a99a76,0 7px 12px rgba(44,66,54,.22)}
+.tag b{display:block;font-weight:400;font-size:25px;line-height:1.35;white-space:nowrap}.tag i{font-style:normal;color:var(--brick);margin-right:.4em}
+.tag .leaves{justify-content:center}
+.spot:active .tag{transform:translateY(3px)}
+.s0{left:var(--lx0);top:var(--ly0)}.s1{left:var(--lx1);top:var(--ly1)}.s2{left:var(--lx2);top:var(--ly2)}.s3{left:var(--lx3);top:var(--ly3)}.s4{left:var(--lx4);top:var(--ly4)}
+.s5{left:var(--lx5);top:var(--ly5)}.s5 .hit{height:120px}.peak{position:absolute;left:60%;top:6.4%;width:14.5%;height:auto;margin-left:-7.25%;max-width:none}
+.resume{position:absolute;left:50%;bottom:2.4%;width:330px;margin-left:-165px}
+.sig{position:absolute;right:13%;bottom:1.6%}.sig svg{height:24px;width:auto;display:block;opacity:.8}.sig path{fill:#2f4a38}
+
+/* 內頁共用 */
+.bar{display:flex;align-items:center;gap:16px;height:78px;padding:0 26px}
+.where{font-size:25px}.mid{flex:1;display:flex;justify-content:center}
+.unit,.done{min-height:100vh;background:var(--desk) var(--strip) center bottom/1600px auto repeat-x}
+.two{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:44px;max-width:1160px;margin:0 auto;padding:4px 40px 150px;align-items:center}
+.pic h1{font-size:54px;text-align:center;margin-top:2px}.pic p{text-align:center;color:var(--soft);font-size:23px}
+.menu .or{margin:22px 0 4px;color:var(--soft);font-size:19px}
+.skill{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:62px;text-align:left;font-size:24px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:9px}
+.skill small,.res small{font-size:17px;color:var(--soft)}
+.skill:active{background:var(--sage)}
+.unit .tip{margin-top:12px;background:var(--desk)}
+.done .menu h1{font-size:44px}.sum{font-size:24px;margin:6px 0 14px}
+.res{margin-bottom:22px}.res li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;border-bottom:1.5px solid var(--line)}
+.done .menu>.plain{margin-top:16px}
+
+/* 做題目 */
+.play{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:78px minmax(0,1fr);column-gap:30px;padding:0 28px 22px}
+.play .bar{grid-column:1/3;padding:0}
+.q{display:flex;flex-direction:column}
+.paper{position:relative;flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;box-shadow:0 2px 0 #e2d8bf,0 5px 0 -1px var(--paper),0 6px 0 0 var(--line);padding:26px 34px;min-height:540px}
+.ask{font-size:30px;line-height:1.55}.ask.long{font-size:27px;line-height:1.65}.ask b,.hint b,.steps b{font-weight:400;color:var(--brick)}
+.bigq{font-size:58px;line-height:1.3;letter-spacing:.03em;margin-top:8px}
+.lines p{font-size:36px;line-height:1.6}.lines{margin-top:14px}
+.cmp{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:80px}.cmp b{font-weight:400;font-size:82px;line-height:1.2}.hole{width:104px;height:104px;border:3px dashed #a9a083;border-radius:50%;text-align:center;font-size:58px;line-height:96px;color:var(--green)}
+.figbox{margin-top:14px;text-align:center}.fig{display:block;margin:0 auto;height:auto;max-width:100%}
+.figbox [data-dot],.figbox [data-col]{cursor:pointer;touch-action:none}
+.cap{text-align:center;margin-top:8px;font-size:24px}
+.data{border-collapse:collapse;margin:0 auto 6px;font-size:21px}.data caption{font-size:23px;margin-bottom:4px}.data th,.data td{border:1.5px solid #bfb596;padding:3px 14px;font-weight:400;text-align:center}.data th{background:#eef0dc}
+/* 畫重點：像水彩筆刷過去。數字是麥黃，題目問的是葉綠 */
+.ask.marks{line-height:1.95;touch-action:pan-y;-webkit-user-select:none;user-select:none}.ask.long.marks{line-height:2}
+.mk{cursor:pointer;padding:.16em .1em;border-radius:.5em .32em .55em .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-tap-highlight-color:transparent}
+.mk.on{background:linear-gradient(177deg,rgba(243,208,110,0) 14%,rgba(243,208,110,.72) 24%,rgba(240,200,96,.62) 82%,rgba(240,200,96,0) 93%)}.mk.ka.on{background:linear-gradient(177deg,rgba(168,196,132,0) 14%,rgba(168,196,132,.72) 24%,rgba(154,186,118,.66) 82%,rgba(154,186,118,0) 93%)}
+.mk.miss{text-decoration:underline dotted var(--brick) 3px;text-underline-offset:.3em}.mk:focus-visible{outline:3px solid var(--brick);outline-offset:1px}
+.todo li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-size:23px;border-bottom:1.5px solid var(--line)}.todo .ok{color:var(--green2)}.say .how{color:var(--soft);font-size:19px}
+.pens.m4{flex-wrap:wrap}.pens.m4 button{padding:4px 13px}.pens button[data-pen=mark][aria-pressed=true]{background:#f6e4ae;border-color:#b08f3c;color:#5f4b17}
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}#ink.pen{pointer-events:auto;touch-action:none;cursor:crosshair}
+.talk{float:right;position:relative;z-index:2;display:flex;align-items:center;gap:7px;min-height:48px;margin:-4px -10px 6px 16px;padding:4px 16px 4px 13px;border:1.5px solid #b9c9a4;border-radius:14px 14px 4px 14px;background:#eef1dd;color:var(--green2);font-size:19px;white-space:nowrap}.talk[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fffdf6}.talknote{font-size:18px;line-height:1.5;color:var(--brick);margin-top:6px}
+.pens{display:flex;gap:10px;margin-top:16px}.pens button{display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 16px;border-radius:25px;font-size:19px;color:var(--green2);border:1.5px solid var(--line);background:var(--paper)}.pens button[aria-pressed=true]{background:#dbe6ec;border-color:#4a6f8a;color:#2f5168}.pens button:disabled{opacity:.45}
+.a{display:flex;flex-direction:column;justify-content:center;gap:18px;padding-bottom:20px}
+.say{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 14px;align-items:start;background:var(--wheat);border-radius:16px;padding:14px 18px 14px 12px;font-size:21px;line-height:1.55}
+.say.ok{background:var(--sage);font-size:25px;align-items:center}.say p+p{margin-top:8px}
+.lab{font-size:22px;color:var(--soft)}
+.fields{display:grid;gap:12px}.fields.f2{grid-template-columns:1fr 1fr}.f2 .field{padding:4px 12px;gap:8px}.f2 .fv{font-size:38px;min-height:46px}.f2 .note{grid-column:1/3}
+.act{display:flex;gap:22px;align-items:center}.act .go{flex:1}.act .plain{flex:none}
+.field{display:flex;align-items:center;gap:12px;min-height:74px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:4px 18px}.field.on{border-color:var(--green);box-shadow:0 0 0 3px #cfdcb9}
+.fl{font-size:22px;color:var(--soft);white-space:nowrap}.fv{flex:1;font-size:44px;line-height:1.2;text-align:right;min-height:53px}.fu{font-size:23px;white-space:nowrap}
+.on .fv:after{content:"";display:inline-block;width:3px;height:36px;background:var(--green);margin-left:5px;vertical-align:-4px;animation:bl 1.1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.note{color:var(--soft);font-size:18px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pad button{height:64px;font-size:34px;line-height:1;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 3px 0 #dccfb0;display:flex;align-items:center;justify-content:center}.pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #dccfb0;background:var(--sage)}
+.pad:not(.dot) [data-key="0"]{grid-column:span 2}
+.opts{display:grid;gap:12px}.opts button{min-height:68px;background:var(--paper);border:2px solid var(--line);border-radius:12px;font-size:26px;padding:8px 14px;box-shadow:0 3px 0 #dccfb0}.opts button:active{background:var(--sage)}.opts .no{opacity:.42;box-shadow:none;text-decoration:line-through}
+.opts.expr button{font-size:31px;letter-spacing:.02em}.opts.short.n4,.opts.short.n6{grid-template-columns:1fr 1fr}.opts.pics{grid-template-columns:1fr 1fr}.opts.pics button{padding:4px;min-height:150px}.opts.sym{grid-template-columns:repeat(3,1fr)}.sym b{display:block;font-weight:400;font-size:48px;line-height:1.1}.sym small{font-size:19px;color:var(--soft)}
+.steps ol{counter-reset:s}.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;font-size:22px;color:var(--soft);border-bottom:1.5px solid var(--line)}.steps li:before{content:counter(s);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:#d9dfc0;color:var(--green2);text-align:center;font-size:19px;line-height:30px}.steps li.cur{color:var(--ink)}.steps li.cur:before{background:var(--green);color:#fff}
+.trace{display:block;font-size:30px;line-height:1.45;color:var(--ink)}.trace span{display:block}
+
+/* 紀錄 */
+.log{padding-bottom:60px}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;max-width:1100px;margin:0 auto;padding:4px 40px}
+.log h1{font-size:34px;margin-bottom:6px}.log table{width:100%;border-collapse:collapse;margin-top:18px;font-size:20px}.log caption{text-align:left;font-size:24px;padding-bottom:4px}.log td,.log th{font-weight:400;text-align:right;padding:6px 4px;border-bottom:1.5px solid var(--line);white-space:nowrap}.log td:first-child{width:36px}.log th,.log .hd td:nth-child(2){text-align:left}.hd td{color:var(--soft);font-size:17px}
+.wr li{padding:12px 0;border-bottom:1.5px solid var(--line);font-size:20px}.wr small{color:var(--soft);font-size:17px}.hr{color:var(--soft)}.hr b{font-weight:400;color:var(--green2)}
+.wipe{margin-top:30px;font-size:19px}.wipe .plain{margin-right:20px}
+
+/* 平板直式與手機：上下排，數字鍵改成兩排 */
+@media (orientation:portrait),(max-width:899px){
+ .map{padding-bottom:148%}.nook{width:33%}.home.more{padding-bottom:0}.scene.l{display:none}.scene.p{display:block}
+ .title{left:5.5%;top:2.4%}
+ .spot{width:40%;margin-left:-20%}.hit{height:230px}
+ .s0{left:var(--px0);top:var(--py0)}.s1{left:var(--px1);top:var(--py1)}.s2{left:var(--px2);top:var(--py2)}.s3{left:var(--px3);top:var(--py3)}.s4{left:var(--px4);top:var(--py4)}
+ .s5{left:var(--px5);top:var(--py5)}.peak{left:79%;top:9.4%;width:20%;margin-left:-10%}
+ .resume{left:auto;right:6%;margin:0;bottom:4.5%}.sig{right:auto;left:42%;bottom:.8%}
+ .two{grid-template-columns:minmax(0,1fr);max-width:640px;gap:8px;padding:0 32px 150px}.pic img{width:380px;margin:0 auto}
+ .play{grid-template-columns:minmax(0,1fr);grid-template-rows:78px minmax(0,1fr) auto;padding:0 28px 26px}.play .bar{grid-column:1}
+ .paper{min-height:430px}.a{padding:20px 0 0;justify-content:flex-end;gap:14px}
+ .pad{grid-template-columns:repeat(6,minmax(0,1fr))}.pad:not(.dot) [data-key="0"]{grid-column:auto}.pad:not(.dot) [data-key="⌫"]{grid-column:span 2}
+ .pad [data-key="1"]{order:1}.pad [data-key="2"]{order:2}.pad [data-key="3"]{order:3}.pad [data-key="4"]{order:4}.pad [data-key="5"]{order:5}.pad [data-key="6"]{order:6}.pad [data-key="7"]{order:7}.pad [data-key="8"]{order:8}.pad [data-key="9"]{order:9}.pad [data-key="0"]{order:10}.pad [data-key="."]{order:11}.pad [data-key="⌫"]{order:12}
+ .opts,.opts.short.n4{grid-template-columns:1fr 1fr}.opts.n3,.opts.n5,.opts.short.n6{grid-template-columns:repeat(3,1fr)}.opts.pics{grid-template-columns:repeat(4,1fr)}
+ .cols{grid-template-columns:minmax(0,1fr);max-width:700px;gap:44px;padding:4px 32px}
+}
+@media (max-width:600px){
+ body{font-size:19px}.bar{height:62px;padding:0 14px;gap:10px}.where{font-size:19px;line-height:1.25}.round-b{width:46px;height:46px}.go{font-size:22px;min-height:54px}
+ .title h1{font-size:38px}.title p{font-size:15px;margin-top:0}.tools{gap:8px;top:2%}.tag{padding:4px 10px 6px}.tag b{font-size:18px}.tag .leaf{width:16px;height:16px}.hit{height:110px}.resume{position:relative;right:auto;bottom:auto;width:auto}.sig svg{height:18px}
+ .home .resume{position:absolute;left:16px;right:16px;bottom:48px}.home.more{padding-bottom:112px}.sig{left:50%;transform:translateX(-50%);bottom:12px}
+ .two{padding:0 18px 120px}.pic img{width:270px}.pic h1{font-size:36px}.pic p{font-size:18px}.skill{font-size:20px;min-height:54px;padding:4px 14px}.done .menu h1{font-size:32px}.sum{font-size:20px}
+ .play{padding:0 12px 16px;grid-template-rows:62px minmax(0,1fr) auto}.play .leaf{width:20px;height:20px}
+ .paper{padding:16px 16px;min-height:250px}.ask{font-size:21px}.ask.long{font-size:20px}.bigq{font-size:40px}.lines p{font-size:27px}.cmp{margin-top:30px;gap:12px}.cmp b{font-size:50px}.hole{width:66px;height:66px;font-size:38px;line-height:60px}
+ .todo li{min-height:46px;font-size:19px}.say .how{font-size:16px}.pens.m4{gap:5px}.pens.m4 button{padding:2px 9px}.pens.m4 .ic{width:20px;height:20px}.pens.m4 [data-pen=undo] .ic,.pens.m4 [data-pen=clear] .ic{display:none}
+ .talk{min-height:44px;margin:-6px -8px 2px 10px;padding:2px 11px 2px 9px;font-size:15px;gap:4px}.talk .ic{width:20px;height:20px}.talknote{font-size:16px}
+ .pens{gap:6px;margin-top:12px}.pens button{font-size:15px;padding:2px 10px;gap:4px;min-height:44px}
+ .field{min-height:60px;padding:2px 10px;gap:6px}.fl,.fu{font-size:17px}.fv{font-size:32px;min-height:38px}.on .fv:after{height:26px}
+ .pad{gap:6px}.pad button{height:52px;font-size:27px}.say{grid-template-columns:52px minmax(0,1fr);font-size:18px;padding:10px 12px 10px 8px}.say.ok{font-size:21px}
+ .opts{gap:8px}.opts button{min-height:56px;font-size:19px;padding:6px 6px}.opts.expr button{font-size:21px}.opts.pics{grid-template-columns:1fr 1fr}.opts.pics button{min-height:110px}.opts.short.n3 button{font-size:18px;padding:6px 1px}
+ .a{padding:12px 0 0;gap:10px}.field{min-height:52px}.pad button{height:46px}.act .go{min-height:50px}.say{line-height:1.45;padding:8px 12px 8px 8px}.say p+p{margin-top:4px}.figbox{margin-top:8px}.figbox .fig{max-height:23vh}.figbox .fig[aria-label=點點板]{max-height:42vh}.figbox .fig.chart{max-height:none}.figbox .fig.same,.figbox .fig[aria-label=兩個全等的三角形]{max-height:none}.pens{margin-top:10px}
+ .steps li{font-size:19px}.trace{font-size:24px}.data{font-size:15px}.data th,.data td{padding:2px 5px}.data caption{font-size:18px}
+ .cols{padding:4px 16px}.log table{font-size:18px}
+}
+@media (orientation:landscape) and (min-width:900px) and (max-height:760px){.ask.marks,.ask.long.marks{font-size:25px;line-height:1.8}.figbox .fig{max-height:46vh}.paper{min-height:0}.pad button{height:52px}.field{min-height:62px}.go{min-height:54px}.say{font-size:19px;line-height:1.5;padding:10px 16px 10px 10px}.say.ok{font-size:25px}.steps li{padding:7px 0 7px 44px;font-size:20px}.steps li:before{top:7px}.opts button{min-height:58px}.a{gap:12px;padding-bottom:8px}.bar,.play .bar{height:64px}.play{grid-template-rows:64px minmax(0,1fr)}.two{padding-bottom:100px}.unit .tip{display:none}.skill{min-height:58px;margin-bottom:8px}.menu .or{margin-top:14px}.pic img{width:88%;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.on .fv:after{animation:none}}
+
+.nw{white-space:nowrap}.op{display:inline-block;margin:0 .1em;font-size:1.12em;line-height:.8}
+.paper.rule{background-image:linear-gradient(#efe6d0 1px,transparent 1px),linear-gradient(90deg,#efe6d0 1px,transparent 1px);background-size:44px 44px}
+[hidden]{display:none!important}
+.fig.same{width:168px;max-width:none}
+@media (max-width:600px){.fig.same{width:136px}}
+@media (max-width:600px){.opts.expr.n3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.ART={"land": "img/land.webp", "port": "img/port.webp", "u6": "img/u6.webp", "u7": "img/u7.webp", "u8": "img/u8.webp", "u9": "img/u9.webp", "u10": "img/u10.webp", "u11": "img/u11.webp", "bird": "img/bird.webp", "cl": "img/cl.webp", "cr": "img/cr.webp"};window.SIG="<svg class=\"jx-sig\" role=\"img\" aria-label=\"Jasmine 迦\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-6.6 48.6 243.4 77.3\" fill=\"#8a847c\"><path d=\"M16.62 122.92Q10.92 122.92 6.33 121.0Q1.74 119.08 -0.9299999999999998 115.42Q-3.5999999999999996 111.76 -3.5999999999999996 106.6Q-3.5999999999999996 101.8 -1.7399999999999998 98.71000000000001Q0.12 95.62 2.34 94.06Q3.5999999999999996 93.16 4.68 92.77Q5.76 92.38 6.12 92.38Q6.4799999999999995 92.38 6.4799999999999995 92.68Q6.4799999999999995 92.98 6.18 93.16Q3.06 95.02 1.4100000000000001 98.44Q-0.24 101.86 -0.24 105.94Q-0.24 110.62 1.92 114.07Q4.08 117.52 7.92 119.38Q11.76 121.24 16.8 121.24Q25.32 121.24 33.06 114.52Q40.8 107.8 48.0 95.8Q50.699999999999996 91.18 53.099999999999994 86.26Q55.5 81.34 57.66 76.53999999999999Q59.82 71.86 61.769999999999996 68.11Q63.72 64.36 65.19 61.78Q66.66 59.2 67.32 58.18Q52.14 60.22 43.83 64.66Q35.519999999999996 69.1 35.519999999999996 76.06Q35.519999999999996 79.66 37.379999999999995 81.43Q39.24 83.2 41.64 83.2Q43.98 83.2 46.349999999999994 81.7Q48.72 80.2 50.31 77.53Q51.9 74.86 51.9 71.32Q51.9 69.58 50.82 68.5Q50.82 67.9 51.419999999999995 67.9Q52.14 67.9 52.71 68.98Q53.28 70.06 53.28 71.68Q53.28 75.7 51.39 78.61Q49.5 81.52 46.59 83.08Q43.68 84.64 40.62 84.64Q38.28 84.64 36.18 83.62Q34.08 82.6 32.73 80.5Q31.38 78.4 31.38 75.28Q31.38 71.2 34.11 68.17Q36.839999999999996 65.14 41.78999999999999 62.980000000000004Q46.739999999999995 60.82 53.489999999999995 59.260000000000005Q60.239999999999995 57.7 68.34 56.56Q70.02 54.22 71.43 52.9Q72.84 51.58 74.52 51.58Q75.48 51.58 76.05 52.06Q76.61999999999999 52.54 76.61999999999999 53.5Q76.61999999999999 54.88 75.47999999999999 55.75Q74.34 56.620000000000005 72.6 57.13Q70.86 57.64 69.12 57.940000000000005Q66.89999999999999 61.78 65.25 65.83Q63.599999999999994 69.88 62.19 74.11Q60.78 78.34 59.19 82.75Q57.599999999999994 87.16 55.44 91.78Q50.94 101.32 45.06 108.31Q39.18 115.3 32.04 119.11Q24.9 122.92 16.62 122.92ZM70.2 56.440000000000005Q72.66 56.02 73.5 55.39Q74.34 54.760000000000005 74.34 54.22Q74.34 53.5 73.61999999999999 53.5Q72.96 53.5 72.03 54.49Q71.1 55.480000000000004 70.2 56.440000000000005Z M74.88 100.18Q73.5 100.18 72.45 99.4Q71.4 98.62 71.4 96.22Q71.4 95.2 71.55000000000001 94.30000000000001Q71.7 93.4 71.94 92.38Q71.4 93.28 70.44 94.6Q69.48 95.92 68.31 97.18Q67.14 98.44 65.91 99.28Q64.68 100.12 63.6 100.12Q62.04 100.12 61.08 98.71000000000001Q60.12 97.3 60.12 95.02Q60.12 92.56 61.26 89.74000000000001Q62.4 86.92 64.38 84.34Q66.36 81.76 68.94 80.14Q71.52 78.52 74.34 78.52Q75.72 78.52 76.97999999999999 78.97Q78.24 79.42 79.2 80.44Q79.62 80.86 79.62 81.4Q79.62 81.76 79.32 82.0Q79.02 82.24000000000001 78.53999999999999 82.12Q77.88 80.02 75.72 80.02Q74.7 80.02 73.38 80.68Q71.76 81.52 69.93 83.35Q68.1 85.18 66.50999999999999 87.49000000000001Q64.92 89.8 63.900000000000006 92.14Q62.88 94.48 62.88 96.4Q62.88 98.38 64.38 98.38Q65.7 98.38 67.11 97.12Q68.52 95.86 69.81 93.97Q71.1 92.08 72.18 90.22Q73.26 88.36 73.86 87.22Q74.75999999999999 85.6 75.53999999999999 84.52Q76.32 83.44 77.75999999999999 83.44Q78.42 83.44 79.08 83.62Q79.74 83.8 80.46000000000001 83.68Q78.66 85.48 77.31 87.94Q75.96000000000001 90.4 75.24000000000001 92.77000000000001Q74.52 95.14 74.52 96.76Q74.52 98.56 75.72 98.56Q76.68 98.56 77.79 97.48Q78.9 96.4 79.95 94.75Q81.0 93.1 81.9 91.39Q82.8 89.68 83.34 88.42Q83.64 88.42 83.85 88.48Q84.06 88.54 84.06 88.96000000000001Q84.0 89.2 83.85 89.47Q83.7 89.74 83.4 90.4Q82.92 91.36 82.08 92.97999999999999Q81.24 94.6 80.1 96.25Q78.96000000000001 97.9 77.64 99.04Q76.32 100.18 74.88 100.18Z M84.6 100.24Q82.14 100.24 80.61 98.71000000000001Q79.08 97.18 79.08 95.5Q79.08 94.12 79.77 92.95Q80.46 91.78 81.6 91.78L81.66 91.66Q82.97999999999999 89.26 84.21 86.77000000000001Q85.44 84.28 86.94 81.46000000000001Q88.2 79.12 89.67 77.62Q91.14 76.12 93.12 76.12Q93.6 76.12 94.44 76.33Q95.28 76.53999999999999 95.28 77.2Q95.28 77.68 94.74 77.68Q94.32 77.68 93.81 77.44Q93.3 77.2 93.0 77.2Q91.86 77.2 91.08 78.52000000000001Q90.3 79.84 90.3 81.34Q90.3 82.96000000000001 90.84 84.25Q91.38 85.54 92.1 86.74000000000001Q92.82 87.94 93.35999999999999 89.17Q93.89999999999999 90.4 93.89999999999999 91.84Q93.89999999999999 94.72 92.78999999999999 96.49000000000001Q91.67999999999999 98.26 89.88 99.16H89.94Q93.12 99.16 95.19 96.19Q97.25999999999999 93.22 99.3 88.42Q100.02 88.42 100.02 88.96000000000001Q98.88 91.66 97.5 94.24Q96.12 96.82 94.25999999999999 98.5Q92.39999999999999 100.18 89.7 100.18Q88.56 100.18 87.6 99.94Q86.22 100.24 84.6 100.24ZM83.7 93.88Q83.7 95.32 84.36 96.63999999999999Q85.02 97.96 86.75999999999999 98.62Q88.32 97.72 89.19 95.83Q90.06 93.94 90.06 91.9Q90.06 90.22 89.7 88.47999999999999Q89.34 86.74 88.95 85.06Q88.56 83.38 88.56 82.06Q88.56 81.64 88.59 81.31Q88.62 80.98 88.67999999999999 80.68Q87.6 82.3 86.49 84.46000000000001Q85.38 86.62 84.36 88.6Q83.34 90.58 82.5 91.84Q83.7 92.02 83.7 93.88ZM81.72 96.88Q81.72 97.84 82.38 98.56Q83.03999999999999 99.28 84.36 99.28Q84.96 99.28 85.5 99.16Q84.24 98.38 83.49 97.18Q82.74 95.98 82.74 94.42Q82.2 95.02 81.96000000000001 95.65Q81.72 96.28 81.72 96.88Z M93.53999999999999 100.3Q95.75999999999999 96.04 97.74 91.75Q99.72 87.46000000000001 101.75999999999999 83.62Q102.96 81.46000000000001 103.77 80.59Q104.58 79.72 105.96 79.72Q106.44 79.72 106.97999999999999 79.87Q107.52 80.02 108.05999999999999 80.02Q108.41999999999999 80.02 108.6 79.96000000000001Q107.75999999999999 80.44 106.44 82.33Q105.11999999999999 84.22 103.74 86.68Q102.36 89.14 101.27999999999999 91.3Q102.41999999999999 89.92 103.64999999999999 88.53999999999999Q104.88 87.16 106.38 85.9Q107.69999999999999 84.76 109.16999999999999 83.41Q110.63999999999999 82.06 112.07999999999998 81.1Q113.52 80.14 114.6 80.14Q115.02 80.14 115.13999999999999 80.2Q116.28 80.68 116.28 81.76Q116.28 82.12 115.97999999999999 82.84Q115.19999999999999 84.88 113.97 87.00999999999999Q112.74 89.14 111.66 91.3Q112.55999999999999 90.22 113.91 88.66Q115.25999999999999 87.1 116.63999999999999 85.9Q117.96 84.7 120.0 83.38Q122.03999999999999 82.06 124.02 81.1Q126.0 80.14 127.19999999999999 80.14Q127.61999999999999 80.14 127.8 80.2Q127.8 80.2 127.13999999999999 81.37Q126.47999999999999 82.53999999999999 125.49 84.42999999999999Q124.5 86.32 123.47999999999999 88.44999999999999Q122.46 90.58 121.64999999999999 92.53Q120.83999999999999 94.48 120.6 95.8Q120.41999999999999 96.58 120.41999999999999 97.24Q120.41999999999999 98.2 120.77999999999999 98.5Q121.13999999999999 98.8 121.55999999999999 98.8Q122.75999999999999 98.8 123.92999999999999 97.78Q125.1 96.76 126.24 95.17Q127.38 93.58 128.31 91.78Q129.24 89.98 129.89999999999998 88.42Q130.62 88.42 130.62 88.96000000000001Q129.95999999999998 90.58 128.96999999999997 92.53Q127.97999999999999 94.48 126.72 96.22Q125.46 97.96 123.96 99.1Q122.46 100.24 120.72 100.24Q119.46 100.24 118.35 99.4Q117.24 98.56 117.24 96.28Q117.24 93.82 118.41 91.36Q119.57999999999998 88.9 120.83999999999999 86.86Q121.44 85.84 121.44 85.24Q121.44 84.52 120.72 84.52Q120.11999999999999 84.52 119.07 85.12Q118.02 85.72 116.46 87.22Q115.5 88.12 114.21 89.71000000000001Q112.91999999999999 91.3 111.6 93.16Q110.27999999999999 95.02 109.32 96.82Q108.35999999999999 98.62 108.05999999999999 100.0Q107.16 100.0 106.62 99.25Q106.08 98.5 106.08 97.48Q106.08 97.3 106.08 97.12Q106.08 96.94 106.13999999999999 96.7Q106.44 94.84 107.1 93.55000000000001Q107.75999999999999 92.26 108.6 90.52Q109.02 89.74 109.56 88.69Q110.1 87.64 110.52 86.65Q110.94 85.66 110.94 85.0Q110.94 84.4 110.46 84.4Q109.91999999999999 84.4 109.04999999999998 84.94Q108.17999999999999 85.48 107.39999999999999 86.17Q106.61999999999999 86.86 106.19999999999999 87.22Q104.69999999999999 88.66 102.57 91.36Q100.44 94.06 97.91999999999999 99.04Q97.55999999999999 99.7 97.07999999999998 99.85Q96.6 100.0 95.58 100.0Q94.91999999999999 100.0 94.47 100.03Q94.02 100.06 93.53999999999999 100.3Z M131.57999999999998 100.0Q129.35999999999999 100.0 128.45999999999998 98.71000000000001Q127.55999999999999 97.42 127.55999999999999 95.74Q127.55999999999999 94.84 127.76999999999998 93.91Q127.97999999999999 92.98 128.27999999999997 92.2L132.29999999999998 81.94Q132.48 81.46000000000001 132.48 81.1Q132.48 80.5 132.18 80.05Q131.88 79.6 131.76 79.42L135.05999999999997 79.3Q135.95999999999998 79.24000000000001 136.34999999999997 79.51Q136.73999999999998 79.78 136.73999999999998 80.14Q136.73999999999998 80.5 136.32 81.46000000000001Q135.71999999999997 82.9 134.7 85.06Q133.67999999999998 87.22 132.69 89.5Q131.7 91.78 131.01 93.75999999999999Q130.32 95.74 130.32 96.82Q130.32 97.6 130.70999999999998 98.14Q131.1 98.68 132.05999999999997 98.68Q133.32 98.68 134.54999999999998 97.69Q135.77999999999997 96.7 136.85999999999999 95.14Q137.94 93.58 138.87 91.78Q139.79999999999998 89.98 140.45999999999998 88.42Q141.17999999999998 88.42 141.17999999999998 88.96000000000001Q140.57999999999998 90.46000000000001 139.62 92.38Q138.66 94.3 137.43 96.00999999999999Q136.2 97.72 134.73 98.86Q133.26 100.0 131.57999999999998 100.0ZM136.92 75.58Q136.14 75.58 135.57 74.97999999999999Q134.99999999999997 74.38 134.99999999999997 73.54Q134.99999999999997 72.52 135.83999999999997 71.71000000000001Q136.67999999999998 70.9 137.7 70.9Q138.54 70.9 139.14 71.44Q139.73999999999998 71.98 139.73999999999998 72.82Q139.73999999999998 73.9 138.89999999999998 74.74000000000001Q138.05999999999997 75.58 136.92 75.58Z M134.7 100.48Q136.85999999999999 96.1 138.83999999999997 91.81Q140.82 87.52 142.92 83.62Q144.11999999999998 81.46000000000001 144.95999999999998 80.59Q145.79999999999998 79.72 147.17999999999998 79.72Q147.66 79.72 148.2 79.87Q148.73999999999998 80.02 149.27999999999997 80.02Q149.64 80.02 149.82 79.96000000000001Q148.98 80.44 147.63 82.33Q146.27999999999997 84.22 144.89999999999998 86.68Q143.51999999999998 89.14 142.44 91.3Q143.57999999999998 89.92 144.83999999999997 88.53999999999999Q146.1 87.16 147.6 85.9Q149.04 84.64 151.05 83.28999999999999Q153.06 81.94 154.98 81.03999999999999Q156.89999999999998 80.14 158.04 80.14Q158.45999999999998 80.14 158.64 80.2Q158.64 80.2 157.98 81.37Q157.32 82.53999999999999 156.32999999999998 84.42999999999999Q155.33999999999997 86.32 154.32 88.44999999999999Q153.29999999999998 90.58 152.48999999999998 92.53Q151.67999999999998 94.48 151.44 95.8Q151.26 96.58 151.26 97.24Q151.26 98.2 151.62 98.5Q151.98 98.8 152.39999999999998 98.8Q153.54 98.8 154.74 97.78Q155.94 96.76 157.05 95.17Q158.16 93.58 159.12 91.78Q160.07999999999998 89.98 160.73999999999998 88.42Q161.45999999999998 88.42 161.45999999999998 88.96000000000001Q160.79999999999998 90.58 159.81 92.53Q158.82 94.48 157.58999999999997 96.22Q156.35999999999999 97.96 154.85999999999999 99.1Q153.35999999999999 100.24 151.61999999999998 100.24Q150.42 100.24 149.13 99.4Q147.83999999999997 98.56 147.83999999999997 96.28Q147.83999999999997 95.62 147.95999999999998 94.87Q148.07999999999998 94.12 148.38 93.22Q148.85999999999999 92.02 149.51999999999998 90.64Q150.17999999999998 89.26 151.67999999999998 86.86Q152.1 86.2 152.19 85.84Q152.27999999999997 85.48 152.27999999999997 85.24Q152.27999999999997 84.52 151.61999999999998 84.52Q151.07999999999998 84.52 150.02999999999997 85.12Q148.98 85.72 147.42 87.22Q145.92 88.66 143.84999999999997 91.3Q141.77999999999997 93.94 139.07999999999998 99.1Q138.66 99.88 138.14999999999998 99.94Q137.64 100.0 136.73999999999998 100.06Q136.14 100.12 135.59999999999997 100.15Q135.05999999999997 100.18 134.7 100.48Z M165.06 100.24Q162.83999999999997 100.24 161.07 98.8Q159.29999999999998 97.36 159.29999999999998 94.42Q159.29999999999998 91.96000000000001 160.40999999999997 89.2Q161.51999999999998 86.44 163.34999999999997 84.00999999999999Q165.17999999999998 81.58 167.42999999999998 80.05Q169.67999999999998 78.52 171.95999999999998 78.52Q173.1 78.52 174.18 79.18Q175.26 79.84 175.26 81.46000000000001Q175.26 82.96000000000001 174.12 84.76Q172.98 86.56 170.88 88.12Q169.98 88.78 168.6 89.38Q167.22 89.98 165.83999999999997 90.37Q164.45999999999998 90.76 163.56 90.76Q163.26 91.48 162.99 92.68Q162.72 93.88 162.72 95.14Q162.72 96.64 163.32 97.84Q163.92 99.04 165.54 99.04Q167.51999999999998 99.04 169.23 97.9Q170.94 96.76 172.29 95.02000000000001Q173.64 93.28 174.6 91.48Q175.56 89.68 176.1 88.42Q176.82 88.42 176.82 88.96000000000001Q176.04 90.64 175.05 92.62Q174.06 94.6 172.70999999999998 96.31Q171.35999999999999 98.02 169.46999999999997 99.13Q167.57999999999998 100.24 165.06 100.24ZM163.98 89.68Q164.82 89.68 166.8 89.05000000000001Q168.78 88.42 170.39999999999998 87.04Q171.95999999999998 85.66 172.79999999999998 84.00999999999999Q173.64 82.36 173.64 81.22Q173.64 79.9 172.67999999999998 79.9Q171.95999999999998 79.9 170.7 80.86Q169.44 81.82 167.57999999999998 84.1Q166.44 85.54 165.42 87.22Q164.39999999999998 88.9 163.98 89.68Z\"/><path d=\"M197.11 95.82380952380952Q204.76 94.17380952380952 210.51 95.52380952380952Q213.01 96.07380952380952 213.185 96.22380952380952Q213.36 96.37380952380953 216.66 96.87380952380953Q224.86 98.02380952380952 225.61 98.52380952380952Q226.11 98.82380952380952 229.335 98.67380952380952Q232.56 98.52380952380952 233.185 98.94880952380953Q233.81 99.37380952380953 233.81 99.57380952380952Q233.81 100.02380952380952 233.185 100.57380952380953Q232.56 101.12380952380953 232.01 101.17380952380952Q231.21 101.42380952380952 230.61 101.52380952380952Q225.91 102.52380952380952 222.76 101.42380952380952Q213.81 98.17380952380952 210.435 97.34880952380952Q207.06 96.52380952380952 203.76 96.62380952380953Q200.96 96.77380952380952 198.81 97.57380952380952Q196.51 98.32380952380952 194.08499999999998 98.49880952380951Q191.66 98.67380952380952 190.46 98.17380952380952Q189.36 97.67380952380952 188.96 97.12380952380953Q188.51 96.62380952380953 188.26 95.62380952380953Q188.01 94.62380952380953 188.31 94.34880952380952Q188.61 94.07380952380952 188.985 94.42380952380952Q189.36 94.77380952380952 190.085 94.94880952380953Q190.81 95.12380952380953 191.51 95.84880952380952Q192.21 96.57380952380952 192.735 96.57380952380952Q193.26 96.57380952380952 197.11 95.82380952380952ZM189.66 62.82380952380952Q189.86 62.82380952380952 191.96 63.923809523809524Q194.06 65.02380952380952 194.31 65.22380952380952Q194.66 65.57380952380952 194.20999999999998 66.04880952380952Q193.76 66.52380952380952 193.76 66.69880952380952Q193.76 66.87380952380951 192.26 68.67380952380952Q190.76 70.47380952380952 190.76 70.97380952380952Q190.76 72.02380952380952 189.91 70.87380952380951Q189.51 70.32380952380952 189.16 69.47380952380952Q188.86 68.72380952380952 188.835 68.14880952380952Q188.81 67.57380952380952 189.01 66.07380952380952Q189.31 63.67380952380952 189.435 63.24880952380952Q189.56 62.82380952380952 189.66 62.82380952380952ZM214.96 61.72380952380952Q216.11 61.97380952380952 216.96 63.27380952380952Q217.51 64.02380952380952 217.58499999999998 64.29880952380952Q217.66 64.57380952380953 217.36 64.72380952380952Q216.96 65.07380952380952 216.96 65.27380952380952Q216.96 65.72380952380952 216.435 66.44880952380953Q215.91 67.17380952380952 215.31 67.52380952380952Q214.91 67.82380952380952 214.11 68.99880952380951Q213.31 70.17380952380952 213.21 70.67380952380952Q213.16 70.82380952380952 214.76 70.97380952380952Q217.31 71.17380952380952 218.31 72.07380952380953Q219.31 72.97380952380952 218.46 74.32380952380952Q217.86 75.27380952380952 218.36 75.62380952380951Q218.46 75.72380952380952 218.71 75.57380952380952Q218.96 75.42380952380952 220.06 76.44880952380953Q221.16 77.47380952380952 222.06 77.47380952380952Q222.81 77.47380952380952 224.61 76.84880952380952Q226.41 76.22380952380952 227.11 75.69880952380953Q227.81 75.17380952380952 228.36 75.17380952380952Q228.91 75.17380952380952 229.21 74.72380952380952Q229.66 74.12380952380951 231.385 74.4738095238095Q233.11 74.82380952380952 233.11 75.57380952380952Q233.11 75.87380952380951 232.135 77.14880952380952Q231.16 78.42380952380952 230.985 79.44880952380953Q230.81 80.47380952380952 230.36 81.12380952380951Q230.11 81.52380952380952 230.185 81.79880952380952Q230.26 82.07380952380952 230.81 82.92380952380952L231.66 84.12380952380951L230.96 84.67380952380952Q230.46 85.02380952380952 229.66000000000003 85.29880952380952Q228.86 85.57380952380952 228.56 85.37380952380951Q228.41 85.32380952380952 225.96 85.02380952380952Q221.71 84.47380952380952 221.86 83.77380952380952Q222.06 83.47380952380952 222.485 83.47380952380952Q222.91 83.47380952380952 223.61 83.09880952380952Q224.31 82.72380952380952 224.66 82.72380952380952Q225.01 82.72380952380952 225.91 82.29880952380952Q226.81 81.87380952380951 226.81 81.17380952380952Q226.81 80.47380952380952 227.435 79.39880952380952Q228.06 78.32380952380952 227.885 78.17380952380952Q227.71 78.02380952380952 226.81 78.39880952380952Q225.91 78.77380952380952 224.16 78.92380952380952L222.41 79.07380952380952L222.46 80.87380952380951Q222.56 82.62380952380951 222.11 83.07380952380952Q221.26 83.92380952380952 220.86 83.27380952380952Q220.71 82.97380952380952 220.26 82.97380952380952Q219.81 82.97380952380952 219.26 82.37380952380951Q218.56 81.67380952380952 218.06 77.37380952380951Q217.91 76.22380952380952 217.735 76.22380952380952Q217.56 76.22380952380952 217.06 77.27380952380952L215.81 79.82380952380952Q215.06 81.37380952380951 214.61 83.57380952380952Q214.16 85.77380952380952 213.66 87.22380952380952Q213.16 88.67380952380952 213.16 89.57380952380952Q213.16 90.22380952380952 213.01 90.44880952380953Q212.86 90.67380952380952 212.26 90.92380952380952Q211.41 91.27380952380952 210.885 90.97380952380952Q210.36 90.67380952380952 208.91 89.07380952380952Q207.86 87.97380952380952 207.01 86.57380952380953Q206.16 85.17380952380952 206.16 84.62380952380951Q206.16 83.82380952380952 207.21 84.52380952380952Q207.51 84.72380952380952 207.76 85.02380952380952Q208.46 85.72380952380952 209.41000000000003 86.24880952380951Q210.36 86.77380952380952 211.03500000000003 86.77380952380952Q211.71 86.77380952380952 212.06 86.14880952380952Q212.41 85.52380952380952 212.81 83.77380952380952Q213.21 81.87380952380951 214.06 78.32380952380952Q215.46 72.47380952380952 214.56 71.92380952380952Q214.21 71.67380952380952 213.21 71.92380952380952Q212.41 72.12380952380951 212.06 72.4738095238095Q211.71 72.82380952380952 211.06 74.12380952380951Q207.96 79.82380952380952 205.96 82.42380952380952Q205.11 83.42380952380952 203.56 86.42380952380952Q202.01 89.42380952380952 201.635 89.92380952380952Q201.26 90.42380952380952 199.70999999999998 91.82380952380953Q198.16 93.22380952380952 197.56 93.62380952380953Q197.11 93.92380952380952 197.085 94.04880952380952Q197.06 94.17380952380952 197.26 94.52380952380952Q197.56 95.02380952380952 197.21 95.32380952380952Q196.76 95.52380952380952 195.66 95.24880952380951Q194.56 94.97380952380952 194.06 94.47380952380952Q191.96 92.37380952380953 190.76 89.92380952380952Q190.21 88.72380952380952 189.46 86.17380952380952Q188.71 83.62380952380951 188.71 82.72380952380952Q188.71 81.22380952380952 188.16 81.22380952380952Q187.91 81.22380952380952 186.70999999999998 80.49880952380951Q185.51 79.77380952380952 185.36 78.87380952380951Q185.16 77.97380952380952 185.36 77.72380952380952Q185.56 77.47380952380952 186.26 77.97380952380952Q186.96 78.52380952380952 188.81 78.67380952380952Q190.76 78.77380952380952 191.26 79.29880952380952Q191.76 79.82380952380952 191.76 81.87380952380951Q191.81 83.97380952380952 191.61 84.42380952380952Q191.41 84.87380952380951 191.61 86.97380952380952Q191.76 88.37380952380953 191.95999999999998 89.04880952380952Q192.16 89.72380952380952 192.91 90.77380952380952Q194.91 93.92380952380952 196.01 93.47380952380952Q196.31 93.37380952380953 196.41 92.87380952380953Q196.56 92.17380952380952 197.535 91.14880952380952Q198.51 90.12380952380953 199.91 88.17380952380952L202.01 85.02380952380952Q204.61 81.17380952380952 206.985 77.32380952380953Q209.36 73.47380952380952 209.36 73.12380952380951Q209.36 72.97380952380952 209.31 72.94880952380953Q209.26 72.92380952380952 208.91 73.02380952380952Q208.56 73.12380952380951 208.035 73.37380952380951Q207.51 73.62380952380951 206.56 74.02380952380952Q204.26 75.17380952380952 202.51 75.72380952380952Q201.26 76.12380952380951 200.83499999999998 76.12380952380951Q200.41 76.12380952380951 199.36 75.87380952380951Q197.56 75.27380952380952 197.035 74.99880952380951Q196.51 74.72380952380952 196.21 74.12380952380951Q195.81 73.32380952380952 195.81 73.24880952380951Q195.81 73.17380952380952 197.285 73.17380952380952Q198.76 73.17380952380952 202.635 72.27380952380952Q206.51 71.37380952380951 208.61 71.17380952380952L210.71 71.02380952380952L212.11 67.67380952380952Q213.51 64.22380952380952 213.485 63.448809523809516Q213.46 62.67380952380952 213.66 62.07380952380952Q213.86 61.57380952380952 214.03500000000003 61.548809523809524Q214.21 61.52380952380952 214.96 61.72380952380952Z\"/></svg>";window.CAN_SHARE=true;</script>
+<script>/* 題庫：五個單元二十五種題型，加上進階區五種多步驟應用題。題目都是程式依單元重點現場出的，沒有抄課本或習作。
+   小數一律用「幾個 0.01」的整數來算，避免電腦小數誤差。 */
+const Core=(()=>{
+const S='−',M='×',D='÷';
+let R=Math.random;
+const setRng=f=>{R=f};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const chance=p=>R()<p;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const until=(f,ok)=>{for(let i=0;i<4000;i++){const x=f();if(ok(x))return x}throw Error('出題失敗')};
+const dec=n=>{const s=n<0?S:'';n=Math.abs(n);const a=Math.floor(n/100),b=n%100;return s+a+(b?'.'+String(b).padStart(2,'0').replace(/0$/,''):'')};
+const dec2=n=>Math.floor(n/100)+'.'+String(n%100).padStart(2,'0');
+/* 讀學生輸入：整數、小數都換成「幾個 0.01」；看不懂回傳 null */
+const parse=t=>{const m=/^(\d+)(?:\.(\d*))?$/.exec(String(t).trim());if(!m)return null;const f=m[2]||'';if(f.length>2&&/[1-9]/.test(f.slice(2)))return NaN;return Number(m[1])*100+Number((f+'00').slice(0,2))};
+const names=['小安','小禾','阿樹','小晨','樂樂','小葵'];
+
+/* ---------- 併式計算：一步一步寫出來 ---------- */
+function reduce(e){ // 回傳每一步的算式；除不盡或變負數回傳 null
+  const out=[e];let g=0;
+  while(!/^\d+$/.test(e)){
+    if(g++>6)return null;
+    let m=/\((\d+)([+−×÷])(\d+)\)/.exec(e)||/(\d+)([×÷])(\d+)/.exec(e)||/(\d+)([+−])(\d+)/.exec(e);if(!m)return null;
+    const a=+m[1],b=+m[3],v=m[2]=='+'?a+b:m[2]==S?a-b:m[2]==M?a*b:a/b;
+    if(!Number.isInteger(v)||v<0)return null;
+    e=e.slice(0,m.index)+v+e.slice(m.index+m[0].length);out.push(e);
+  }
+  return out;
+}
+/* ---------- 念題目：把畫面上的題目換成念得出來的中文 ----------
+   數字和符號全部先換成中文字，不靠每一台裝置自己猜；只念畫面上已經看得到的，不念答案 */
+const CN='零一二三四五六七八九';
+const cn=n=>{n=+n;if(n<10)return CN[n];let o='',gap=0;[[10000,'萬'],[1000,'千'],[100,'百'],[10,'十']].forEach(([w,u])=>{const d=Math.floor(n/w);n%=w;if(d){o+=(gap&&o?'零':'')+(d==2&&w>10?'兩':d>9?cn(d):CN[d])+u;gap=0}else gap=1});if(n)o+=(gap&&o?'零':'')+CN[n];return o.replace(/^一十/,'十')};
+const MEAS='個盒本枝塊籃顆組班位輛片公袋箱面圈捲段張條人元度天杯份隻次層';
+const say=t=>String(t).replace(/<[^>]+>/g,'').replace(/[「」]/g,'')
+  .replace(/ *(\d+)(?:\.(\d+))? *([^\d\s])?/g,(m,a,f,u='')=>(f?cn(a)+'點'+[...f].map(d=>CN[d]).join(''):a=='2'&&MEAS.includes(u||'x')?'兩':cn(a))+u)
+  .replace(/\(/g,'左括號，').replace(/\)/g,'，右括號，').replace(/÷/g,'除以').replace(/×/g,'乘以').replace(/[−－]/g,'減').replace(/[+＋]/g,'加').replace(/＝/g,'等於').replace(/：/g,'，').replace(/，+/g,'，').replace(/，$/,'');
+const speech=(q,part=0,ask=1)=>{const p=q.parts[part],o=[say(q.text)];if(q.lines)o.push('上面的算式是，'+say(q.lines[0]),'下面的算式是，'+say(q.lines[1]));if(q.big)o.push(say(q.big));if(q.cmp)o.push(`左邊是${say(q.cmp[0])}，右邊是${say(q.cmp[1])}`);if(ask&&p.ask)o.push(say(p.ask));if(ask&&p.show)o.push(say(p.show));
+  return o.map(t=>/[。？]$/.test(t)?t:t+'。').join('')};
+const val=e=>{const r=reduce(e);return r?+r[r.length-1]:null};
+const real=e=>Function('return '+e.replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/'))();
+const firstOp=e=>{const m=/\((\d+[+−×÷]\d+)\)/.exec(e)||/(\d+[×÷]\d+)/.exec(e)||/(\d+[+−]\d+)/.exec(e);return m[1]};
+
+/* ---------- 直式除法 ---------- */
+function divSteps(n,d){
+  const ds=String(n).split('').map(Number),st=[];let cur=0,on=false;
+  ds.forEach((x,i)=>{cur=cur*10+x;const q=Math.floor(cur/d);if(q||on||i==ds.length-1){on=true;st.push({i,part:cur,q,prod:q*d,rem:cur-q*d});cur-=q*d}});
+  return st;
+}
+const near=d=>d<10?d:d<100?Math.round(d/10)*10:Math.round(d/100)*100;
+function divHints(n,d){
+  const st=divSteps(n,d),a=st[0],z=near(d),est=Math.max(1,Math.min(9,Math.floor(a.part/z))),k=String(a.part).length;
+  const h1=(k>1?`${String(n).slice(0,k-1)} 比 ${d} 小，不夠分，所以先看前 ${k} 位 <b>${a.part}</b>。`:`先看最前面的 <b>${a.part}</b>。`)+
+    (d<10?`${a.part} 裡面最多有幾個 ${d}？想想 ${d} 的乘法。`:z==d?`${a.part} 裡面最多有幾個 ${d}？`:a.part<z?`把 ${d} 看成 ${z}，和 ${a.part} 差不多，先試 <b>1</b>。`:`把 ${d} 看成 ${z}，${a.part} 大約有 <b>${est}</b> 個 ${z}，先試 ${est}。`+(est!=a.q?'乘出來太大，就減 1 再試；剩下的還夠分，就加 1 再試。':''));
+  const h2=`第一步是 ${d}${M}${a.q}＝${a.prod}，${a.part}${S}${a.prod}＝${a.rem}。`+(st[1]?`把下一位 ${String(n)[st[1].i]} 拿下來變成 ${st[1].part}，再分一次。`:a.rem?`剩下的 ${a.rem} 比 ${d} 小，就是餘數。`:'剛好分完，沒有餘數。');
+  const sol=st.map((s,j)=>({n:j+1,t:(j?`把 ${String(n)[s.i]} 拿下來，變成 ${s.part}。`:`先看 ${s.part}。`)+(s.q?`${d}${M}${s.q}＝${s.prod}，商寫 <b>${s.q}</b>，剩下 ${s.rem}。`:`${s.part} 比 ${d} 小，不夠分，商要寫 <b>0</b>。`)}));
+  sol.push({n:st.length,t:`答案是 ${fmtQ(Math.floor(n/d),n%d)}。驗算：${d}${M}${Math.floor(n/d)}${n%d?`＋${n%d}`:''}＝${n}。`});
+  return{h1,h2,sol};
+}
+const fmtQ=(q,r)=>r?`${q} 餘 ${r}`:`${q}，沒有餘數`;
+function divDiag(n,d,extra){
+  const Q=Math.floor(n/d),r=n%d;
+  return([q,m])=>{
+    if(q==null||m==null)return null;
+    q/=100;m/=100;
+    if(q==Q&&extra&&m*extra==r&&r)return`商對了。被除數和除數一起劃掉了 ${String(extra).length-1} 個 0，餘數要把 0 補回來。`;
+    if(q==Q)return`商對了，再看看餘數：${n}${S}${d}${M}${Q} 是多少？`;
+    if(m>=d)return q*d+m==n?`餘數 ${m} 沒有比 ${d} 小，表示還可以再分，商要再大一點。`:`餘數一定要比除數 ${d} 小，${m} 太大了。`;
+    const A=String(q),B=String(Q),same=A.replace(/0/g,'')==B.replace(/0/g,'');
+    if(extra&&same&&/^10+$/.test(String(Math.max(q,Q)/Math.min(q,Q))))return q>Q?`商太大了。被除數和除數要劃掉一樣多的 0，再檢查一次各劃掉幾個。`:`商太小了，少了一個 0。算 ${n/extra}${D}${d/extra} 的時候，個位不夠分，商的個位要寫 0。`;
+    if(same)return A.length>B.length?`商的 0 多寫了。每一位的商，要對齊正在分的那一位。`:A.length<B.length?`商少寫了 0。不夠分的那一位，也要寫 0 佔位置。`:`商的 0 寫錯位置了。看看是哪一位不夠分。`;
+    if(q*d+m!=n)return`驗算看看：${d}${M}${q}＋${m}＝${q*d+m}，不是 ${n}。`;
+    return null};
+}
+function divQ(sk,n,d,ask,extra){
+  const h=divHints(n,d);
+  return{skill:sk,text:ask||'算出商和餘數',big:`${n}${D}${d}`,fig:{t:'div',n,d},
+    parts:[{kind:'num',fields:[{l:'商',a:Math.floor(n/d)*100},{l:'餘數',a:n%d*100}],note:'沒有餘數就填 0',hints:[{t:h.h1},{t:h.h2,step:1}],diag:divDiag(n,d,extra),sol:h.sol}]};
+}
+const G={};
+G.d1=L=>{const d=ri(L?6:3,9);const n=until(()=>{const q=chance(.4)?ri(1,9)*100+ri(0,9):ri(L?300:200,Math.floor(9999/d));return q*d+(chance(.4)?0:ri(1,d-1))},n=>n>=1000&&n<=9999);return divQ('d1',n,d)};
+G.d2=L=>{let d,n;until(()=>{d=ri(12,L?98:49);const q=L?ri(21,320):ri(11,99);n=q*d+(chance(.35)?0:ri(1,d-1));return 1},()=>d%10&&n>=(L?1000:200)&&n<=9999);return divQ('d2',n,d)};
+G.d3=L=>{let d,n;until(()=>{d=ri(102,L?640:420);const q=L?ri(11,68):ri(2,9);n=q*d+(chance(.35)?0:ri(1,d-1));return 1},()=>d%10&&n>=(L?1000:300)&&n<=9999);return divQ('d3',n,d)};
+G.d0=L=>{const two=L&&chance(.4),z=two?10:L?100:pick([10,100]);let a,b;until(()=>{b=two?ri(12,35):ri(2,9);a=two?ri(100,980):ri(12,98);return 1},()=>a>b&&a%10&&b%10&&(!L||a%b));
+  const n=a*z,d=b*z,q=divQ('d0',n,d,'兩個數的末尾都有 0，用比較快的方法算出商和餘數',z),r=a%b,Q=Math.floor(a/b),c=String(z).length-1;
+  q.fig={t:'zero',n,d,c};const p=q.parts[0];
+  p.hints=[{t:`把被除數和除數的末尾，一起劃掉一樣多的 0：劃掉 ${c} 個，變成 <b>${a}${D}${b}</b>。`,step:1},{t:`${a}${D}${b}＝${fmtQ(Q,r)}。`+(r?`剩下的 ${r} 其實是 ${r} 個${z==10?'十':'百'}，所以餘數是多少？`:''),step:1}];
+  p.sol=[{n:1,t:`兩個數一起劃掉 ${c} 個 0，${n}${D}${d} 變成 ${a}${D}${b}。`},{n:1,t:`${a}${D}${b}＝${fmtQ(Q,r)}。`},{n:1,t:r?`餘數的 ${r} 是 ${r} 個${z==10?'十':'百'}，要補回 ${c} 個 0，變成 ${r*z}。答案是 ${Q} 餘 ${r*z}。`:`沒有餘數，答案就是 ${Q}。`}];
+  return q};
+G.dw=L=>{
+  const k=ri(0,3),d=ri(12,L?68:36),q=ri(L?21:12,L?64:38),r=ri(1,d-1),n=d*q+r;
+  const st=divHints(n,d),one=(text,a,u,h2,last,dg)=>({skill:'dw',text,fig:{t:'div',n,d,late:1},parts:[{kind:'num',fields:[{l:'答案',a:a*100,u}],hints:[{t:`先列式：${n}${D}${d}，算出商和餘數。`},{t:h2,step:1}],diag:([x])=>x==null?null:dg(x/100),sol:[{n:0,t:`先列式：<b>${n}${D}${d}</b>。`},...st.sol.slice(0,-1),{n:9,t:last}]}]});
+  if(k==0)return one(`林務站有 ${n} 顆松果，每 ${d} 顆裝一袋。全部都要裝起來，至少需要幾個袋子？`,q+1,'個',`${n}${D}${d}＝${q} 餘 ${r}。剩下的 ${r} 顆也要裝，要怎麼辦？`,`商是 ${q}，餘 ${r}。剩下的 ${r} 顆還要 1 個袋子，${q}＋1＝${q+1} 個。`,x=>x==q?`${q} 袋裝滿以後，還剩下 ${r} 顆沒有袋子裝喔。`:null);
+  if(k==1)return one(`一條緞帶長 ${n} 公分，每 ${d} 公分剪一段做裝飾。最多可以剪成幾段？`,q,'段',`${n}${D}${d}＝${q} 餘 ${r}。剩下 ${r} 公分，還夠剪一段嗎？`,`商是 ${q}，剩下 ${r} 公分不夠剪一段，所以最多 ${q} 段。`,x=>x==q+1?`剩下的 ${r} 公分不夠 ${d} 公分，不能再算一段。`:null);
+  if(k==2)return one(`學校有 ${n} 張貼紙，平分給 ${d} 位同學，每個人分到一樣多，一直分到不夠再分。最後剩下幾張？`,r,'張',`${n}${D}${d} 的商是 ${q}。題目問的是「剩下幾張」，要看哪一個數？`,`${n}${D}${d}＝${q} 餘 ${r}，剩下 ${r} 張。`,x=>x==q?`${q} 是每個人分到的張數，題目問的是剩下幾張。`:null);
+  const Z={skill:'dw',text:`一個數除以 ${d}，商是 ${q}，餘數是 ${r}。這個數是多少？`,fig:{t:'rev',q,r,d},parts:[{kind:'num',fields:[{l:'這個數',a:n*100}],hints:[{t:`想成分東西：每份 ${q} 個，分成 ${d} 份，還剩下 ${r} 個。原來一共有幾個？`},{t:`先算 ${q}${M}${d}＝${d*q}，再把剩下的 ${r} 加回來。`}],diag:([x])=>x==d*q*100?`${d*q} 是分掉的，別忘了剩下的 ${r}。`:null,sol:[{t:`每份 ${q} 個，分成 ${d} 份，分掉的有 ${q}${M}${d}＝${d*q}。`},{t:`再加上剩下的 ${r}：${d*q}＋${r}＝${n}。`}]}]};
+  return Z};
+
+/* ---------- 三角形 ---------- */
+const TR=(A,B,C,sc=1)=>{ // 用三個角（度）畫三角形，最長邊 = sc
+  const r=Math.PI/180,a=Math.sin(A*r),b=Math.sin(B*r),c=Math.sin(C*r),m=Math.max(a,b,c);
+  return[[0,0],[c/m*sc,0],[b/m*sc*Math.cos(A*r),-b/m*sc*Math.sin(A*r)]]};
+const spin=(p,deg,flip)=>{const r=deg*Math.PI/180;return p.map(([x,y])=>{if(flip)x=-x;return[x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)]})};
+const len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const sides=p=>[len(p[1],p[2]),len(p[0],p[2]),len(p[0],p[1])]; // a,b,c 對 A,B,C
+const angs=p=>{const[a,b,c]=sides(p),k=(x,y,z)=>Math.acos((y*y+z*z-x*x)/(2*y*z))*180/Math.PI;return[k(a,b,c),k(b,a,c),k(c,a,b)]};
+const ANG={acute:'銳角三角形',right:'直角三角形',obtuse:'鈍角三角形'};
+const angSet=k=>k=='right'?until(()=>{const a=ri(24,66);return[a,90,90-a]},x=>1):k=='obtuse'?until(()=>{const b=ri(104,136),a=ri(16,60);return[a,b,180-a-b]},x=>x[2]>=16):until(()=>{const a=ri(42,78),b=ri(42,78);return[a,b,180-a-b]},x=>x[2]>=40&&x[2]<=78);
+G.t1=L=>{
+  const k=pick(['acute','right','obtuse']),A=angSet(k),num=chance(L?.6:.4),pts=spin(TR(...A),pick([0,25,-30,90,140,200]),chance(.5)),mx=Math.max(...A),nm=ANG[k];
+  const why={acute:'三個角都比 90 度小，才是銳角三角形',right:'有一個角剛好是 90 度，是直角三角形',obtuse:'有一個角比 90 度大，是鈍角三角形'};
+  return{skill:'t1',text:num?`一個三角形的三個角是 ${shuffle(A).join(' 度、')} 度，它是哪一種三角形？`:'看圖判斷，這是哪一種三角形？有直角的話，圖上會畫直角記號。',fig:num?{t:'angles',a:A}:{t:'tri',pts,rt:k=='right'?A.indexOf(90):-1},
+    parts:[{kind:'choice',opts:Object.entries(ANG).map(([v,t])=>({v,t})),a:k,hints:[{t:'先找出<b>最大的那個角</b>，拿它和直角（90 度）比一比。'},{t:num?`最大的角是 ${mx} 度，${mx==90?'剛好等於':mx>90?'比 90 度大':'比 90 度小'}${mx==90?' 90 度':''}。`:(k=='right'?'圖上有直角記號，表示這個角剛好是 90 度。':'圖上用虛線畫了一個直角，看看最大的角比它小，還是比它大？'),step:1}],
+      diag:v=>v=='acute'?'每個三角形都有銳角，不能只看到銳角就決定，要看最大的角。':null,sol:[{n:1,t:`最大的角${num?`是 ${mx} 度`:mx==90?'和直角一樣大':mx>90?'比直角大':'比直角小'}。`},{n:1,t:`${why[k]}。`}]}]}};
+const SC='三邊都不一樣長的三角形';
+G.t2=L=>{
+  const k=pick(['eq','iso','ri','sca']);let pts,lab,ans,ops,why,s;
+  if(k=='eq'){s=ri(4,12);pts=TR(60,60,60);lab=[s,s,s];ans='正三角形';ops=['正三角形','直角三角形','鈍角三角形',SC];why=`三邊都是 ${s} 公分，三邊一樣長的叫正三角形。`}
+  if(k=='iso'){let a,b;until(()=>{a=ri(5,12);b=ri(4,15);return 1},()=>a!=b&&b<1.75*a&&b>.5*a&&Math.abs(b*b-2*a*a)>a*a*.18&&Math.abs(a-b)>=2);const B=Math.acos(b/2/a)*180/Math.PI;pts=TR(B,B,180-2*B);lab=[a,a,b];ans='等腰三角形';ops=['等腰三角形','正三角形','直角三角形',SC];why=`有兩邊都是 ${a} 公分，另一邊是 ${b} 公分。兩邊一樣長的叫等腰三角形。`}
+  if(k=='ri'){s=ri(4,12);pts=TR(45,90,45);lab=[s,null,s];ans='等腰直角三角形';ops=['等腰直角三角形','正三角形','鈍角三角形',SC];why=`有一個直角，而且夾著直角的兩邊都是 ${s} 公分，所以是等腰直角三角形。`}
+  if(k=='sca'){let a,b,c;until(()=>{[a,b,c]=[ri(4,9),ri(6,12),ri(8,15)];return 1},()=>a<b&&b<c&&a+b>c+1.5&&b-a>1&&c-b>1&&Math.abs(a*a+b*b-c*c)>14);const A=Math.acos((b*b+c*c-a*a)/2/b/c)*180/Math.PI,B=Math.acos((a*a+c*c-b*b)/2/a/c)*180/Math.PI;pts=TR(A,B,180-A-B);lab=[a,b,c];ans=SC;ops=[SC,'等腰三角形','正三角形','等腰直角三角形'];why=`三邊是 ${a}、${b}、${c} 公分，沒有一樣長的邊。`}
+  return{skill:'t2',text:k=='ri'?'看圖上標的長度和直角記號，這是哪一種三角形？':'看圖上標的長度，這是哪一種三角形？',fig:{t:'tri',pts:spin(pts,pick([0,0,20,-25,180,90]),chance(.5)),lab,rt:k=='ri'?1:-1},parts:[{kind:'choice',opts:shuffle(ops).map(t=>({v:t,t})),a:ans,hints:[{t:'先看三個邊：有沒有一樣長的？有幾個一樣長？'},{t:k=='ri'?'圖上有直角記號，夾著直角的兩個邊也一樣長。兩個特徵都要說到。':'三邊一樣長是正三角形，兩邊一樣長是等腰三角形，都不一樣長就都不是。'}],diag:()=>null,sol:[{t:why}].concat(k=='eq'?[{t:'正三角形也有兩邊一樣長，算是特別的等腰三角形。'}]:[])}]}};
+G.t3=L=>{const k=ri(0,3);
+  if(k==0){let a,b;until(()=>{a=ri(6,L?25:14);b=ri(4,L?30:15);return 1},()=>a!=b&&b<2*a-2&&Math.abs(a-b)>1);const B=Math.acos(b/2/a)*180/Math.PI;return{skill:'t3',text:`等腰三角形的一個腰長 ${a} 公分，底邊長 ${b} 公分。三個邊合起來是幾公分？`,fig:{t:'tri',pts:TR(B,B,180-2*B),lab:[a,null,b],tick:[0,1]},parts:[{kind:'num',fields:[{l:'三邊合起來',a:(2*a+b)*100,u:'公分'}],hints:[{t:'等腰三角形的兩個<b>腰一樣長</b>。圖上沒有標的那一邊，是幾公分？'},{t:`兩個腰都是 ${a} 公分，底邊 ${b} 公分，三個數加起來。`}],diag:([x])=>x==(a+b)*100?'你只加了兩個邊，還有另一個腰。':null,sol:[{t:`兩個腰一樣長，都是 ${a} 公分。`},{t:`${a}＋${a}＋${b}＝${2*a+b}，合起來 ${2*a+b} 公分。`}]}]}}
+  if(k==1){const s=ri(4,L?45:20);return{skill:'t3',text:`用一條 ${3*s} 公分的鐵絲，剛好圍成一個正三角形。它的一個邊長是幾公分？`,fig:{t:'tri',pts:TR(60,60,60),lab:[null,null,'？'],tick:[0,1,2]},parts:[{kind:'num',fields:[{l:'一個邊',a:s*100,u:'公分'}],hints:[{t:'正三角形的三個邊<b>一樣長</b>，鐵絲被平分成幾段？'},{t:`把 ${3*s} 公分平分成 3 段：${3*s}${D}3。`}],diag:([x])=>x==9*s*100?`${3*s} 公分是三個邊合起來的長度，要用分的。`:null,sol:[{t:'三個邊一樣長，合起來是整條鐵絲。'},{t:`${3*s}${D}3＝${s}，一個邊是 ${s} 公分。`}]}]}}
+  if(k==2){const B=ri(8,14)*5;return{skill:'t3',text:`這是一個等腰三角形，其中一個底角是 ${B} 度。另一個底角是幾度？`,fig:{t:'tri',pts:TR(B,B,180-2*B),ang:[B+'度','？',null],tick:[0,1]},parts:[{kind:'num',fields:[{l:'另一個底角',a:B*100,u:'度'}],hints:[{t:'想像把等腰三角形從中間對摺，左右兩邊會怎麼樣？'},{t:'對摺以後兩個底角會完全疊在一起，所以<b>一樣大</b>。'}],diag:()=>null,sol:[{t:`等腰三角形的兩個底角一樣大，所以也是 ${B} 度。`}]}]}}
+  const s=ri(5,18),b=ri(4,2*s-3)==s?s-1:ri(4,2*s-3),bb=b==s?s+1:b;const B=Math.acos(bb/2/s)*180/Math.PI;return{skill:'t3',text:`等腰三角形三個邊合起來是 ${2*s+bb} 公分，底邊是 ${bb} 公分。一個腰是幾公分？`,fig:{t:'tri',pts:TR(B,B,180-2*B),lab:['？','？',bb],tick:[0,1]},parts:[{kind:'num',fields:[{l:'一個腰',a:s*100,u:'公分'}],hints:[{t:'先把底邊拿掉，剩下的長度就是<b>兩個腰</b>合起來。'},{t:`${2*s+bb}${S}${bb}＝${2*s}，再平分成兩個腰。`}],diag:([x])=>x==2*s*100?`${2*s} 是兩個腰合起來的長度，題目問一個腰。`:null,sol:[{t:`兩個腰合起來：${2*s+bb}${S}${bb}＝${2*s}。`},{t:`${2*s}${D}2＝${s}，一個腰是 ${s} 公分。`}]}]}};
+/* 點點板：整數座標，用整數判斷，不會有誤差 */
+const dotInfo=p=>{const v=(a,b)=>[b[0]-a[0],b[1]-a[1]],dt=(u,w)=>u[0]*w[0]+u[1]*w[1],c=v(p[0],p[1]),b=v(p[0],p[2]),cr=c[0]*b[1]-c[1]*b[0];
+  if(!cr)return{line:true};
+  const ds=[dt(c,b),dt(v(p[1],p[0]),v(p[1],p[2])),dt(v(p[2],p[0]),v(p[2],p[1]))],L2=[dt(v(p[1],p[2]),v(p[1],p[2])),dt(b,b),dt(c,c)];
+  return{line:false,ang:ds.some(x=>x==0)?'right':ds.some(x=>x<0)?'obtuse':'acute',iso:L2[0]==L2[1]||L2[1]==L2[2]||L2[0]==L2[2]}};
+const DOT={right:{n:'直角三角形',ok:i=>i.ang=='right',ex:[[1,1],[1,4],[5,4]],h:['先畫一個直角：沿著點點走一條橫線、一條直線，它們會在一個點碰到。','從一個點往上走幾格，再從同一個點往右走幾格，把兩個尾巴連起來。']},
+  obtuse:{n:'鈍角三角形',ok:i=>i.ang=='obtuse',ex:[[1,4],[3,4],[6,2]],h:['要有一個角<b>比直角大</b>。先畫一條橫線，另一個點要往外斜出去。','先點兩個相鄰的點當底邊，第三個點放在底邊的「外面」，不要在正上方。']},
+  acute:{n:'銳角三角形',ok:i=>i.ang=='acute',ex:[[1,4],[5,4],[3,1]],h:['三個角都要<b>比直角小</b>。第三個點放在底邊的正上方中間試試看。','底邊長一點，上面的點放在底邊中間的上方，高一點，每個角都會比直角小。']},
+  iso:{n:'等腰三角形',ok:i=>i.iso,ex:[[1,4],[5,4],[3,1]],h:['要有兩個邊<b>一樣長</b>。底邊的正中間往上走，找第三個點。','底邊取偶數格，例如 4 格，第三個點放在正中間的上方，左右就會一樣長。']},
+  rtiso:{n:'等腰直角三角形',ok:i=>i.iso&&i.ang=='right',ex:[[2,1],[2,4],[5,4]],h:['要有直角，而且夾著直角的兩個邊<b>一樣長</b>。','從同一個點出發，往上走 3 格，再往右走 3 格，把兩個尾巴連起來。']}};
+G.t4=L=>{const k=pick(L?['obtuse','acute','iso','rtiso','rtiso']:['right','obtuse','acute','iso']),o=DOT[k];
+  return{skill:'t4',text:`點點板上，上下左右相鄰的點都一樣遠。點三個點，畫出一個<b>${o.n}</b>。`,fig:{t:'dots'},parts:[{kind:'dots',need:k,hints:o.h.map(t=>({t})),
+    ok:p=>{const i=dotInfo(p);return!i.line&&o.ok(i)},diag:p=>{const i=dotInfo(p);return i.line?'三個點在同一條直線上，圍不成三角形。':`你畫的是${i.iso?(i.ang=='right'?'等腰直角三角形':`有兩邊一樣長的${ANG[i.ang]}`):ANG[i.ang]}${k=='iso'||k=='rtiso'&&!i.iso?'，兩個邊還沒有一樣長':''}。`},
+    sol:[{t:`像圖上這樣，就是一個${o.n}。畫法不只一種。`,ex:o.ex}]}]}};
+G.t5=L=>{
+  const A=until(()=>[ri(35,75),ri(45,110),0],x=>{x[2]=180-x[0]-x[1];return x[2]>=30&&Math.abs(x[0]-x[1])>14&&Math.abs(x[1]-x[2])>14&&Math.abs(x[0]-x[2])>14&&Math.abs(x[1]-90)>7});let base=TR(...A);
+  if(chance(.4)){
+    const mk=(p,v)=>({v,pts:spin(p,pick([40,90,150,210,270,320]),chance(.5))});
+    const cmp=(p,q)=>{const x=sides(p).sort((a,b)=>a-b),y=sides(q).sort((a,b)=>a-b);return Math.max(...x.map((v,i)=>Math.abs(v-y[i])/y[i]))};
+    const other=f=>until(()=>{const a=ri(28,100),b=ri(28,100);return TR(a,b,180-a-b)},p=>angs(p).every(x=>x>=25)&&[base,...f].every(q=>cmp(p,q)>.16)&&cmp(p,base)<.42);
+    const b2=other([]),b3=other([b2]),opts=shuffle([mk(base,'ok'),mk(TR(...A,.66),'small'),mk(b2,'shape'),mk(b3,'shape2')]);
+    return{skill:'t5',text:'這幾個三角形都照實際的大小畫。哪一個和綠色的三角形全等？',fig:{t:'tri',pts:base,one:1},parts:[{kind:'choice',pics:1,opts,a:'ok',hints:[{t:'全等就是<b>形狀一樣、大小也一樣</b>。轉一轉、翻過來，還是可以疊在一起。'},{t:'比一比最長的邊有沒有一樣長，再看最尖的角有沒有一樣尖。'}],diag:v=>v=='small'?'形狀一樣，可是大小不一樣，疊起來不會剛好重合。':'形狀不一樣，角的大小對不起來。',sol:[{t:'把綠色的三角形轉一轉或翻過來，可以和答案剛好重合，所以它們全等。'}]}]}}
+  const k=ri(0,L?2:1);let lab=[1,1,1];if(k==1){const q=[];until(()=>{lab=[ri(5,14),ri(5,14),ri(5,14)];const[x,y,w]=lab,g=(a,b,c)=>Math.acos((b*b+c*c-a*a)/2/b/c)*180/Math.PI;q.splice(0,3,g(x,y,w),g(y,x,w),g(w,x,y));return q},q=>q.every(v=>v>=33&&v<=112&&Math.abs(v-90)>4)&&Math.min(Math.abs(q[0]-q[1]),Math.abs(q[1]-q[2]),Math.abs(q[0]-q[2]))>13&&new Set(lab).size==3);base=TR(...q)}
+  const deg=pick([150,200,250,90,-60]),f=chance(.6),P2=spin(base,deg,f),n2=shuffle(['丁','戊','己']),N1=['甲','乙','丙'];
+  const fig=x=>({t:'pair',p1:base,p2:P2,n1:N1,n2,...x}),i=ri(0,2),sn=(N,i)=>N[(i+1)%3]+N[(i+2)%3],[h1,h2]=k==1?[i==0?1:0,i]:[(i+1)%3,(i+2)%3];
+  const H=[{t:'兩個三角形全等，可以完全疊在一起。先找<b>最大的角</b>，兩邊各在哪裡？'},{t:k==1?`看圖上一樣顏色的點：角${N1[i]}和角${n2[i]}會疊在一起，它們<b>對面的邊</b>就是對應邊。`:`看圖上一樣顏色的點：角${N1[h1]}和角${n2[h1]}、角${N1[h2]}和角${n2[h2]}會疊在一起，剩下的就知道了。`,step:1}];
+  if(k==0)return{skill:'t5',text:`兩個三角形全等。角${N1[i]}的對應角是哪一個角？`,fig:fig({}),parts:[{kind:'choice',opts:n2.slice().sort().map(t=>({v:t,t:'角'+t})),a:n2[i],hints:H,diag:()=>null,sol:[{n:1,t:`疊在一起時，${N1.map((a,j)=>`${a}對${n2[j]}`).join('、')}。`},{n:1,t:`所以角${N1[i]}的對應角是角${n2[i]}。`}]}]};
+  const ang=k==2;if(ang&&Math.min(...A)<38)return G.t5(L);return{skill:'t5',text:ang?`兩個三角形全等。角${n2[i]}是幾度？`:`兩個三角形全等。邊${sn(n2,i)}長幾公分？`,fig:fig(ang?{a1:A.map(x=>x+'度')}:{l1:lab}),parts:[{kind:'num',fields:[{l:ang?`角${n2[i]}`:`邊${sn(n2,i)}`,a:(ang?A:lab)[i]*100,u:ang?'度':'公分'}],hints:H,diag:()=>null,sol:[{n:1,t:`疊在一起時，${N1.map((a,j)=>`${a}對${n2[j]}`).join('、')}。`},{n:1,t:ang?`角${n2[i]}和角${N1[i]}一樣大，是 ${A[i]} 度。`:`邊${sn(n2,i)}和邊${sn(N1,i)}一樣長，是 ${lab[i]} 公分。`}]}]}};
+
+/* ---------- 兩步驟與併式 ---------- */
+const word=(sk,t,u,first,ops)=>{ // ops[0] 是正確算式，其他是 [算式, 為什麼不對]
+  const e=ops[0][0],r=reduce(e),v=+r[r.length-1];
+  return{skill:sk,text:t,parts:[{kind:'choice',ask:'先選出正確的算式',expr:1,opts:shuffle(ops).map(o=>({v:o[0],t:o[0]})),a:e,hints:[{t:first},{t:`先算的那一步是 <b>${firstOp(e)}</b>。`+(/\(\d+×/.test(e)?'只有乘除會從左邊開始算；後面的乘要先算，就要用括號圈起來。':/\(/.test(e)?'加減要先算的時候，要用括號圈起來。':/[×÷].*[+−]|[+−].*[×÷]/.test(e)?'乘除本來就會先算，不用加括號。':'從左邊開始算就可以。')}],diag:x=>(ops.find(o=>o[0]==x)||[])[1]||null,sol:[{t:first},{t:`所以算式是 <b>${e}</b>。`}]},
+    {kind:'num',ask:'再把它算出來',show:e,fields:[{l:'答案',a:v*100,u}],hints:[{t:/\(/.test(e)?'有括號，括號裡面先算。':/[×÷].*[+−]|[+−].*[×÷]/.test(e)?'有乘除也有加減，先算乘除。':'只有加減（或只有乘除），從左邊開始算。'},{t:`先算 ${firstOp(e)}＝${val(firstOp(e))}，算式變成 ${r[1]}。`}],diag:()=>null,sol:[{lines:r,t:`答案是 ${v} ${u}。`}]}]}};
+const okOps=q=>{const p=q.parts[0],a=val(p.a);return a!=null&&a>0&&new Set(p.opts.map(o=>o.v)).size==p.opts.length&&p.opts.every(o=>o.v==p.a||Math.abs(real(o.v)-a)>1e-9)};
+const W1=[
+ L=>{const w=pick(names),b=ri(8,L?38:18)*5,c=ri(6,L?30:16)*5,a=Math.ceil((b+c+20)/100)*100;return word('m1',`${w}帶了 ${a} 元，買了一盒 ${b} 元的水彩和一本 ${c} 元的畫冊。還剩下幾元？`,'元','先算<b>一共花掉多少</b>，再從帶的錢裡面拿掉。',[[`${a}${S}(${b}+${c})`],[`${a}${S}${b}+${c}`,`這樣寫，會把 ${c} 元加回去，可是畫冊也要付錢。`],[`${a}+${b}${S}${c}`,'花掉的錢要減，不是加。'],[`${b}+${c}+${a}`,'這是全部加起來，不是剩下的。']])},
+ L=>{const b=ri(L?24:12,L?70:36)*10,c=ri(2,9)*10,a=Math.ceil((b+10)/100)*100;return word('m1',`一個背包原價 ${b} 元，今天便宜 ${c} 元。付了 ${a} 元，要找回幾元？`,'元','先算<b>今天的價錢</b>，再用付的錢去減。',[[`${a}${S}(${b}${S}${c})`],[`${a}${S}${b}${S}${c}`,`便宜了 ${c} 元，找回的錢應該變多，這樣算反而變少了。`],[`${a}${S}(${b}+${c})`,'便宜是變少，不是變貴。'],[`${a}+${b}${S}${c}`,'找回的錢，要用付的錢去減。']])},
+ L=>{const a=ri(120,L?680:380),b=ri(35,190),c=ri(20,110);return word('m1',`圖書角原來有 ${a} 本書，捐來 ${b} 本，又借出 ${c} 本。現在有幾本？`,'本','照著發生的順序：先<b>變多</b>，再<b>變少</b>。',[[`${a}+${b}${S}${c}`],[`${a}${S}${b}+${c}`,'捐來的是變多，借出的是變少，剛好反了。'],[`${a}${S}(${b}+${c})`,'捐來的書不能減掉。'],[`${a}+${b}+${c}`,'借出去的書，要減掉才對。']])},
+ L=>{const a=ri(60,L?420:180),b=ri(18,55),c=ri(12,50);return word('m1',`步道上有 ${a} 個人，離開了 ${b} 個人，又來了 ${c} 個人。現在有幾個人？`,'個人','照著發生的順序：先<b>有人離開</b>，再<b>有人來</b>。',[[`${a}${S}${b}+${c}`],[`${a}${S}(${b}+${c})`,`括號會變成兩群人都離開，可是有 ${c} 個人是來的。`],[`${a}+${b}${S}${c}`,'離開的要減，來的要加，剛好反了。'],[`${a}+${b}+${c}`,'有人離開了，不能全部加起來。']])}];
+const W2=[
+ L=>{const b=ri(L?45:35,L?95:58),c=ri(3,L?9:6),a=Math.ceil((b*c+5)/100)*100;return word('m2',`一盒彩色筆 ${b} 元，買 ${c} 盒，付了 ${a} 元。要找回幾元？`,'元','先算 <b>'+c+' 盒一共多少錢</b>，再用付的錢去減。',[[`${a}${S}${b}${M}${c}`],[`(${a}${S}${b})${M}${c}`,'這樣會先減一盒的錢，再乘，意思就變了。'],[`${a}+${b}${M}${c}`,'找回的錢要用減的。'],[`${a}${S}${b}+${c}`,`${c} 是盒數，不是 ${c} 元。`]])},
+ L=>{const a=ri(12,L?35:25),b=ri(8,L?35:24),c=ri(4,L?28:9);return word('m2',`一枝鉛筆 ${a} 元，一塊橡皮擦 ${b} 元。${c} 個小朋友每人各買一枝鉛筆和一塊橡皮擦，一共要幾元？`,'元','先算<b>一個人要付多少</b>，再算全部的人。',[[`(${a}+${b})${M}${c}`],[`${a}+${b}${M}${c}`,`沒有括號會先算 ${b}${M}${c}，鉛筆就只買到 1 枝。`],[`${a}${M}${c}+${b}`,'橡皮擦也是每個人都要買。'],[`(${a}+${b})+${c}`,`${c} 是人數，要用乘的。`]])},
+ L=>{const b=ri(L?120:35,L?320:95),c=ri(3,8),a=pick([60,80,100]);return word('m2',`網路書店一本書 ${b} 元，買 ${c} 本，再加運費 ${a} 元。一共要付幾元？`,'元','先算<b>書一共多少錢</b>，運費只加一次。',[[`${b}${M}${c}+${a}`],[`(${b}+${a})${M}${c}`,'這樣每一本都多付一次運費了。'],[`${b}${M}${c}${S}${a}`,'運費是多付的，要用加的。'],[`${b}+${c}+${a}`,`${c} 是本數，要用乘的。`]])},
+ L=>{const c=ri(3,L?12:8),q=ri(12,L?65:35),k=ri(4,L?16:9),b=k*c,a=q*c+b;return word('m2',`${pick(names)}有 ${a} 顆彈珠，送給弟弟 ${b} 顆，剩下的平分裝進 ${c} 個盒子。一盒有幾顆？`,'顆','先算<b>送走以後剩下幾顆</b>，再平分。',[[`(${a}${S}${b})${D}${c}`],[`${a}${S}${b}${D}${c}`,`沒有括號會先算 ${b}${D}${c}，變成拿送走的去分。`],[`(${a}+${b})${D}${c}`,'送走是變少，要用減的。'],[`${a}${S}${b}${S}${c}`,'平分要用除的。']])},
+ L=>{const b=ri(3,L?12:8),q=ri(8,L?48:25),c=ri(3,15),a=b*q;return word('m2',`${a} 顆橘子平分裝成 ${b} 籃，每一籃再多放 ${c} 顆蘋果。一籃有幾顆水果？`,'顆','先算<b>一籃有幾顆橘子</b>，再加上蘋果。',[[`${a}${D}${b}+${c}`],[`${a}${D}(${b}+${c})`,`${b} 是籃子、${c} 是蘋果，不能加在一起。`],[`(${a}+${c})${D}${b}`,`每一籃都放 ${c} 顆蘋果，不是全部只有 ${c} 顆。`],[`${a}${M}${b}+${c}`,'平分要用除的。']])}];
+const W3=[
+ L=>{const b=ri(3,L?8:6),c=ri(3,L?9:6),q=ri(4,L?25:15),a=q*b*c;return word('m3',`老師有 ${a} 張貼紙，要平分給 ${b} 組，每組有 ${c} 個人。一個人可以分到幾張？`,'張','先算<b>一共有幾個人</b>，再平分。',[[`${a}${D}(${c}${M}${b})`],[`${a}${D}${c}${M}${b}`,`沒有括號會從左邊先算 ${a}${D}${c}，再乘 ${b}，就不是平分給全部的人了。`],[`${a}${D}(${c}+${b})`,`每組 ${c} 人、有 ${b} 組，總人數要用乘的。`],[`${a}${M}${b}${D}${c}`,'貼紙是要分出去的，不能乘。']])},
+ L=>{let a,b,c;until(()=>{c=ri(3,9);b=ri(2,L?14:8);a=ri(6,L?48:24);return 1},()=>a*b%c==0&&a*b/c>1&&a*b/c<=30&&a%c);return word('m3',`一盒餅乾有 ${a} 片，${b} 盒全部打開，平分給 ${c} 個人。一個人可以分到幾片？`,'片','先算<b>一共有幾片</b>，再平分。',[[`${a}${M}${b}${D}${c}`],[`${a}${D}${b}${M}${c}`,`${b} 盒要用乘的，分給 ${c} 個人要用除的，剛好反了。`],[`${a}${M}${b}${M}${c}`,'平分要用除的。'],[`${a}${D}(${b}${M}${c})`,`括號會先算 ${b}${M}${c}，再拿去除。可是有 ${b} 盒，餅乾是變多，不能除以 ${b}。`]])},
+ L=>{const b=ri(3,9),p=ri(10,L?48:25),a=b*p,c=until(()=>ri(4,L?24:12),c=>c!=b);return word('m3',`${b} 枝自動筆賣 ${a} 元。照這個價錢，買 ${c} 枝要幾元？`,'元','先算<b>一枝要多少錢</b>，再算 '+c+' 枝。',[[`${a}${D}${b}${M}${c}`],[`${a}${D}(${b}${M}${c})`,`括號會先把 ${b} 和 ${c} 乘起來，就算不出一枝多少錢了。`],[`${a}${M}${b}${D}${c}`,`${a} 元已經是 ${b} 枝的錢，不用再乘 ${b}。`],[`${a}${M}${c}`,`${a} 元是 ${b} 枝的錢，不是 1 枝的錢。`]])}];
+G.m1=L=>until(()=>pick(W1)(L),okOps);G.m2=L=>until(()=>pick(W2)(L),okOps);G.m3=L=>until(()=>pick(W3)(L),okOps);
+const EX=[L=>{const b=ri(3,L?25:12),c=ri(3,9);return`${b*c+ri(12,90)}${S}${b}${M}${c}`},L=>{const c=ri(3,9),q=ri(3,L?25:12);return`${ri(20,150)}+${c*q}${D}${c}`},L=>{const b=ri(6,40);return`(${b+ri(4,30)}${S}${b})${M}${ri(3,9)}`},L=>{const b=ri(3,9);return`${b*ri(4,L?30:12)}${D}${b}${M}${ri(3,9)}`},L=>{const b=ri(15,60);return`${b+ri(20,160)}${S}${b}+${ri(12,80)}`},L=>{const b=ri(15,60),c=ri(12,60);return`${b+c+ri(10,200)}${S}(${b}+${c})`},L=>{const b=ri(2,6),c=ri(3,8);return`${b*c*ri(3,L?20:9)}${D}(${b}${M}${c})`},L=>{const c=ri(3,15);return`${ri(6,L?30:12)}${M}(${c+ri(3,20)}${S}${c})`}];
+const opsOf=e=>{const n=e.match(/\d+/g),o=e.replace(/[()]/g,'').match(/[+−×÷]/g);return[n[0]+o[0]+n[1],n[1]+o[1]+n[2]]};
+const rule=e=>/\(/.test(e)?'有<b>括號</b>，括號裡面先算。':/[×÷].*[+−]|[+−].*[×÷]/.test(e)?'同時有乘除和加減，<b>先乘除，後加減</b>。':/[×÷]/.test(e)?'只有乘除，<b>從左邊</b>開始算。':'只有加減，<b>從左邊</b>開始算。';
+G.m4=L=>{const e=until(()=>pick(EX)(L),e=>{const o=opsOf(e);return val(e)>0&&o[0]!=o[1]}),f=firstOp(e),r=reduce(e);
+  return{skill:'m4',text:'照順序算算看',big:e,parts:[{kind:'choice',ask:'第一步要先算哪裡？',expr:1,opts:opsOf(e).map(t=>({v:t,t})),a:f,hints:[{t:'先看有沒有括號，再看有沒有乘除，都沒有就從左邊開始。'},{t:rule(e)}],diag:()=>rule(e),sol:[{t:rule(e)},{t:`所以先算 <b>${f}</b>。`}]},{kind:'num',ask:'算出答案',fields:[{l:'答案',a:+r[r.length-1]*100}],hints:[{t:`第一步 ${f} 是多少？把它換成算好的數，再抄一次算式。`},{t:`${f}＝${val(f)}，算式變成 ${r[1]}。`}],diag:()=>null,sol:[{lines:r,t:`答案是 ${r[r.length-1]}。`}]}]}};
+const MG=[L=>{const b=ri(15,L?180:60),c=ri(15,90),a=b+c+ri(20,200);return[[`${b}+${c}`,b+c],[`${a}${S}#`],[`${a}${S}(${b}+${c})`],[`${a}${S}${b}+${c}`,`沒有括號會先算 ${a}${S}${b}，和第一個算式不一樣。`],[`${b}+${c}${S}${a}`,`第二個算式是用 ${a} 去減，前後反了。`]]},
+ L=>{const b=ri(6,L?45:24),c=ri(3,9),a=b*c+ri(10,150);return[[`${b}${M}${c}`,b*c],[`${a}${S}#`],[`${a}${S}${b}${M}${c}`],[`(${a}${S}${b})${M}${c}`,`括號會先算 ${a}${S}${b}，和第一個算式不一樣。`],[`${a}${S}${b}+${c}`,`第一個算式是 ${b} 乘 ${c}。`]]},
+ L=>{const a=ri(12,L?90:40),b=ri(8,50),c=ri(3,9);return[[`${a}+${b}`,a+b],[`#${M}${c}`],[`(${a}+${b})${M}${c}`],[`${a}+${b}${M}${c}`,`沒有括號會先算 ${b}${M}${c}。`],[`${a}${M}${c}+${b}`,`這樣 ${b} 沒有乘到 ${c}。`]]},
+ L=>{const c=ri(3,9),q=ri(5,L?40:20),b=ri(12,60),a=q*c+b;return[[`${a}${S}${b}`,a-b],[`#${D}${c}`],[`(${a}${S}${b})${D}${c}`],[`${a}${S}${b}${D}${c}`,`沒有括號會先算 ${b}${D}${c}。`],[`${a}${D}${c}${S}${b}`,`第一個算式是先減，不是先除。`]]},
+ L=>{const b=ri(3,8),c=ri(3,8),a=b*c*ri(3,L?20:10);return[[`${b}${M}${c}`,b*c],[`${a}${D}#`],[`${a}${D}(${b}${M}${c})`],[`${a}${D}${b}${M}${c}`,`沒有括號會從左邊先算 ${a}${D}${b}。`],[`${a}${M}${b}${D}${c}`,'第二個算式是用除的，不是乘。']]}];
+G.m5=L=>until(()=>{const[g,h,ok,...bad]=pick(MG)(L),mid=g[1],e=ok[0],two=h[0].replace('#',mid),v=val(e);
+  return{skill:'m5',text:'把上下兩個算式併成一個算式，要怎麼寫？',lines:[`${g[0]}＝${mid}`,`${two}＝${v}`],parts:[{kind:'choice',expr:1,opts:shuffle([ok,...bad]).map(o=>({v:o[0],t:o[0]})),a:e,hints:[{t:`第二個算式裡的 <b>${mid}</b>，就是從第一個算式來的。把它換回去。`},{t:`把 ${mid} 換成 ${g[0]}，而且這一步要<b>先算</b>。需不需要括號？`}],diag:x=>(bad.find(o=>o[0]==x)||[])[1]||null,sol:[{t:`${two} 裡的 ${mid}，換成 ${g[0]}。`},{t:/\(/.test(e)?`${g[0]} 要先算，所以加上括號：<b>${e}</b>。`:`乘法本來就先算，不用括號：<b>${e}</b>。`}]}]}},okOps);
+
+/* ---------- 二位小數（n 都是幾個 0.01） ---------- */
+const decDiag=(a,tip)=>([x])=>x==null?null:Number.isNaN(x)?'小數點後面最多寫兩位就好。':(tip&&tip(x))||(x&&(x==a*10||x==a*100||x*10==a||x*100==a)?'數字對了，小數點的位置再看一次。':null);
+G.p1=L=>{const n=until(()=>L?ri(101,199):chance(.25)?ri(1,9):ri(11,98),n=>n%100),one=n<100,big=one?'整個大正方形是 1，平均分成一樣大的小格。塗色的部分':'每個大正方形都是 1，都平均分成一樣大的小格。塗色的部分合起來';const w=Math.floor(n/100),r=n%100,t=Math.floor(r/10),u=r%10;
+  if(chance(.35))return{skill:'p1',text:`${big}是<b>幾個 0.01</b>？`,fig:{t:'grid',n},parts:[{kind:'num',fields:[{l:'有幾個 0.01',a:n*100,u:'個'}],hints:[{t:one?'先數數看：大正方形一排有幾小格？有幾排？一共分成幾小格？':'先看一個大正方形：一排有幾小格？有幾排？一共分成幾小格？'},{t:'一排 10 小格，有 10 排，一共 100 小格。把 1 平分成 100 份，<b>一小格就是 0.01</b>。塗了幾小格？'},{t:(w?`塗滿的大正方形有 ${w}00 小格，`:'')+`${t?`${t} 直排是 ${t}0 小格${u?'，':'。'}`:''}${u?`${w||t?'再加零散的':'只有零散的'} ${u} 小格。`:''}`}],diag:([x])=>x==n?'題目問的是有「幾個」0.01，數小格就可以，不用寫成小數。':null,sol:[{t:`一共塗了 ${n} 小格，就是 ${n} 個 0.01，也就是 ${dec(n)}。`}]}]};
+  return{skill:'p1',text:`${big}用小數怎麼寫？`,fig:{t:'grid',n},parts:[{kind:'num',dot:1,fields:[{l:'小數',a:n}],hints:[{t:one?'先數數看：大正方形一排有幾小格？有幾排？一共分成幾小格？':'先看一個大正方形：一排有幾小格？有幾排？一共分成幾小格？'},{t:'一排 10 小格，有 10 排，一共 100 小格。把 1 平分成 100 份，<b>一小格是 0.01</b>，一整排 10 小格是 0.1。'},{t:t?`${w?'塗滿的大正方形是 1，另外':''}塗了 ${t} 整排，是 ${t} 個 0.1${u?`；還有 ${u} 小格，是 ${u} 個 0.01`:''}。`:`${w?'塗滿的大正方形是 1。另外':''}塗色的不到一整排，所以十分位是 0；有 ${u} 小格，是 ${u} 個 0.01。`}],diag:decDiag(n,x=>t==0&&x==w*100+u*10?`${u} 小格是 ${u} 個 0.01，十分位要寫 0 佔位置。`:null),sol:[{t:`${[w&&`${w} 個 1`,t&&`${t} 個 0.1`,u&&`${u} 個 0.01`].filter(Boolean).join('、')}${t?'。':'。塗色的不到一整排，十分位寫 0。'}`},{t:`合起來是 <b>${dec(n)}</b>${u?'':`，也可以寫成 ${dec2(n)}`}。`}]}]}};
+G.p2=L=>{const k=ri(0,3);
+  if(k==0){const a=ri(L?0:1,L?12:9),b=L?ri(10,19):ri(0,9),c=ri(1,9),n=a*100+b*10+c;return{skill:'p2',text:b?`${a?`${a} 個 1、`:''}${b} 個 0.1 和 ${c} 個 0.01 合起來是多少？`:`${a} 個 1 和 ${c} 個 0.01 合起來是多少？`,parts:[{kind:'num',dot:1,fields:[{l:'合起來',a:n}],hints:b?[{t:`分開想：${b} 個 0.1 是多少？${c} 個 0.01 是多少？`},{t:`${b} 個 0.1 是 ${dec(b*10)}，${c} 個 0.01 是 ${dec(c)}${a?`，再加上 ${a}`:''}。`}]:[{t:`${c} 個 0.01 是多少？它要寫在小數點後面第幾位？`},{t:`${c} 個 0.01 是 ${dec(c)}，再加上 ${a}。題目沒有 0.1，所以十分位要寫 0。`}],diag:decDiag(n,x=>b==0&&x==a*100+c*10?`沒有 0.1，十分位要寫 0。`:null),sol:[{t:`${a?`${a} 個 1 是 ${a}，`:''}${b?`${b} 個 0.1 是 ${dec(b*10)}，`:''}${c} 個 0.01 是 ${dec(c)}。${b?'':'沒有 0.1，十分位寫 0。'}`},{t:`合起來是 <b>${dec(n)}</b>。`}]}]}}
+  if(k==1){const n=until(()=>L?ri(101,960):ri(11,99),n=>n%100&&(n%10||chance(.4)));return{skill:'p2',text:`${dec(n)} 是幾個 0.01？`,parts:[{kind:'num',fields:[{l:'有幾個 0.01',a:n*100,u:'個'}],hints:[{t:'1 是 100 個 0.01，0.1 是 10 個 0.01。'},{t:n<100&&n%10==0?`${dec(n)} 是 ${n/10} 個 0.1，每 1 個 0.1 是 10 個 0.01。`:`把 ${dec(n)} 拆開：${[n>99&&`${Math.floor(n/100)} 是 ${Math.floor(n/100)}00 個`,n%100>9&&`${dec(Math.floor(n%100/10)*10)} 是 ${Math.floor(n%100/10)*10} 個`,n%10&&`${dec(n%10)} 是 ${n%10} 個`].filter(Boolean).join('，')}，合起來是幾個？`}],diag:([x])=>x==n*10&&n%10==0?'你數的是有幾個 0.1，題目問幾個 0.01。':null,sol:[{t:`1 裡面有 100 個 0.01，所以 ${dec(n)} 是 <b>${n}</b> 個 0.01。`}]}]}}
+  if(k==2){const n=until(()=>L?ri(101,960):ri(3,99),n=>n%100);return{skill:'p2',text:`${n} 個 0.01 是多少？`,parts:[{kind:'num',dot:1,fields:[{l:'小數',a:n}],hints:[{t:'10 個 0.01 是 0.1，100 個 0.01 是 1。'},{t:n>99?`${Math.floor(n/100)}00 個 0.01 是 ${Math.floor(n/100)}，還有 ${n%100} 個 0.01。`:n>9?`${Math.floor(n/10)}0 個 0.01 是 ${dec(Math.floor(n/10)*10)}${n%10?`，還有 ${n%10} 個 0.01`:'，剛好沒有剩下'}。`:`不到 10 個，所以還沒有 0.1，十分位寫 0。`}],diag:decDiag(n),sol:[{t:`${n} 個 0.01 是 <b>${dec(n)}</b>。`}]}]}}
+  const n=until(()=>ri(1,9)*100+ri(1,9)*10+ri(1,9),n=>new Set(String(n)).size==3),i=ri(0,2),dg=String(n)[i],P=['個位','十分位','百分位'],V=['1','0.1','0.01'];
+  return{skill:'p2',text:`${dec(n)} 的「${dg}」在哪一位？`,parts:[{kind:'choice',opts:P.map(t=>({v:t,t})),a:P[i],hints:[{t:'小數點左邊第一位是個位，右邊第一位和第二位各叫什麼？'},{t:'小數點右邊第一位是十分位（幾個 0.1），第二位是百分位（幾個 0.01）。'}],diag:()=>null,sol:[{t:`${dg} 在${P[i]}，表示 ${dg} 個 ${V[i]}，也就是 ${dec(+dg*[100,10,1][i])}。`}]}]}};
+const cmpDiag=(v,A,B,x,y,i)=>{const fl=s=>(s.split('.')[1]||'').length,[big,sm]=v=='>'?[A,B]:[B,A]; // big：孩子覺得比較大的那一個
+  if(fl(big)>fl(sm))return'小數的位數比較多，不一定比較大喔。';
+  const at=s=>s[s.length-(i==3?2:1)];
+  return i<=2?`先比整數部分：${x.split('.')[0]} 和 ${y.split('.')[0]}，哪一個比較大？`:`${i==3?'整數部分一樣大，再比十分位':'整數部分和十分位都一樣，再比百分位'}：${at(x)} 和 ${at(y)}，哪一個比較大？`};
+G.p3=L=>{const T=[()=>{const w=ri(0,9),t=ri(2,9);return[w*100+t*10,w*100+(t-1)*10+ri(1,9),1]},()=>{const n=ri(1,L?480:98)*10;return[n,n,2]},()=>{const w=ri(0,9),a=ri(1,9);return[w*100+a,w*100+a*10,1]},()=>{const w=ri(0,9)*100+ri(0,9)*10,a=ri(1,9);return[w+a,w+until(()=>ri(1,9),b=>b!=a),0]},()=>{const w=ri(1,8);return[w*100+ri(80,99),(w+1)*100+ri(1,9),0]}];
+  let[a,b,z]=pick(T)();const f=n=>n%10==0&&n%100?dec(n):n%100?dec2(n):dec2(n);let A=f(a),B=z==2?dec2(b):f(b);if(z==2)A=dec(a);if(chance(.5)){[a,b]=[b,a];[A,B]=[B,A]}
+  const s=a>b?'>':a<b?'<':'=',x=dec2(a),y=dec2(b),i=[...x.replace('.','').padStart(5,'0')].findIndex((c,j)=>c!=y.replace('.','').padStart(5,'0')[j]);
+  return{skill:'p3',text:'比比看，中間要填大於、等於還是小於？',cmp:[A,B],parts:[{kind:'choice',sym:1,opts:['>','=','<'].map(v=>({v,t:{'>':'＞','=':'＝','<':'＜'}[v],n:{'>':'大於','=':'等於','<':'小於'}[v]})),a:s,hints:[{t:'小數點對齊，從<b>最大的位</b>開始，一位一位比。'},{t:`把位數補成一樣多：${x} 和 ${y}。`}],diag:v=>v=='='?'再看一次：補成一樣多位以後，每一位都一樣嗎？':s=='='?'補成一樣多位以後，再一位一位比比看。':cmpDiag(v,A,B,x,y,i),sol:[{t:`補成一樣多位：${x} 和 ${y}。`},{t:s=='='?'每一位都一樣，所以一樣大。':`${i<=2?'整數部分就不一樣':i==3?'整數部分一樣，十分位不一樣':'整數部分和十分位都一樣，百分位不一樣'}，${s=='>'?A+' 比較大':B+' 比較大'}。`}]}]}};
+G.p4=L=>{const m=ri(L?1:0,L?12:4),c=chance(.4)?ri(2,9):ri(11,99),n=m*100+c;
+  if(chance(.6))return{skill:'p4',text:`${m?`${m} 公尺 `:''}${c} 公分是幾公尺？用小數寫出來。`,fig:{t:'ruler',c,m},parts:[{kind:'num',dot:1,fields:[{l:'長度',a:n,u:'公尺'}],hints:[{t:'1 公尺是 100 公分，所以 <b>1 公分是 0.01 公尺</b>。'},{t:`${c} 公分是 ${c} 個 0.01 公尺，就是 ${dec(c)} 公尺${m?`，再加上 ${m} 公尺`:''}。`}],diag:decDiag(n,x=>c<10&&x==m*100+c*10?`${c} 公分是 ${dec(c)} 公尺，${dec(c*10)} 公尺是 ${c*10} 公分。`:null),sol:[{t:`1 公分是 0.01 公尺${c>1?`，${c} 公分是 ${dec(c)} 公尺`:''}。`},{t:`答案是 <b>${dec(n)}</b> 公尺。`}]}]};
+  const mm=m||1,nn=mm*100+c;return{skill:'p4',text:`${dec(nn)} 公尺是幾公尺幾公分？`,fig:{t:'ruler',c,m:mm,late:1},parts:[{kind:'num',fields:[{l:'',a:mm*100,u:'公尺'},{l:'',a:c*100,u:'公分'}],hints:[{t:'小數點左邊是幾公尺，右邊是不到 1 公尺的部分。'},{t:`0.01 公尺是 1 公分，${dec(c)} 公尺是幾個 0.01 公尺？`}],diag:([x,y])=>c%10==0&&y==c*10?`${dec(c)} 要看成 ${dec2(c)}，是 ${c} 個 0.01。`:c<10&&y==c*1000?`${dec(c)} 的十分位是 0，所以不到 10 公分。`:null,sol:[{t:`${dec(nn)} 是 ${mm} 和 ${dec(c)}。`},{t:`${dec(c)} 公尺是 ${c} 公分，所以是 ${mm} 公尺 ${c} 公分。`,n:1}]}]}};
+G.p5=L=>{const add=chance(.5);let a,b;until(()=>{a=ri(L?120:105,L?2800:900);b=ri(L?105:12,L?1900:800);if(chance(.4))a=Math.round(a/10)*10;else if(chance(.3))b=Math.round(b/10)*10;if(L&&chance(.2))a=Math.round(a/100)*100;return 1},()=>add?a%10||b%10:a>b+5&&(a%10||b%10)&&b%100);
+  const v=add?a+b:a-b,o=add?'+':S,sh=n=>n%100?dec(n):String(n/100),A=sh(a),B=sh(b);
+  const strip=s=>Number(s.replace('.','')),fl=s=>(s.split('.')[1]||'').length; // 沒對齊小數點、直接靠右算的錯誤
+  const bad=fl(A)!=fl(B)?(add?strip(A)+strip(B):strip(A)-strip(B)):null;
+  const w=chance(.4)&&(!add||a<=1200&&b<=1200),W=add?`${pick(names)}第一天走了 ${A} 公里，第二天走了 ${B} 公里。兩天一共走了幾公里？`:`一條緞帶長 ${A} 公尺，用掉 ${B} 公尺。還剩下幾公尺？`;
+  const st=w?W:'算算看';return{skill:'p5',text:st,big:w?null:`${A}${o=='+'?'+':S}${B}`,fig:{t:'dcol',a,b,o,A,B},parts:[{kind:'num',dot:1,fields:[{l:'答案',a:v,u:w?(add?'公里':'公尺'):''}],hints:[{t:(w?(add?`「一共」是合起來，用加的：${A}＋${B}。`:`「剩下」要從全部裡面拿掉，用減的：${A}${S}${B}。`):'')+'寫直式的時候，<b>小數點要對齊</b>，位數不夠的地方可以補 0。',step:1},{t:`補 0 以後是 ${dec2(a)} 和 ${dec2(b)}。從百分位開始${add?'加，滿十要進位':'減，不夠減就向前一位借 1'}。`,step:2}],diag:decDiag(v,x=>bad!=null&&x&&(x==bad||x==bad*10||x*10==bad)?'好像沒有對齊小數點，變成靠右邊對齊了。':x==(add?a-b:a+b)?`這題要用${add?'加':'減'}的。`:null),sol:[{n:2,t:`小數點對齊，補成 ${dec2(a)} 和 ${dec2(b)}。`},{n:3,t:`${dec2(a)}${o}${dec2(b)}＝${dec2(v)}${v%10?'':`，也就是 ${dec(v)}`}。`}]}]}};
+
+/* ---------- 統計圖表 ---------- */
+const BT=[{t:'四年級最喜歡的球類',u:'人',s:[[2,5],[4,10]],q:n=>`喜歡「${n}」的有幾人？`,q2:'哪一種球，喜歡的人數第二多？',q3:'最多人喜歡的球，比最少人喜歡的球多幾人？',q4:(a,b)=>`喜歡「${a}」的和喜歡「${b}」的，一共有幾人？`,c:['籃球','足球','羽球','桌球','躲避球']},{t:'圖書館一週借書量',u:'本',s:[[2,5,10],[4,20]],q:n=>`「${n}」借出幾本書？`,q2:'哪一天借出的書第二多？',q3:'借出最多書的那一天，比最少的那一天多幾本？',q4:(a,b)=>`「${a}」和「${b}」一共借出幾本書？`,c:['星期一','星期二','星期三','星期四','星期五']},{t:'森林裡看到的鳥',u:'隻',s:[[2,5],[4,10]],q:n=>`看到「${n}」幾隻？`,q2:'哪一種鳥看到的數量第二多？',q3:'數量最多的鳥，比數量最少的鳥多幾隻？',q4:(a,b)=>`「${a}」和「${b}」一共看到幾隻？`,c:['麻雀','白頭翁','綠繡眼','五色鳥','樹鵲']},{t:'園遊會賣出的點心',u:'份',s:[[2,5,10],[4,20]],q:n=>`「${n}」賣出幾份？`,q2:'哪一種點心賣出的數量第二多？',q3:'賣出最多的點心，比賣出最少的點心多幾份？',q4:(a,b)=>`「${a}」和「${b}」一共賣出幾份？`,c:['鬆餅','飯糰','果凍','熱狗','豆花']}];
+const LT=[{t:'小豆苗的高度',u:'公分',x:['第2天','第4天','第6天','第8天','第10天','第12天'],up:1,s:[1,2],q:n=>`${n}，小豆苗高幾公分？`},{t:'一天的氣溫',u:'度',x:['6時','8時','10時','12時','14時','16時'],s:[2,4],q:n=>`${n}的氣溫是幾度？`,top:'幾時的氣溫最高？'},{t:'步道的遊客人數',u:'人',x:['一月','二月','三月','四月','五月','六月'],s:[20,50],q:n=>`${n}的遊客有幾人？`,top:'哪一個月的遊客最多？'},{t:'小店賣出的飲料',u:'杯',x:['一','二','三','四','五','六'].map(d=>'星期'+d),s:[10,20],q:n=>`${n}賣出幾杯飲料？`,top:'哪一天賣出的飲料最多？'}];
+const bars=L=>{const T=pick(BT),s=pick(T.s[L?1:0]);const v=until(()=>T.c.map(()=>(ri(2,9)*2+(L&&chance(.45)?1:0))*s/2),v=>new Set(v).size==5);return{T,s,v}};
+G.g1=L=>{const{T,s,v}=bars(L),i=ri(0,4),half=v[i]%s;return{skill:'g1',text:`看圖回答：${T.q(T.c[i])}`,fig:{t:'bar',T,s,v},parts:[{kind:'num',fields:[{l:T.c[i],a:v[i]*100,u:T.u}],hints:[{t:`先看左邊的數字，<b>一格代表幾${T.u}</b>？`,hi:i},{t:`一格是 ${s} ${T.u}。「${T.c[i]}」的長條頂端，${half?`在 ${v[i]-s/2} 和 ${v[i]+s/2} 的正中間`:'往左邊對過去看數字'}。`,hi:i}],diag:([x])=>x==v[i]/s*100?`你數的是格子數，一格代表 ${s} ${T.u}。`:v.includes(x/100)?'好像看到別的長條了，再找一次名字。':null,sol:[{hi:i,t:half?`一格是 ${s} ${T.u}，頂端在 ${v[i]-s/2} 和 ${v[i]+s/2} 的正中間，是 <b>${v[i]}</b> ${T.u}。`:`頂端對到左邊的 <b>${v[i]}</b>，所以是 ${v[i]} ${T.u}。`}]}]}};
+G.g2=L=>{const{T,s,v}=bars(L),o=v.map((x,i)=>i).sort((a,b)=>v[b]-v[a]),k=ri(0,2);
+  if(k==0)return{skill:'g2',text:T.q2,fig:{t:'bar',T,s,v},parts:[{kind:'choice',opts:T.c.map((t,i)=>({v:t,t})),a:T.c[o[1]],hints:[{t:'長條越高，數量越多。先找最高的，再找下一個。'},{t:`最高的是「${T.c[o[0]]}」，把它遮起來，剩下的誰最高？`,hi:o[0]}],diag:x=>x==T.c[o[0]]?'這是最多的，題目問第二多。':null,sol:[{hi:o[1],t:`最多的是${T.c[o[0]]}（${v[o[0]]} ${T.u}），第二多的是<b>${T.c[o[1]]}</b>（${v[o[1]]} ${T.u}）。`}]}]};
+  if(k==1){const a=o[0],b=o[4],d=v[a]-v[b];return{skill:'g2',text:T.q3,fig:{t:'bar',T,s,v},parts:[{kind:'num',fields:[{l:'多',a:d*100,u:T.u}],hints:[{t:'先找出最高和最低的長條，各是多少？',hi:a},{t:`最多是${T.c[a]} ${v[a]} ${T.u}，最少是${T.c[b]} ${v[b]} ${T.u}。`,hi:b}],diag:([x])=>x==v[a]*100?'這是最多的數量，還要減掉最少的。':x==d/s*100?`你數的是差幾格，一格代表 ${s} ${T.u}。`:null,sol:[{hi:a,t:`最多 ${v[a]}，最少 ${v[b]}。`},{hi:b,t:`${v[a]}${S}${v[b]}＝<b>${d}</b> ${T.u}。`}]}]}}
+  const[i,j]=shuffle([0,1,2,3,4]).slice(0,2).sort();return{skill:'g2',text:T.q4(T.c[i],T.c[j]),fig:{t:'bar',T,s,v},parts:[{kind:'num',fields:[{l:'合起來',a:(v[i]+v[j])*100,u:T.u}],hints:[{t:`一格代表 ${s} ${T.u}。先分別讀出兩個長條。`,hi:i},{t:`${T.c[i]}是 ${v[i]} ${T.u}，${T.c[j]}呢？`,hi:j}],diag:([x])=>x==(v[i]+v[j])/s*100?`你加的是格子數，一格代表 ${s} ${T.u}。`:null,sol:[{hi:i,t:`${T.c[i]} ${v[i]} ${T.u}，${T.c[j]} ${v[j]} ${T.u}。`},{hi:j,t:`${v[i]}＋${v[j]}＝<b>${v[i]+v[j]}</b> ${T.u}。`}]}]}};
+G.g3=L=>{const T=pick(BT),s=pick(T.s[L?1:0]),v=until(()=>T.c.map(()=>ri(1,10)*s),v=>new Set(v).size>=4);
+  return{skill:'g3',text:'照著表格的數字，把每一條長條畫到對的高度。',fig:{t:'make',T,s,v},parts:[{kind:'bars',a:v,T,s,hints:[{t:`先看左邊的數字，一格代表 ${s} ${T.u}。${T.c[0]}要畫幾格？`},{t:`${v[0]}${D}${s}＝${v[0]/s}，${T.c[0]}要畫 ${v[0]/s} 格。其他的也這樣算。`}],diag:x=>{const w=T.c.filter((c,i)=>x[i]!=v[i]);return`${w.join('、')}的高度再看一次。`},sol:[{t:T.c.map((c,i)=>`${c} ${v[i]/s} 格`).join('、')+'。',fill:1}]}]}};
+const lines=L=>{const T=pick(LT),s=T.s[L?1:0];const v=until(()=>{if(T.up){let c=ri(1,2);return T.x.map((_,i)=>(i?c+=ri(0,2):c)*s)}if(T.u=='度'){const b=s==2?ri(5,6):ri(3,4),o=[0,ri(0,1),ri(1,2),ri(2,3)];o.push(o[3]+ri(0,1));o.push(o[4]-ri(0,2));return o.map(k=>(b+k)*s)}return T.x.map(()=>ri(1,9)*s)},v=>Math.max(...v)<=10*s&&new Set(v).size>=4);return{T,s,v}};
+G.g4=L=>{const{T,s,v}=lines(L),i=ri(1,5),mx=Math.max(...v),one=v.filter(x=>x==mx).length==1;
+  if(one&&!T.up&&chance(.35)){const k=v.indexOf(mx);return{skill:'g4',text:T.top,fig:{t:'line',T,s,v},parts:[{kind:'choice',opts:T.x.map(t=>({v:t,t})),a:T.x[k],hints:[{t:'折線圖上，點的位置<b>越高</b>，數量就越大。'},{t:'找到最高的點，再往正下方看是哪一個時間。',hi:k}],diag:()=>null,sol:[{hi:k,t:`最高的點在<b>${T.x[k]}</b>，是 ${mx} ${T.u}。`}]}]}}
+  return{skill:'g4',text:T.q(T.x[i]),fig:{t:'line',T,s,v},parts:[{kind:'num',fields:[{l:T.x[i],a:v[i]*100,u:T.u}],hints:[{t:`先在下面找到「${T.x[i]}」，往上找到點，再往左邊看數字。`,hi:i},{t:`左邊一格代表 ${s} ${T.u}，點剛好在格線上。`,hi:i}],diag:([x])=>x==v[i]/s*100?`你數的是格子數，一格代表 ${s} ${T.u}。`:null,sol:[{hi:i,t:`「${T.x[i]}」的點，往左對到 <b>${v[i]}</b> ${T.u}。`}]}]}};
+G.g5=L=>{let o,df,up;until(()=>{o=lines(L);df=o.v.slice(1).map((x,i)=>x-o.v[i]);up=o.T.up||chance(.6);return 1},()=>{const m=up?Math.max(...df):Math.min(...df);return(up?m>0:m<0)&&df.filter(x=>x==m).length==1});
+  const{T,s,v}=o,m=up?Math.max(...df):Math.min(...df),k=df.indexOf(m),nm=i=>`${T.x[i]}到${T.x[i+1]}`,wd=T.up?'長高最多':T.u=='度'?(up?'上升最多':'下降最多'):(up?'增加最多':'減少最多');
+  const fig={t:'line',T,s,v};
+  if(chance(.6)){const ot=shuffle(df.map((_,i)=>i).filter(i=>i!=k)).slice(0,3);return{skill:'g5',text:`哪一段時間${{'公分':'小豆苗','度':'氣溫','人':'遊客','杯':'賣出的飲料'}[T.u]}${wd}？`,fig,parts:[{kind:'choice',opts:[k,...ot].sort().map(i=>({v:String(i),t:nm(i)})),a:String(k),hints:[{t:`線往${up?'上':'下'}走，就是${up?'變多':'變少'}。找<b>最陡</b>的那一段。`},{t:`一段一段比：看每一段${up?'往上':'往下'}走了幾格。`,seg:k}],diag:x=>{const d=df[+x];return d==0?'這一段線是平的，沒有變化。':d*m<0?`這一段是${up?'變少':'變多'}，方向相反。`:`這一段${up?'多':'少'}了 ${Math.abs(d)} ${T.u}，還有變化更大的。`},sol:[{seg:k,t:`${nm(k)}，從 ${v[k]} 變成 ${v[k+1]}，相差 <b>${Math.abs(m)}</b> ${T.u}，變化最大。`}]}]}}
+  const i=until(()=>ri(0,4),i=>df[i]),a=Math.abs(df[i]),ch=T.up?'長高':T.u=='度'?(df[i]>0?'上升':'下降'):df[i]>0?'增加':'減少';return{skill:'g5',text:`${nm(i)}，${{'公分':'小豆苗','度':'氣溫','人':'遊客','杯':'賣出的飲料'}[T.u]}${ch}了幾${T.u}？`,fig,parts:[{kind:'num',fields:[{l:ch,a:a*100,u:T.u}],hints:[{t:`先讀出「${T.x[i]}」和「${T.x[i+1]}」兩個點，各是多少？`,seg:i},{t:`${T.x[i]}是 ${v[i]} ${T.u}，${T.x[i+1]}是 ${v[i+1]} ${T.u}，相差多少？`,seg:i}],diag:([x])=>x==a/s*100&&s>1?`你數的是差幾格，一格代表 ${s} ${T.u}。`:x==v[i+1]*100?`這是${T.x[i+1]}的數，題目問的是變化了多少。`:null,sol:[{seg:i,t:`${Math.max(v[i],v[i+1])}${S}${Math.min(v[i],v[i+1])}＝<b>${a}</b> ${T.u}。`}]}]}};
+
+/* ---------- 進階：多步驟的生活應用題 ----------
+   只用四上學過的本領；乘法一律寫「單位量 × 單位數」。a 是幾個 0.01，dg 是 [算到一半的數, 要說的話] */
+const life=(sk,text,u,a,hints,sol,dg,x={})=>{const o=t=>typeof t=='string'?{t}:t;return{skill:sk,adv:1,text,...(x.fig?{fig:x.fig}:{}),parts:[{kind:'num',dot:x.dot,fields:[{l:'答案',a,u}],hints:hints.map(o),
+  diag:([v])=>{if(v==null)return null;if(Number.isNaN(v))return'小數點後面最多寫兩位就好。';const h=dg.find(d=>d&&d[0]===v);return h?h[1]:null},sol:sol.map(o)}]}};
+const V1=[
+ L=>{let n,p,k;until(()=>{n=ri(24,36);p=ri(L?8:4,L?26:12)*5;k=ri(110,260);return n*k},B=>B%50==0&&B>=3500&&B<=9000);const B=n*k;
+  return life('a1',`四年級有 ${n} 個人去看恐龍展，門票每人 ${p} 元，遊覽車一輛 ${B} 元，車錢由大家平分。每個人一共要付幾元？`,'元',(p+k)*100,
+   ['每個人要付兩種錢：<b>門票</b>和<b>車錢</b>。先算一個人要分到多少車錢。',`車錢平分：${B}${D}${n}＝${k}，每個人 ${k} 元。`,`一個人的門票是 ${p} 元，車錢是 ${k} 元，合起來是多少？`],
+   [`車錢由 ${n} 個人平分：${B}${D}${n}＝${k}，每個人 ${k} 元。`,`再加上門票：${k}＋${p}＝${k+p}。`,`每個人一共要付 <b>${k+p}</b> 元。`],
+   [[k*100,'這是一個人的車錢，還要加上門票。'],[(p*n+B)*100,`這是 ${n} 個人合起來的錢，題目問一個人。`],[(p+B)*100,'車錢是大家一起平分的，不是一個人付。']])},
+ L=>{const c=L?pick([10,12,20]):12,m=ri(2,6);let a,d;until(()=>{a=ri(8,L?25:15);d=ri(12,96)*5;return 1},()=>d>=a*c*.7&&d<=a*c*.92);const e=a*c-d;
+  return life('a1',`一枝鉛筆 ${a} 元，一盒有 ${c} 枝，整盒買只要 ${d} 元。買 ${m} 盒，比一枝一枝買便宜幾元？`,'元',e*m*100,
+   [`先算<b>一盒</b>便宜多少。同樣是 ${c} 枝，如果一枝一枝買，要付多少錢？`,`一枝一枝買 ${c} 枝：${a}${M}${c}＝${a*c}。整盒買 ${d} 元，一盒便宜多少？`,`一盒便宜 ${a*c}${S}${d}＝${e}，買了 ${m} 盒。`],
+   [`一枝一枝買 ${c} 枝，要 ${a}${M}${c}＝${a*c} 元。`,`一盒便宜 ${a*c}${S}${d}＝${e} 元。`,`${m} 盒便宜 ${e}${M}${m}＝<b>${e*m}</b> 元。`],
+   [[e*100,`這是一盒便宜的錢，題目說買 ${m} 盒。`],[d*m*100,`這是買 ${m} 盒要付的錢，題目問便宜多少。`],[a*c*m*100,'這是一枝一枝買要付的錢，還要和整盒買的錢比一比。']])},
+ L=>{let s,m,k,q,T;until(()=>{s=ri(10,22)*10;m=ri(2,L?5:3);k=ri(4,9);q=ri(4,9)*5;T=s*m+q*k;return T},T=>T%50==0);const r=q*k;
+  return life('a1',`媽媽帶 ${T} 元去買水果，先買了 ${m} 盒草莓，每盒 ${s} 元，剩下的錢剛好買 ${k} 顆蘋果。一顆蘋果幾元？`,'元',q*100,
+   ['先算<b>草莓花掉多少錢</b>，才知道剩下多少錢買蘋果。',`草莓：${s}${M}${m}＝${s*m}。剩下 ${T}${S}${s*m}＝${r} 元。`,`${r} 元剛好買 ${k} 顆蘋果，平分看看。`],
+   [`草莓花掉 ${s}${M}${m}＝${s*m} 元。`,`剩下 ${T}${S}${s*m}＝${r} 元。`,`一顆蘋果 ${r}${D}${k}＝<b>${q}</b> 元。`],
+   [[r*100,`這是買 ${k} 顆蘋果的錢，題目問一顆。`],[s*m*100,'這是草莓的錢，還要算剩下多少。']])}];
+const V2=[
+ L=>{let a,b,d,n;until(()=>{a=ri(L?8:3,L?15:8);b=ri(6,15)*4;d=ri(12,45);n=a*b;return 1},()=>n%d&&d!=b&&n/d>4&&n/d<60);const q=Math.floor(n/d),r=n%d;
+  return life('a2',`倉庫裡有 ${a} 箱松果，每箱 ${b} 顆。全部倒出來，改成每 ${d} 顆裝一袋，全部都要裝完，至少需要幾個袋子？`,'個',(q+1)*100,
+   ['先算<b>松果一共有幾顆</b>，再重新分裝。',`一共有 ${b}${M}${a}＝${n} 顆。每 ${d} 顆裝一袋，可以裝滿幾袋？`,`${n}${D}${d}＝${q} 餘 ${r}。剩下的 ${r} 顆也要裝，怎麼辦？`],
+   [`松果一共有 ${b}${M}${a}＝${n} 顆。`,`${n}${D}${d}＝${q} 餘 ${r}，裝滿 ${q} 袋，還剩下 ${r} 顆。`,`剩下的也要 1 個袋子：${q}＋1＝<b>${q+1}</b> 個。`],
+   [[q*100,`${q} 袋裝滿以後，還剩下 ${r} 顆沒有袋子裝喔。`],[n*100,'這是松果的總數，還要分裝成袋。']])},
+ L=>{let c,s,t,k,n;until(()=>{c=ri(4,L?10:6);s=ri(22,28);t=ri(c,2*c);k=pick([40,42,43]);n=s*c+t;return 1},()=>n%k&&n>2*k);const q=Math.floor(n/k),r=n%k;
+  return life('a2',`四年級有 ${c} 班，每班 ${s} 個學生，再加上 ${t} 位老師，一起去戶外教學。一輛車最多坐 ${k} 個人，至少需要幾輛車？`,'輛',(q+1)*100,
+   ['先算<b>一共有幾個人</b>要坐車，老師也要算進去。',`學生有 ${s}${M}${c}＝${s*c} 人，加上老師 ${t} 人，一共 ${n} 人。`,`${n}${D}${k}＝${q} 餘 ${r}。剩下的 ${r} 個人也要坐車，怎麼辦？`],
+   [`學生有 ${s}${M}${c}＝${s*c} 人。`,`加上老師：${s*c}＋${t}＝${n} 人。`,`${n}${D}${k}＝${q} 餘 ${r}，剩下的 ${r} 個人還要 1 輛車。`,`${q}＋1＝<b>${q+1}</b> 輛。`],
+   [[q*100,`${q} 輛車坐滿以後，還有 ${r} 個人沒有位子。`],[n*100,'這是要坐車的人數，還要算需要幾輛車。']])},
+ L=>{const k=ri(5,20),d=ri(6,12),q=ri(L?24:12,L?48:24),r=ri(1,d-1),n=q*d+r+k,p=ri(10,L?24:16)*5,z=Math.floor(n/d);
+  return life('a2',`烘焙社做了 ${n} 片餅乾，留下 ${k} 片自己吃，其他的每 ${d} 片裝一盒。裝滿的餅乾每盒賣 ${p} 元，全部賣完可以收到幾元？`,'元',p*q*100,
+   ['先算<b>有幾片要裝盒</b>，再看可以裝滿幾盒。',`要裝盒的有 ${n}${S}${k}＝${n-k} 片。每 ${d} 片一盒，可以裝滿幾盒？`,`${n-k}${D}${d}＝${q} 餘 ${r}，裝滿 ${q} 盒，每盒 ${p} 元。`],
+   [`要裝盒的有 ${n}${S}${k}＝${n-k} 片。`,`${n-k}${D}${d}＝${q} 餘 ${r}，裝滿 ${q} 盒，剩下的 ${r} 片不夠一盒。`,`一共收到 ${p}${M}${q}＝<b>${p*q}</b> 元。`],
+   [[p*(q+1)*100,`最後 ${r} 片不夠裝滿一盒，不能賣。`],[q*100,'這是裝滿的盒數，題目問收到多少錢。'],z!=q&&[p*z*100,`留下來自己吃的 ${k} 片，要先拿掉。`]])}];
+const V3=[
+ L=>{let A,B;const w=pick(names);until(()=>{A=ri(L?105:80,L?380:195);B=ri(35,L?195:95);return 1},()=>(A%10||B%10)&&A%100&&B%100);
+  return life('a3',`步道從入口到瀑布長 ${dec(A)} 公里，從瀑布到觀景台長 ${dec(B)} 公里。${w}從入口走到觀景台，再照原路走回瀑布，一共走了幾公里？`,'公里',A+2*B,
+   ['畫一條線，標上入口、瀑布、觀景台，再用手指照著走一次。哪一段走了<b>兩次</b>？',`走到觀景台是 ${dec(A)}＋${dec(B)}＝${dec(A+B)} 公里，再走回瀑布是多少？`,`瀑布到觀景台那一段 ${dec(B)} 公里，要再加一次。`],
+   [`從入口走到觀景台：${dec(A)}＋${dec(B)}＝${dec(A+B)} 公里。`,`再走回瀑布 ${dec(B)} 公里：${dec(A+B)}＋${dec(B)}＝${dec(A+2*B)}。`,`一共走了 <b>${dec(A+2*B)}</b> 公里。`],
+   [[A+B,'這是走到觀景台的路，還要走回瀑布。'],[2*(A+B),'只有走回瀑布，沒有走回入口喔。']],{dot:1})},
+ L=>{let A,c,B;until(()=>{A=ri(L?620:500,L?1500:950);c=ri(L?105:25,L?195:95);B=ri(105,300);return 1},()=>A%100&&B%100&&c%10&&A-B-c>=60);
+  return life('a3',`一條繩子長 ${dec(A)} 公尺，先剪掉 ${c} 公分，再剪掉 ${dec(B)} 公尺。剩下的繩子長幾公尺？`,'公尺',A-c-B,
+   ['有公尺也有公分，先換成<b>一樣的單位</b>。題目問的是公尺。',`${c} 公分是 ${dec(c)} 公尺。先剪掉它，剩下 ${dec(A)}${S}${dec(c)}＝${dec(A-c)} 公尺。`,`再剪掉 ${dec(B)} 公尺：${dec(A-c)}${S}${dec(B)}。`],
+   [`${c} 公分是 ${dec(c)} 公尺。`,`第一次剪完，剩下 ${dec(A)}${S}${dec(c)}＝${dec(A-c)} 公尺。`,`第二次剪完，剩下 ${dec(A-c)}${S}${dec(B)}＝<b>${dec(A-c-B)}</b> 公尺。`],
+   [[A-c,`還要再剪掉 ${dec(B)} 公尺。`],[A-B,`先剪掉的 ${c} 公分也要算。`],[c+B,'這是剪掉的長度，題目問剩下多少。'],[(A-c-B)*100,'題目問的是幾公尺，不是幾公分。']],{dot:1})},
+ L=>{const w=pick(names),A=until(()=>ri(130,148),a=>a%10),c=until(()=>ri(15,28),c=>c%10),B=ri(L?21:4,L?65:9)*(L?1:5);
+  return life('a3',`${w}身高 ${dec(A)} 公尺，弟弟比${w}矮 ${c} 公分。弟弟站上 ${dec(B)} 公尺高的平台，頭頂離地面幾公尺？`,'公尺',A-c+B,
+   ['先算<b>弟弟身高多少</b>。公分要先換成公尺。',`${c} 公分是 ${dec(c)} 公尺，弟弟身高 ${dec(A)}${S}${dec(c)}＝${dec(A-c)} 公尺。`,`站在 ${dec(B)} 公尺高的平台上，要把平台的高度加上去。`],
+   [`${c} 公分是 ${dec(c)} 公尺。`,`弟弟身高 ${dec(A)}${S}${dec(c)}＝${dec(A-c)} 公尺。`,`加上平台：${dec(A-c)}＋${dec(B)}＝<b>${dec(A-c+B)}</b> 公尺。`],
+   [[A-c,'這是弟弟的身高，還要加上平台的高度。'],[A+c+B,'弟弟比較矮，要用減的。'],[A+B,`這是${w}站上去的高度，題目問弟弟。`],[(A-c+B)*100,'題目問的是幾公尺，不是幾公分。']],{dot:1})}];
+const V4=[
+ L=>{const T=BT[3],s=pick(L?[5,10]:[2,5]),v=until(()=>T.c.map(()=>ri(1,10)*s),v=>new Set(v).size==5),p=ri(3,L?9:6)*5;const[i,j]=shuffle([0,1,2,3,4]).slice(0,2).sort((a,b)=>v[b]-v[a]),d=v[i]-v[j];
+  return life('a4',`看圖回答：每種點心一份都賣 ${p} 元，「${T.c[i]}」比「${T.c[j]}」多收了幾元？`,'元',p*d*100,
+   [{t:'先看圖，讀出這兩種點心<b>各賣了幾份</b>。',hi:i},{t:`${T.c[i]}賣了 ${v[i]} 份，${T.c[j]}賣了 ${v[j]} 份，多賣了幾份？`,hi:j},{t:`多賣了 ${v[i]}${S}${v[j]}＝${d} 份，一份 ${p} 元。`,hi:i}],
+   [{t:`從圖上看，${T.c[i]} ${v[i]} 份，${T.c[j]} ${v[j]} 份。`,hi:i},{t:`多賣了 ${v[i]}${S}${v[j]}＝${d} 份。`,hi:j},{t:`多收了 ${p}${M}${d}＝<b>${p*d}</b> 元。`,hi:i}],
+   [[d*100,`這是多賣的份數，一份賣 ${p} 元，題目問多收多少錢。`],[p*v[i]*100,`這是${T.c[i]}收到的錢，還要和${T.c[j]}比。`],[p*(v[i]+v[j])*100,'「多收了」是兩個相差多少，要用減的。']],{fig:{t:'bar',T,s,v}})},
+ L=>{const T=BT[1],s=pick(L?[10,20]:[5,10]);let v,d,n;until(()=>{v=T.c.map(()=>ri(1,10)*s);n=v.reduce((a,b)=>a+b);d=ri(12,L?45:28);return 1},()=>new Set(v).size>=4&&n%d&&n/d>3);const q=Math.floor(n/d),r=n%d;
+  return life('a4',`看圖回答：把「星期一」到「星期五」借出的書全部收回來，每 ${d} 本放一箱，至少需要幾個箱子？`,'個',(q+1)*100,
+   ['先從圖上讀出每一天借出幾本，再算<b>五天一共幾本</b>。',`${v.join('＋')}＝${n}，一共 ${n} 本。每 ${d} 本放一箱。`,`${n}${D}${d}＝${q} 餘 ${r}。剩下的 ${r} 本也要放，怎麼辦？`],
+   [`五天一共借出 ${v.join('＋')}＝${n} 本。`,`${n}${D}${d}＝${q} 餘 ${r}，放滿 ${q} 箱，還剩下 ${r} 本。`,`剩下的也要 1 個箱子：${q}＋1＝<b>${q+1}</b> 個。`],
+   [[q*100,`${q} 箱放滿以後，還剩下 ${r} 本沒有箱子放喔。`],[n*100,'這是書的總數，還要算需要幾個箱子。']],{fig:{t:'bar',T,s,v}})},
+ L=>{const T=LT[3],s=T.s[L];let v,a,b;until(()=>{v=T.x.map(()=>ri(1,9)*s);a=v[0]+v[1]+v[2];b=v[3]+v[4]+v[5];return 1},()=>a!=b&&new Set(v).size>=4);const f=a>b,nm=['「星期一」到「星期三」','「星期四」到「星期六」'],hi=f?a:b,lo=f?b:a,X=f?nm[0]:nm[1],Y=f?nm[1]:nm[0],g=i=>v.slice(i,i+3).join('＋');
+  return life('a4',`看圖回答：${X}一共賣出的飲料，比${Y}多幾杯？`,'杯',(hi-lo)*100,
+   ['先從圖上讀出每一天賣幾杯，再<b>三天三天</b>加起來。',`星期一到星期三：${g(0)}＝${a} 杯。星期四到星期六呢？`,`星期四到星期六：${g(3)}＝${b} 杯。兩個總數相差多少？`],
+   [`星期一到星期三：${g(0)}＝${a} 杯。`,`星期四到星期六：${g(3)}＝${b} 杯。`,`${hi}${S}${lo}＝<b>${hi-lo}</b> 杯。`],
+   [[hi*100,'這是比較多的那三天，還要減掉另外三天。'],[lo*100,'這是比較少的那三天，題目問相差多少。'],[(a+b)*100,'「多幾杯」是兩個相差多少，要用減的。']],{fig:{t:'line',T,s,v}})}];
+const V5=[
+ L=>{let s,k,r,n;until(()=>{s=ri(12,L?35:20);k=ri(2,L?5:3);r=pick([20,25,30,40,50]);n=s*3*k;return 1},()=>n%r&&n>r);const q=Math.floor(n/r),e=n%r;
+  return life('a5',`一塊正三角形的花圃，每邊長 ${s} 公尺。用繩子沿著外圍圍 ${k} 圈，一捲繩子長 ${r} 公尺，不夠長可以接下一捲，至少要買幾捲？`,'捲',(q+1)*100,
+   ['在紙上畫出花圃。正三角形有<b>三個一樣長的邊</b>，圍一圈要幾公尺？',`圍一圈要 ${s}${M}3＝${s*3} 公尺，${k} 圈要 ${s*3}${M}${k}＝${n} 公尺。`,`${n}${D}${r}＝${q} 餘 ${e}。還差 ${e} 公尺，怎麼辦？`],
+   [`圍一圈要 ${s}${M}3＝${s*3} 公尺。`,`${k} 圈要 ${s*3}${M}${k}＝${n} 公尺。`,`${n}${D}${r}＝${q} 餘 ${e}，買 ${q} 捲還差 ${e} 公尺。`,`要再買 1 捲：${q}＋1＝<b>${q+1}</b> 捲。`],
+   [[q*100,`買 ${q} 捲還差 ${e} 公尺，圍不完喔。`],[n*100,'這是繩子要多長，題目問要買幾捲。'],Math.ceil(s*k/r)!=q+1&&[Math.ceil(s*k/r)*100,'一圈有三個邊，不是只有一邊。'],Math.ceil(s*3/r)!=q+1&&[Math.ceil(s*3/r)*100,`這樣只圍了一圈，題目說 ${k} 圈。`]])},
+ L=>{let a,b,m,l,W;until(()=>{a=ri(8,L?25:15);b=ri(5,L?30:18);m=ri(2,L?5:3);l=ri(5,60);W=(2*a+b)*m+l;return 1},()=>a!=b&&b<=2*a-3&&W%10==0);const o=2*a+b;
+  return life('a5',`美勞課用鐵絲圍等腰三角形，每一個的腰長 ${a} 公分，底邊長 ${b} 公分。一條 ${W} 公分的鐵絲，圍好 ${m} 個，還剩下幾公分？`,'公分',l*100,
+   ['在紙上畫一個等腰三角形，把長度標上去。圍<b>一個</b>要用幾公分？',`兩個腰一樣長，圍一個要 ${a}＋${a}＋${b}＝${o} 公分。${m} 個呢？`,`${m} 個用掉 ${o}${M}${m}＝${o*m} 公分，再從 ${W} 公分裡面拿掉。`],
+   [`圍一個要 ${a}＋${a}＋${b}＝${o} 公分。`,`${m} 個用掉 ${o}${M}${m}＝${o*m} 公分。`,`剩下 ${W}${S}${o*m}＝<b>${l}</b> 公分。`],
+   [[(W-(a+b)*m)*100,'等腰三角形有兩個腰，還少算一個腰。'],[o*m*100,'這是用掉的長度，題目問還剩下多少。'],[(W-o)*100,`這樣只圍了一個，題目說 ${m} 個。`]])},
+ L=>{let a,b,c;until(()=>{[a,b,c]=[ri(12,L?45:25),ri(12,L?48:28),ri(15,L?55:30)].sort((x,y)=>x-y);return 1},()=>a<b&&b<c&&a+b>c+2);const m=ri(3,L?12:6),o=a+b+c;
+  return life('a5',`老師做了 ${m} 面全等的三角形旗子，其中一面的三個邊長是 ${a} 公分、${b} 公分和 ${c} 公分。每面旗子的三個邊都要縫上花邊，一共需要幾公分的花邊？`,'公分',o*m*100,
+   ['全等就是<b>大小、形狀都一樣</b>，所以每一面用的花邊也一樣長。先算一面要幾公分。',`一面要 ${a}＋${b}＋${c}＝${o} 公分。`,`一面 ${o} 公分，一共有 ${m} 面。`],
+   [`一面旗子要 ${a}＋${b}＋${c}＝${o} 公分。`,`全等的旗子，每一面都是 ${o} 公分。`,`${m} 面要 ${o}${M}${m}＝<b>${o*m}</b> 公分。`],
+   [[o*100,`這是一面旗子的花邊，題目有 ${m} 面。`]])}];
+[V1,V2,V3,V4,V5].forEach((v,i)=>G['a'+(i+1)]=L=>pick(v)(L));
+
+/* ---------- 畫重點：把應用題切成可以點的小段 ----------
+   n＝數字和單位，k＝三角形或圖上的線索，a＝題目在問什麼，t＝其他的字（也可以畫），p＝標點和空白 */
+const UNIT='顆松果|顆蘋果|顆橘子|顆彈珠|張貼紙|片餅乾|盒草莓|箱松果|本書|位同學|位老師|個小朋友|個盒子|個學生|個人|枝自動筆|公分|公尺|公里|顆|片|盒|組|籃|枝|本|張|元|度|班|圈|面|個';
+function marks(text){
+  const out=[],put=(c,s)=>{const m=/^(\s*)(.*?)(\s*)$/.exec(s);if(m[1])out.push({c:'p',s:m[1]});if(m[2])out.push({c:/^[、：「」]+$/.test(m[2])?'p':c,s:m[2]});if(m[3])out.push({c:'p',s:m[3]})};
+  const seg=text.split(/([，。？：])/),end=seg.length-3; // 最後一句在「？」前面
+  const words=(s,i)=>s.split(/((?:等腰|正)三角形|全等|「[^」]+」)/).forEach((t,j)=>put(j%2?'k':i==end&&/幾|多少/.test(t)?'a':'t',t));
+  seg.forEach((g,i)=>{if(i%2)return out.push({c:'p',s:g});let at=0,m;const re=new RegExp('(?:每 )?\\d+(?:\\.\\d+)?(?: (?:'+UNIT+'))?','g');
+    while(m=re.exec(g)){words(g.slice(at,m.index),i);put('n',m[0]);at=m.index+m[0].length}words(g.slice(at),i)});
+  return out}
+const story=q=>q.adv||['dw','t3','m1','m2','m3'].includes(q.skill)||q.skill=='p5'&&!q.big;
+
+const UNITS=[
+ {id:'u6',no:'六',name:'除法',line:'把松果分裝得剛剛好',sk:[['d1','除以一位數'],['d2','除以二位數'],['d3','除以三位數'],['d0','末尾有 0 的除法'],['dw','除法應用題']]},
+ {id:'u7',no:'七',name:'三角形與全等',line:'兩頂帳篷，一模一樣嗎',sk:[['t1','看角分類'],['t2','看邊分類'],['t3','邊和角的特徵'],['t4','畫三角形'],['t5','認識全等']]},
+ {id:'u8',no:'八',name:'兩步驟與併式',line:'過橋要一步一步來',sk:[['m1','加和減'],['m2','乘除和加減'],['m3','乘和除'],['m4','計算順序'],['m5','兩式併成一式']]},
+ {id:'u9',no:'九',name:'二位小數',line:'蝸牛今天爬了多高',sk:[['p1','認識二位小數'],['p2','百分位和化聚'],['p3','比大小'],['p4','長度和小數'],['p5','小數加減']]},
+ {id:'u10',no:'十',name:'統計圖表',line:'哪一根木樁最高',sk:[['g1','讀長條圖'],['g2','比較長條圖'],['g3','畫長條圖'],['g4','讀折線圖'],['g5','折線的變化']]},
+ {id:'u11',no:'進階',adv:1,name:'登山挑戰',line:'把學過的本領一起帶上山',sk:[['a1','買東西'],['a2','分裝和坐車'],['a3','路程和長度'],['a4','看圖再算'],['a5','圍一圈']]}];
+const NAME={};UNITS.forEach(u=>u.sk.forEach(([k,n])=>NAME[k]=n));
+
+/* 對答案：回傳 true / false */
+function check(p,r){
+  if(p.kind=='num')return p.fields.every((f,i)=>r[i]===f.a);
+  if(p.kind=='choice')return r===p.a;
+  if(p.kind=='dots')return p.ok(r);
+  if(p.kind=='bars')return p.a.every((v,i)=>v===r[i]);
+}
+const key=q=>q.text+(q.big||'')+(q.cmp||'')+(q.lines||'')+JSON.stringify(q.fig||'');
+function make(sk,L,avoid){let q;for(let i=0;i<20;i++){q=G[sk](L?1:0);if(!avoid||key(q)!=avoid)break}q.key=key(q);if(story(q))q.marks=marks(q.text);return q}
+return{make,check,parse,dec,dec2,UNITS,NAME,setRng,divSteps,reduce,val,real,dotInfo,sides,angs,DOT,firstOp,near,say,speech};
+})();
+/* 題目裡的圖：全部是程式畫的 SVG */
+const Figs=(()=>{
+const INK='#2f3f36',SOFT='#6d7a6c',LINE='#cfc6ae',GREEN='#3f6a4f',BRICK='#b0563f',FF='Iansui,Ian,\'Kaiti TC\',serif',P=['#6f98a3','#c98360','#7c9a6c'];
+const tx=(x,y,s,sz=26,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-family="${FF}" font-size="${sz}" fill="${o.c||INK}" text-anchor="${o.a||'middle'}"${o.x||''}>${s}</text>`;
+const ln=(a,b,c,d,o={})=>`<path d="M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}" fill="none" stroke="${o.c||INK}" stroke-width="${o.w||2.5}" stroke-linecap="round"${o.d?` stroke-dasharray="${o.d}"`:''}/>`;
+const svg=(w,h,b,l='',mx)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" width="${Math.round(mx||w)}" role="img" aria-label="${l}">${b}</svg>`;
+
+/* 直式除法：只畫出前 n 步 */
+function div(f,v){
+  const st=Core.divSteps(f.n,f.d),N=String(f.n),D=String(f.d),c=40,r=46,x0=D.length*30+44,X=i=>x0+i*c+c/2,shown=Math.min(v.step||0,st.length);
+  let b=tx(D.length*15+8,96,D,38)+`<path d="M${x0-12} 62C${x0-2} 74 ${x0-2} 98 ${x0-14} 112M${x0-12} 62H${x0+N.length*c+10}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+  [...N].forEach((d,i)=>b+=tx(X(i),98,d,38));let y=98;
+  st.slice(0,shown).forEach((s,j)=>{
+    const now=j==shown-1,col=now?BRICK:GREEN;b+=tx(X(s.i),48,s.q,38,{c:col});
+    if(!s.q)return;
+    [...String(s.prod)].reverse().forEach((d,k)=>b+=tx(X(s.i-k),y+r,d,34,{c:col}));
+    b+=ln(X(s.i-String(s.part).length+1)-c*.42,y+r+11,X(s.i)+c*.42,y+r+11,{c:SOFT,w:2});y+=r*2+4;
+    // 相減之後，把下一位拿下來；遇到商 0 的步驟就繼續拿下一位
+    let e=j;while(e+1<st.length&&e+1<=shown&&(e==j||!st[e].q))e++;
+    const t=String(e>j?st[e].part:s.rem),ei=st[e].i;[...t].reverse().forEach((d,k)=>b+=tx(X(ei-k),y,d,34));
+  });
+  return svg(x0+N.length*c+24,Math.max(130,(shown?y:98)+22),b,'直式除法',(x0+N.length*c+24)*1.35)}
+function zero(f,v){const s=n=>{const t=String(n),k=f.c;return[t.slice(0,-k),t.slice(-k)]},[a,z1]=s(f.n),[b,z2]=s(f.d);let x=10,o='';const w=38;
+  const put=(t,c)=>{for(const d of t){o+=tx(x+w/2,74,d,64,{c});x+=w}};const cut=(k)=>{if(v.step)o+=ln(x-k*w+4,76,x-4,24,{c:BRICK,w:5})};
+  put(a);put(z1,v.step?'#b9b2a0':INK);cut(z1.length);x+=14;put('÷');x+=14;put(b);put(z2,v.step?'#b9b2a0':INK);cut(z2.length);
+  return svg(x+10,96,o,`${f.n}除以${f.d}`,560)}
+
+/* 把三角形放進框裡 */
+function fit(p,w,h,m,mx=m){const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),W=Math.max(...xs)-x0,H=Math.max(...ys)-y0,k=Math.min((w-2*mx)/W,(h-2*m)/H);return{k,p:p.map(([x,y])=>[(x-x0)*k+(w-W*k)/2,(y-y0)*k+(h-H*k)/2])}}
+const fitK=(p,k,cx,cy)=>{const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2;return p.map(([x,y])=>[(x-mx)*k+cx,(y-my)*k+cy])};
+const cen=p=>[(p[0][0]+p[1][0]+p[2][0])/3,(p[0][1]+p[1][1]+p[2][1])/3];
+const shape=(p,c='#dfe6c8')=>`<path d="M${p.map(a=>a.map(n=>n.toFixed(1)).join(' ')).join('L')}Z" fill="${c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+function sideLab(p,i,t,sz=26,col){const a=p[(i+1)%3],b=p[(i+2)%3],g=cen(p),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let nx=-(b[1]-a[1]),ny=b[0]-a[0];const l=Math.hypot(nx,ny);nx/=l;ny/=l;if((mx-g[0])*nx+(my-g[1])*ny<0){nx=-nx;ny=-ny}const o=19+Math.abs(nx)*String(t).length*sz*.27;return tx(mx+nx*o,my+ny*o+sz*.34,t,sz,{c:col})}
+const vtx=(p,i,t,o,sz=26,c)=>{const g=cen(p),dx=p[i][0]-g[0],dy=p[i][1]-g[1],l=Math.hypot(dx,dy);return tx(p[i][0]+dx/l*o,p[i][1]+dy/l*o+sz*.34,t,sz,{c})};
+function inLab(p,i,t,sz=22){const g=cen(p),u=j=>{const x=p[j][0]-p[i][0],y=p[j][1]-p[i][1],l=Math.hypot(x,y);return[x/l,y/l]},a=u((i+1)%3),b=u((i+2)%3);let x=a[0]+b[0],y=a[1]+b[1];const l=Math.hypot(x,y),half=Math.acos(Math.min(1,l/2)),o=Math.min(74,Math.max(30,20/Math.sin(half)*1.05));return tx(p[i][0]+x/l*o,p[i][1]+y/l*o+sz*.34,t,sz)}
+const sq=(p,i,s,o={})=>{const u=j=>{const x=p[j][0]-p[i][0],y=p[j][1]-p[i][1],l=Math.hypot(x,y);return[x/l*s,y/l*s]},a=u((i+1)%3);let b=u((i+2)%3);if(o.force){const c=a[0]*b[1]-a[1]*b[0]>0?1:-1;b=[-a[1]*c,a[0]*c]}const[x,y]=p[i];return`<path d="M${x+a[0]} ${y+a[1]}l${b[0]} ${b[1]}l${-a[0]} ${-a[1]}" fill="none" stroke="${o.c||INK}" stroke-width="2.6"/>`};
+const tick=(p,i)=>{const a=p[(i+1)%3],b=p[(i+2)%3],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l*9,ny=(b[0]-a[0])/l*9;return ln(x-nx,y-ny,x+nx,y+ny,{c:GREEN,w:3})};
+function tri(f,v){if(f.one)return triOpt(f,'#dfe6c8');const W=f.lab?540:440,H=310,{p}=fit(f.pts,W,H,f.lab?46:f.ang?48:26,f.lab?104:f.ang?48:26);let b=shape(p);
+  (f.tick||[]).forEach(i=>b+=tick(p,i));if(f.lab)f.lab.forEach((t,i)=>t!=null&&(b+=sideLab(p,i,t=='？'?t:t+' 公分',25,t=='？'?BRICK:INK)));
+  if(f.ang)f.ang.forEach((t,i)=>t&&(b+=t=='？'?inLab(p,i,t,30).replace(INK,BRICK):inLab(p,i,t,24)));if(f.rt>=0)b+=sq(p,f.rt,24);
+  if(v.step&&!f.lab&&!f.ang){const A=Core.angs(p),i=A.indexOf(Math.max(...A)),a=p[(i+1)%3],x=a[0]-p[i][0],y=a[1]-p[i][1],l=Math.hypot(x,y),z=p[(i+2)%3],c=x*(z[1]-p[i][1])-y*(z[0]-p[i][0])>0?1:-1,L=Math.min(150,Math.hypot(z[0]-p[i][0],z[1]-p[i][1]));
+    b+=ln(p[i][0],p[i][1],p[i][0]-y/l*c*L,p[i][1]+x/l*c*L,{c:BRICK,w:4,d:'9 9'})+sq(p,i,24,{force:1,c:BRICK})}
+  return svg(W,H,b,'三角形',W)}
+/* 比全等的圖一定要用同一個比例，所以大小固定，不隨版面縮放 */
+function triOpt(o,c){const p=fitK(o.pts,152,84,82);return svg(168,164,shape(p,c||'#f0dfc0'),'三角形',168).replace('class="fig"','class="fig same"')};
+function pair(f,v){const W=globalThis.innerWidth<=600?600:700,H=330,k=Math.min(fit(f.p1,W/2,H,52,f.l1?92:52).k,fit(f.p2,W/2,H,52).k),a=fitK(f.p1,k,W/4,H/2),c=fitK(f.p2,k,W*3/4,H/2);let b=shape(a)+shape(c,'#f0dfc0');
+  [0,1,2].forEach(i=>{const col=v.step?P[i]:null;if(col)b+=`<circle cx="${a[i][0]}" cy="${a[i][1]}" r="9" fill="${col}"/><circle cx="${c[i][0]}" cy="${c[i][1]}" r="9" fill="${col}"/>`;b+=vtx(a,i,f.n1[i],24,27)+vtx(c,i,f.n2[i],24,27)});
+  if(f.l1)f.l1.forEach((t,i)=>b+=sideLab(a,i,t+' 公分',22));if(f.a1)f.a1.forEach((t,i)=>b+=inLab(a,i,t,20));
+  return svg(W,H,b,'兩個全等的三角形',W)}
+function dots(sel,ex){const g=74,m=40;let b='';const at=([x,y])=>[m+x*g,m+y*g],q=ex||sel;
+  if(q.length==3)b+=shape(q.map(at),ex?'#f0dfc0':'#dfe6c8');else if(q.length==2)b+=ln(...at(q[0]),...at(q[1]),{w:3});
+  for(let y=0;y<6;y++)for(let x=0;x<7;x++){const on=q.some(p=>p[0]==x&&p[1]==y),[cx,cy]=at([x,y]);b+=`<circle cx="${cx}" cy="${cy}" r="${on?12:5.5}" fill="${on?GREEN:'#a79f8a'}"/><rect data-dot="${x},${y}" x="${cx-g/2}" y="${cy-g/2}" width="${g}" height="${g}" fill="#fff" fill-opacity="0"/>`}
+  return svg(m*2+g*6,m*2+g*5,b,'點點板',560)}
+function grid(f){const n=f.n,k=Math.ceil(n/100),c=n>200?19:n>100?23:30,s=c*10,g=26;let b='';
+  for(let j=0;j<k;j++){const x0=4+j*(s+g),r=Math.min(100,n-j*100),t=Math.floor(r/10),u=r%10;b+=`<rect x="${x0}" y="4" width="${s}" height="${s}" fill="#fffdf6"/>`;
+    if(t)b+=`<rect x="${x0}" y="4" width="${t*c}" height="${s}" fill="#b9ca9c"/>`;if(u)b+=`<rect x="${x0+t*c}" y="${4+s-u*c}" width="${c}" height="${u*c}" fill="#e3b184"/>`;
+    for(let i=0;i<=10;i++)b+=ln(x0+i*c,4,x0+i*c,4+s,{c:i%10?'#a8a48e':INK,w:i%10?(i==5?1.6:1):2.4})+ln(x0,4+i*c,x0+s,4+i*c,{c:i%10?'#a8a48e':INK,w:i%10?(i==5?1.6:1):2.4})}
+  return svg(8+k*s+(k-1)*g,s+8,b,'百格板',k*s+80)}
+function ruler(f){const W=620,x=20,L=580;let b=`<rect x="${x}" y="46" width="${L}" height="44" rx="3" fill="#fffdf6" stroke="${INK}" stroke-width="2.4"/><rect x="${x+1}" y="47" width="${L*f.c/100}" height="42" fill="#b9ca9c"/>`;
+  for(let i=1;i<100;i++)b+=ln(x+L*i/100,90,x+L*i/100,90-(i%10?9:i==50?26:19),{c:SOFT,w:i%10?1:2});
+  for(let i=0;i<=10;i++)b+=tx(x+L*i/10,114,i*10,18,{c:SOFT});b+=tx(x+L*f.c/100,34,`${f.c} 公分`,24,{c:GREEN,a:f.c<8?'start':f.c>92?'end':'middle'});
+  if(f.m)b+=tx(x,34,f.c<22?'':`${f.m} 公尺，再加上`,21,{a:'start',c:SOFT});return svg(W,122,b,'一公尺長的尺',620)}
+function dcol(f,v){if(!v.step)return'';const pad=v.step>1,A=pad?Core.dec2(f.a):f.A,B=pad?Core.dec2(f.b):f.B,V=v.step>2?Core.dec2(f.o=='+'?f.a+f.b:f.a-f.b):'';
+  const w=38,ip=s=>s.split('.')[0].length,m=Math.max(...[A,B,V].map(ip)),dot=70+m*w,W=dot+130;
+  const put=(s,y,o)=>{const[i,d='']=s.split('.');let b='';[...i].reverse().forEach((c,k)=>b+=tx(dot-10-(k+.5)*w,y,c,42));if(s.includes('.')){b+=tx(dot,y,'.',46,{c:BRICK});[...d].forEach((c,k)=>b+=tx(dot+10+(k+.5)*w,y,c,42,{c:pad&&k>=(o.split('.')[1]||'').length?BRICK:INK}))}return b};
+  let b=`<path d="M${dot} 12V${V?196:136}" stroke="${BRICK}" stroke-width="1.6" stroke-dasharray="5 7"/>`+put(A,50,f.A)+put(B,110,f.B)+tx(34,110,f.o=='+'?'+':'－',42)+ln(16,130,W-12,130);if(V)b+=put(V,182,V);
+  return svg(W,V?204:146,b,'小數直式',W*1.1)}
+
+/* 圖表 */
+const CH={w:640,h:400,l:66,r:14,t:40,b:46};
+function axes(T,s,cats){const{w,h,l,r,t,b}=CH,H=h-t-b,W=w-l-r;let o='';for(let i=0;i<=10;i++){const y=h-b-H*i/10;o+=ln(l,y,w-r,y,{c:i?LINE:INK,w:i?1.4:2.6})+tx(l-10,y+7,i*s,20,{a:'end',c:SOFT})}
+  o+=ln(l,t-6,l,h-b,{w:2.6})+tx(l,22,`（${T.u}）`,20,{c:SOFT});const n=cats.length,cw=W/n;cats.forEach((c,i)=>o+=tx(l+cw*(i+.5),h-14,c,21));return{o,cw,y:v=>h-b-H*v/(10*s),x:i=>l+cw*(i+.5)}}
+function bar(f,v){const a=axes(f.T,f.s,f.T.c);let b=a.o;f.v.forEach((n,i)=>{const w=a.cw*.52,x=a.x(i)-w/2,y=a.y(n),on=v.hi===i;b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(CH.h-CH.b-y).toFixed(1)}" fill="${on?'#c98360':'#8fa978'}"/>`;if(on&&!v.soft)b+=ln(CH.l,y,x,y,{c:BRICK,w:3,d:'8 7'})});
+  return svg(CH.w,CH.h,b,f.T.t+'長條圖',CH.w).replace('class="fig"','class="fig chart"')}
+function line(f,v){const a=axes(f.T,f.s,f.T.x),p=f.v.map((n,i)=>[a.x(i),a.y(n)]);let b=a.o+`<path d="M${p.map(q=>q.map(z=>z.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#5f8b95" stroke-width="4" stroke-linejoin="round"/>`;
+  if(v.seg!=null)b+=ln(...p[v.seg],...p[v.seg+1],{c:BRICK,w:7});p.forEach(([x,y],i)=>{if(v.hi===i&&!v.soft)b+=ln(CH.l,y,x,y,{c:BRICK,w:3,d:'8 7'})+ln(x,y,x,CH.h-CH.b,{c:BRICK,w:3,d:'8 7'});b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${v.hi===i?BRICK:'#fffdf6'}" stroke="${v.hi===i?BRICK:'#3f6874'}" stroke-width="3.4"/>`});
+  return svg(CH.w,CH.h,b,f.T.t+'折線圖',CH.w).replace('class="fig"','class="fig chart"')}
+/* 自己畫長條圖：每一直排可以點或拖 */
+function maker(f,cur,mark){const a=axes(f.T,f.s,f.T.c);let b=a.o;cur.forEach((n,i)=>{const w=a.cw*.56,x=a.x(i)-w/2,y=a.y(n);b+=`<rect x="${x}" y="${y}" width="${w}" height="${CH.h-CH.b-y}" fill="${mark&&n!=f.v[i]?'#dfa07f':'#8fa978'}"/>`;
+    b+=`<path d="M${x-4} ${y}H${x+w+4}" stroke="${GREEN}" stroke-width="7" stroke-linecap="round"/>`;b+=`<rect data-col="${i}" x="${a.x(i)-a.cw/2}" y="${CH.t-24}" width="${a.cw}" height="${CH.h-CH.b-CH.t+44}" fill="#fff" fill-opacity="0"/>`});
+  return svg(CH.w,CH.h,b,'可以自己畫的長條圖',CH.w).replace('class="fig"','class="fig chart"')}
+const makerVal=(y,s)=>{const H=CH.h-CH.t-CH.b;return Math.max(0,Math.min(10,Math.round((CH.h-CH.b-y)/H*10)))*s};
+const table=f=>`<table class="data"><caption>${f.T.t}</caption><tr>${f.T.c.map(c=>`<th>${c}</th>`).join('')}</tr><tr>${f.v.map(n=>`<td>${n}</td>`).join('')}</tr></table>`;
+return{div,zero,tri,triOpt,pair,dots,grid,ruler,dcol,bar,line,maker,makerVal,table}})();
+/* 畫面與流程。進度只存在這台裝置的瀏覽器裡。 */
+const App=(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const U=Core.UNITS,unit=id=>U.find(u=>u.id==id),app=$('#app'),IMG=window.ART||{};
+/* ---------- 存檔 ---------- */
+const KEY='xinzhong-math4-v1';let mem=null;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}};
+const D=Object.assign({v:1,sk:{},wrong:[],snd:1,round:null},load()||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){mem=D}};
+const sk=k=>D.sk[k]||(D.sk[k]={a:0,f:0,s:0,done:0}); // 做過幾題、一次答對幾題、連續一次答對、葉子長好
+/* ---------- 可重現的亂數：重新整理後還是同一題 ---------- */
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const build=(k,L,seed)=>{Core.setRng(rng(seed));return Core.make(k,L)};
+function fresh(k,L,avoid){for(let i=0;i<30;i++){const seed=Math.floor(Math.random()*2**31),q=build(k,L,seed);if(q.key!=avoid)return{k,L,seed}}return{k,L,seed:1}}
+/* ---------- 聲音：木琴一樣的短音，一輪五題剛好是一句旋律 ---------- */
+let ac;const tone=(f,t=0,l=.5,g=.16)=>{if(!D.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();const n=ac.currentTime+t;[[1,1],[4,.18]].forEach(([m,v])=>{const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f*m;e.gain.setValueAtTime(0,n);e.gain.linearRampToValueAtTime(g*v,n+.008);e.gain.exponentialRampToValueAtTime(.0008,n+l/(m>1?2.5:1));o.connect(e).connect(ac.destination);o.start(n);o.stop(n+l)})}catch(e){}};
+const MEL=[523.25,587.33,783.99,659.25,1046.5];
+/* ---------- 小圖示 ---------- */
+const ic={back:'M15 5l-7 7 7 7',del:'M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5',pen:'M5 19l1-4L16.500 4.500a1.800 1.800 0 012.700 2.700L9 18zM14.500 6.500l3 3',wipe:'M4 15l8.500-9 6 5.500-7.500 8H8zM9 20h11M8.500 10l6 5.500',on:'M9 17.500V5.500l10-2v12M9 17.500a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0zM19 15.500a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0z',off:'M9 17.500V5.500l10-2v12M9 17.500a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0zM19 15.500a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0zM4 3.500l16 17',talk:'M4 4.500h16v11.500h-8.500L7 20v-4H4zM8 8.500h8M8 12h5',stop:'M7 7h10v10H7z',book:'M5 5.500c3-1 5-.5 7 1 2-1.500 4-2 7-1V18c-3-1-5-.5-7 1-2-1.500-4-2-7-1zM12 6.500V19',mark:'M4 20.500h16M7 16.500l1-4L16 4.500l3.500 3.500-8 8zM8 12.500l3.500 3.500',undo:'M8 6L4 10l4 4M4.500 10H15a4.500 4.500 0 010 9h-4',share:'M12 15V4M8 7.500L12 4l4 3.500M6 11v8h12v-8'};
+const I=(n,s=26)=>`<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic[n]}"/></svg>`;
+const LF='M3 21C2 11 8 4 21 3c0 13-6 19-16 17M4 20C8 14 12 11 16 8';
+const leaf=(st,s=26)=>{const c={full:['#7c9f5e','#3f6a4f'],half:['#dfe3b4','#7c8f5a'],part:['#dfe3b4','#7c8f5a'],again:['#ecd0b2','#b0764f'],none:['#fffaf0','#b7ad95'],now:['#fffaf0','#3f6a4f']}[st];return`<svg class="leaf ${st}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M3 21C2 11 8 4 21 3c0 13-6 19-16 17z" fill="${c[0]}" stroke="${c[1]}" stroke-width="${st=='now'?2.4:1.6}" stroke-linejoin="round"/>${st=='none'||st=='now'?'':`<path d="M3 21C7 15 11 11 16 8" fill="none" stroke="${c[1]}" stroke-width="1.300" stroke-linecap="round"/>`}</svg>`};
+/* 運算符號放大一點、左右留空，減號用長的，才不會看成連字號 */
+const op=s=>s.replace(/[+−×÷＋]/g,o=>`<span class="op">${{'−':'－','＋':'+'}[o]||o}</span>`),mt=s=>String(s).replace(/([\d.()]+(?:[+−×÷＋][\d.()]+)+)|[+−×÷＋]/g,(m,e)=>e?`<span class="nw">${op(e)}</span>`:op(m));
+const lv=k=>{const s=D.sk[k];return!s||!s.a?'none':s.done?'full':'half'};
+const snd=()=>`<button class="round-b" data-do="snd" aria-label="${D.snd?'關掉音效':'打開音效'}">${I(D.snd?'on':'off')}</button>`;
+const go=h=>{if(location.hash=='#'+h)route();else location.hash=h};
+
+/* ---------- 首頁：森林地圖 ---------- */
+const UN=u=>u.adv?'進階區':`第${u.no}單元`;
+const POS={land:[[270,664,372],[566,486,350],[842,704,380],[1122,498,356],[1372,712,384],[960,170,200]],port:[[285,408,400],[712,560,392],[292,760,408],[706,960,408],[300,1168,424],[790,232,200]]};
+function home(){
+  const css=(k,W,H)=>POS[k].map(([x,y,w],i)=>`--${k[0]}x${i}:${(x/W*100).toFixed(2)}%;--${k[0]}y${i}:${((y+w*.30)/H*100).toFixed(2)}%`).join(';');
+  const r=D.round&&D.round.i<D.round.items.length;
+  app.innerHTML=`<main class="home${r?' more':''}"><div class="scene l" style="background-image:url(${IMG.land})"></div><div class="scene p" style="background-image:url(${IMG.port})"></div><img class="nook l" src="${IMG.cl}" alt=""><img class="nook r" src="${IMG.cr}" alt=""><div class="map" style="${css('land',1600,1000)};${css('port',1000,1480)}">
+  <img class="peak" src="${IMG.u11}" alt=""><header class="title"><h1>心中有數</h1><p>四年級上學期數學，今天想走到哪裡？</p></header>
+  <div class="tools">${snd()}<button class="round-b" data-go="log" aria-label="練習紀錄">${I('book')}</button></div>
+  ${U.map((u,i)=>`<button class="spot s${i}" data-go="${u.id}" aria-label="${UN(u)} ${u.name}"><span class="hit"></span><span class="tag"><b><i>${u.no}</i>${u.name}</b><span class="leaves">${u.sk.map(([k])=>leaf(lv(k),20)).join('')}</span></span></button>`).join('')}</div>
+  ${r?`<button class="go resume" data-go="play">接著做上次的 5 題</button>`:''}<div class="sig">${window.SIG||''}</div></main>`}
+
+/* ---------- 單元頁 ---------- */
+function unitPage(u){
+  app.innerHTML=`<main class="unit">${bar('home',UN(u))}<div class="two"><div class="pic"><img src="${IMG[u.id]}" alt=""><h1>${u.name}</h1><p>${u.line}</p></div>
+  <div class="menu"><button class="go big" data-start="${u.id}">開始 5 題</button><p class="or">也可以挑一種，練 5 題</p>
+  <ul>${u.sk.map(([k,n])=>`<li><button class="skill" data-start="${u.id}" data-sk="${k}">${leaf(lv(k),34)}<span>${n}</span><small>${{none:'還沒練過',half:'練習中',full:'長好了'}[lv(k)]}</small></button></li>`).join('')}</ul>
+  <p class="tip">同一種題目連續 3 題一次就答對，葉子就長好了，題目也會變難一點。</p></div></div></main>`}
+const bar=(to,t,right='')=>`<header class="bar"><button class="round-b" data-go="${to}" aria-label="回上一頁">${I('back')}</button><span class="where">${t}</span><span class="mid">${right}</span>${snd()}</header>`;
+
+/* ---------- 一輪五題 ---------- */
+let R,Q,view,resp,act,msg,sol,strokes=[],pen='';
+function start(uid,k){const u=unit(uid),ks=k?[k,k,k,k,k]:u.sk.map(x=>x[0]);const items=[];let last={};ks.forEach(x=>{const it=fresh(x,sk(x).done,last[x]);last[x]=build(it.k,it.L,it.seed).key;items.push(it)});
+  D.round={u:uid,one:k||'',i:0,items:items.map(x=>({...x,st:'',tries:0,again:0,part:0,over:0}))};save();go('play')}
+function openQ(){R=D.round;const it=R.items[R.i];Q=build(it.k,it.L,it.seed);strokes=[];pen='';sol=-1;miss=-1;setPart()}
+function setPart(){hush();const p=part();view={};msg=null;act=0;resp=p.kind=='num'?p.fields.map(()=>''):p.kind=='bars'?p.T.c.map(()=>0):p.kind=='dots'?[]:null}
+const it=()=>R.items[R.i],part=()=>Q.parts[it().part];
+/* ---------- 念題目：用裝置自己的台灣中文聲音，不連到 Claude，也不錄音。和音效的開關無關 ---------- */
+const SY=window.speechSynthesis,UT=window.SpeechSynthesisUtterance;let tk=0,talking=0,talkMsg='',keep=[],talkT;
+const voices=()=>{try{return SY.getVoices()||[]}catch(e){return[]}},tw=()=>{const a=voices().filter(v=>/^(zh|cmn)([-_]Hant)?[-_]TW/i.test(v.lang)),good=v=>(v.localService?2:0)+(/mei-?jia|美佳|google|hsiao|han|yating|臺灣|台灣|taiwan/i.test(v.name)?1:0);return a.sort((x,y)=>good(y)-good(x))[0]};
+if(SY){voices();try{SY.addEventListener('voiceschanged',voices)}catch(e){}}
+const NOVOICE='這台還沒有台灣中文的聲音。請大人到系統設定的「文字轉語音」下載，就能念了。';
+function hush(){tk++;clearTimeout(talkT);const was=talking;talking=0;talkMsg='';keep=[];try{if(SY&&(was||SY.speaking||SY.pending))SY.cancel()}catch(e){}}
+const talkBtn=()=>`${I(talking?'stop':'talk',24)}${talking?'停下來':'念題目'}`;
+function showTalk(){const b=$('.talk'),n=$('.talknote');if(b){b.innerHTML=talkBtn();b.setAttribute('aria-pressed',!!talking)}if(n){n.textContent=talkMsg;n.hidden=!talkMsg}}
+const mute=m=>{hush();talkMsg=m;showTalk()};
+function talk(){if(talking){hush();return showTalk()}
+  if(!SY||!UT)return mute('這個畫面不能念題目。用平板的瀏覽器（Chrome 或 Safari）打開，就可以念。');
+  if(voices().length&&!tw())return mute(NOVOICE);
+  const busy=SY.speaking||SY.pending;hush();const me=tk,ss=Core.speech(Q,it().part,!marking()).match(/[^。？]+[。？]/g);let on=0;talking=1;showTalk();
+  keep=ss.map((s,i)=>{const u=new UT(s),v=tw();u.lang='zh-TW';if(v)u.voice=v;u.rate=.88;
+    u.onstart=()=>{if(me!=tk)return;on=1;clearTimeout(talkT);if(voices().length&&!tw())mute(NOVOICE)};
+    u.onend=()=>{if(me==tk&&i==ss.length-1){talking=0;keep=[];showTalk()}};
+    u.onerror=e=>{if(me==tk)mute(/language|voice/.test(e.error||'')?NOVOICE:'現在念不出來，等一下再按一次。')};return u});
+  const run=()=>{if(me!=tk)return;try{if(SY.paused)SY.resume();keep.forEach(u=>SY.speak(u))}catch(e){return mute('現在念不出來，等一下再按一次。')}};
+  busy?setTimeout(run,80):run();talkT=setTimeout(()=>{if(me==tk&&!on)mute(voices().length?'現在念不出來，等一下再按一次。':NOVOICE)},6000)}
+addEventListener('pagehide',()=>hush());document.addEventListener('visibilitychange',()=>{if(document.hidden&&talking){hush();showTalk()}});
+/* ---------- 畫重點：應用題先讀題，再開始算。不算分，也可以直接跳過 ---------- */
+const marking=()=>!!Q.marks&&!it().go&&!it().over&&!it().tries&&!it().part&&sol<0,mk=()=>it().mk||(it().mk=[]);
+const KIND={n:'數字',k:'題目的線索',a:'題目在問什麼'},left=c=>Q.marks.map((m,i)=>i).filter(i=>(c?Q.marks[i].c==c:KIND[Q.marks[i].c])&&!mk().includes(i));
+let miss=-1;
+const askHtml=()=>!Q.marks?mt(Q.text):Q.marks.map((m,i)=>m.c=='p'?m.s:`<span class="mk k${m.c}${mk().includes(i)?' on':''}${miss==i?' miss':''}" data-m="${i}" role="button" tabindex="0" aria-pressed="${mk().includes(i)}">${mt(m.s)}</span>`).join('');
+const nudge=()=>{const m=Q.marks[miss];return m.c=='a'?`題目最後想知道什麼？找找看「${/幾/.test(m.s)?'幾':'多少'}」在哪裡。`:m.c=='k'?(/「/.test(m.s)?'要看圖上的哪裡？名字也是重點。':'是什麼樣的三角形？這也是重點。'):left('n').length>1?'還有幾個數字沒畫到，從頭再讀一次。':'還有一個數字沒畫到，從頭再讀一次。'};
+function markPanel(){const all=!left().length,none=!mk().length,unit=Q.marks.some(m=>m.c=='n'&&/\d [^\d]/.test(m.s)),name=c=>c=='n'?(unit?'數字和單位':'數字'):c=='k'?(Q.marks.some(m=>m.c=='k'&&/「/.test(m.s))?'看圖的哪裡':'三角形的線索'):KIND[c];
+  const say=all?'<p>重點都畫到了。先想一想要算什麼，再開始。</p>':miss>=0?`<p>${nudge()}</p>`:'<p>先不急著算。讀一遍題目，把重點畫起來。</p>'+(none?'<p class="how">點一下字，或用手指劃過去。</p>':'');
+  return`<div class="say"><img src="${IMG.bird}" alt=""><div>${say}</div></div><ul class="todo">${['n','k','a'].filter(c=>Q.marks.some(m=>m.c==c)).map(c=>`<li class="${left(c).length?'':'ok'}"><span>${name(c)}</span><span class="leaves">${Q.marks.map((m,i)=>m.c==c?leaf(mk().includes(i)?'full':'none',26):'').join('')}</span></li>`).join('')}</ul><button class="go big" data-do="begin">${miss>=0&&!all?'先這樣，開始算':'開始算'}</button>`}
+function setMark(i,on){const a=mk(),j=a.indexOf(i);if(on==(j>=0))return;if(on)a.push(i);else a.splice(j,1);if(miss==i&&on)miss=marking()&&left().length?left()[0]:-1;save();if(on)tone(392+Math.min(a.length,8)*44,0,.12,.06);
+  $$('.mk').forEach(s=>{const n=+s.dataset.m,o=a.includes(n);s.classList.toggle('on',o);s.classList.toggle('miss',miss==n);s.setAttribute('aria-pressed',o)});if(marking())$('section.a').innerHTML=answer()}
+function begin(){if(left().length&&miss<0){miss=left()[0];return play(1)}it().go=1;miss=-1;save();play(1)}
+const PRAISE=['答對了。','沒錯，算得很仔細。','對，就是這樣。','答對了，想得很清楚。','沒錯。'];
+function dotsLine(){return`<span class="leaves" role="img" aria-label="第 ${R.i+1} 題，共 5 題">${R.items.map((x,i)=>leaf(i==R.i&&!x.over?'now':x.st||'none',30)).join('')}</span>`}
+function figure(){const f=Q.fig,p=part(),v=sol>=0?Object.assign({},p.sol[sol],{step:p.sol[sol].n}):view;if(p.kind=='dots')return Figs.dots(resp,sol>=0?p.sol[sol].ex:null);if(f&&f.late&&!v.step)return'';if(p.kind=='bars')return Figs.table(f)+Figs.maker(f,sol>=0?p.a:resp,view.mark);if(!f)return'';
+  return{div:Figs.div,zero:Figs.zero,tri:Figs.tri,pair:Figs.pair,grid:Figs.grid,ruler:Figs.ruler,dcol:Figs.dcol,bar:Figs.bar,line:Figs.line}[f.t]?.(f,v)||''}
+function sheet(){const p=part(),cap=Q.fig&&(Q.fig.t=='bar'||Q.fig.t=='line')?`<p class="cap">${Q.fig.T.t}</p>`:'';
+  return`<div class="paper ${p.kind=='dots'||p.kind=='bars'?'':!Q.fig||['div','zero','dcol'].includes(Q.fig.t)||Q.fig.late?'rule':''}"><button class="talk" data-do="talk" aria-pressed="${!!talking}">${talkBtn()}</button><p class="ask ${Q.text.length>34?'long':''} ${Q.marks?'marks':''}">${askHtml()}</p><p class="talknote" role="status" ${talkMsg?'':'hidden'}>${talkMsg}</p>${Q.lines?`<div class="lines">${Q.lines.map((l,i)=>`<p>${mt(l)}</p>`).join('')}</div>`:''}${Q.big&&Q.fig?.t!='zero'?`<p class="bigq">${mt(Q.big)}</p>`:''}${Q.cmp?`<p class="cmp"><b>${Q.cmp[0]}</b><span class="hole">${it().over&&sol<0||sol>=0?{'>':'＞','=':'＝','<':'＜'}[p.a]:''}</span><b>${Q.cmp[1]}</b></p>`:''}${cap}<div class="figbox">${figure()}</div>${p.show?`<p class="bigq">${mt(p.show)}</p>`:''}
+  <canvas id="ink" class="${pen}"></canvas></div>
+  <div class="pens ${Q.marks?'m4':''}" ${p.kind=='dots'||p.kind=='bars'?'hidden':''}>${Q.marks?`<button data-pen="mark" aria-pressed="${!pen}">${I('mark',24)}畫重點</button>`:''}<button data-pen="pen" aria-pressed="${pen=='pen'}">${I('pen',24)}在紙上算</button><button data-pen="undo" ${strokes.length?'':'disabled'}>${I('undo',24)}${Q.marks?'擦一筆':'擦上一筆'}</button><button data-pen="clear" ${strokes.length?'':'disabled'}>${I('wipe',24)}${Q.marks?'全擦掉':'全部擦掉'}</button></div>`}
+function answer(){const p=part(),x=it();
+  if(sol>=0)return solution(p);if(marking())return markPanel();
+  if(x.over)return`<div class="say ok"><img src="${IMG.bird}" alt=""><p>${msg||"答對了。"}</p></div><button class="go big" data-do="next">${R.i==R.items.length-1&&!willRepeat()?'看這一輪的成果':willRepeat()?'換個數字再練一題':'下一題'}</button>`;
+  const h=msg?`<div class="say"><img src="${IMG.bird}" alt=""><div>${mt(msg)}</div></div>`:'',lab=p.ask?`<p class="lab">${p.ask}</p>`:'';
+  const help=x.tries>=2?`<button class="plain" data-do="sol">看解法</button>`:'',ok=(t,dis)=>`<div class="act">${help}<button class="go" data-do="check" ${dis?'disabled':''}>${t}</button></div>`;
+  if(p.kind=='choice')return h+lab+`<div class="opts ${p.pics?'pics':''} ${p.expr?'expr':''} ${p.sym?'sym':''} ${!p.pics&&!p.expr&&!p.sym&&p.opts.every(o=>o.t.length<6)?'short':''} n${p.opts.length}">${p.opts.map((o,i)=>`<button data-opt="${i}" class="${view.no&&view.no.includes(o.v)?'no':''}" ${view.no&&view.no.includes(o.v)?'disabled':''}>${p.pics?Figs.triOpt(o):p.sym?`<b>${o.t}</b><small>${o.n}</small>`:mt(o.t)}</button>`).join('')}</div>`+help;
+  if(p.kind=='dots')return h+(h?'':`<p class="lab">點三個點。想換位置，再點一次那個點就會拿掉。</p>`)+ok('畫好了',resp.length!=3)+`<button class="plain" data-do="redo">重新畫</button>`;
+  if(p.kind=='bars')return h+(h?'':`<p class="lab">在圖上點一下，或上下拖，長條就會變高變矮。</p>`)+ok('畫好了');
+  return h+lab+`<div class="fields f${p.fields.length}">${p.fields.map((f,i)=>`<button class="field ${i==act?'on':''}" data-f="${i}">${f.l?`<span class="fl">${f.l}</span>`:''}<span class="fv">${esc(resp[i])}</span>${f.u?`<span class="fu">${f.u}</span>`:''}</button>`).join('')}${p.note&&!h?`<small class="note">${p.note}</small>`:''}</div>
+  <div class="pad ${p.dot?'dot':''}">${['7','8','9','4','5','6','1','2','3','0',...(p.dot?['.']:[]),'⌫'].map(k=>`<button data-key="${k}" ${k=='⌫'?'aria-label="刪掉一個字"':k=='.'?'aria-label="小數點"':''}>${k=='⌫'?I('del',32):k}</button>`).join('')}</div>${ok('對答案')}`}
+function solution(p){const end=sol>=p.sol.length-1,last=it().part>=Q.parts.length-1;return`<div class="steps"><p class="lab">一步一步看</p><ol>${p.sol.slice(0,sol+1).map((s,i)=>`<li class="${i==sol?'cur':''}">${s.lines?`<span class="trace">${s.lines.map((l,j)=>`<span>${j?'＝':'\u3000'}${mt(l)}</span>`).join('')}</span>`:''}${mt(s.t)}</li>`).join('')}</ol></div>
+  <button class="go big" data-do="${end?(last?'next':'part'):'more'}">${!end?'再看下一步':!last?'接著算答案':willRepeat()?'換個數字，自己試一次':R.i==R.items.length-1?'看這一輪的成果':'下一題'}</button>`}
+const willRepeat=()=>it().st!='full'&&!it().again;
+function play(keep){if(!keep&&(!D.round||D.round.i>=D.round.items.length))return go('home');if(!keep)openQ();const u=unit(R.u);
+  app.innerHTML=`<main class="play">${bar(R.u,Core.NAME[it().k]+(it().again?'，再練一題':''),dotsLine())}<section class="q">${sheet()}</section><section class="a" aria-live="polite">${answer()}</section></main>`;ink()}
+function tryIt(){const p=part(),x=it();
+  if(p.kind=='num'){const e=resp.findIndex(r=>r==='');if(e>=0){act=e;msg=`<p>「${p.fields[e].l||p.fields[e].u}」還沒填喔。</p>`;return play(1)}}
+  const v=p.kind=='num'?resp.map(Core.parse):resp;
+  if(Core.check(p,v)){
+    if(x.part<Q.parts.length-1){x.part++;tone(MEL[0],0,.35);save();const keepStrokes=strokes;setPart();strokes=keepStrokes;msg='<p>算式選對了，再算出答案。</p>';return play(1)}
+    finish(x.tries==0);msg=PRAISE[(R.i+x.seed)%PRAISE.length]+(x.tries?(willRepeat()?'這一種再練一題，就會更熟。':'多想幾次就通了。'):'');tone(MEL[R.i%5]);return play(1)}
+  x.tries++;log(p,v);const d=p.diag&&p.diag(v),h=p.hints[Math.min(x.tries,p.hints.length)-1];
+  miss=Q.marks&&x.tries==1&&left().length?left()[0]:-1;
+  msg=(d?`<p>${d}</p>`:miss<0?`<p>還差一點，看看這個提示。</p>`:'')+(miss<0?'':`<p>題目裡的「${Q.marks[miss].s.replace(/[「」]/g,'')}」還沒畫到，回去看一看。</p>`)+`<p class="hint">${h.t}</p>`;view={step:h.step,hi:h.hi,seg:h.seg,soft:x.tries<2,no:view.no};
+  if(p.kind=='choice')(view.no=view.no||[]).push(v);if(p.kind=='bars')view.mark=1;if(p.kind=='num'){resp=resp.map((r,i)=>v[i]===p.fields[i].a?r:'');act=Math.max(0,resp.indexOf(''))}if(p.kind=='choice'&&view.no.length>=p.opts.length-1)return showSol();
+  tone(220,0,.22,.10);save();play(1)}
+function finish(first){const x=it(),s=sk(x.k);if(x.over)return;x.over=1;s.a++;if(first){s.f++;s.s++;if(s.s>=3)s.done=1}else s.s=0;x.st=x.again?(first?'part':'again'):first?'full':'again';save()}
+function showSol(){const x=it();if(!x.tries)x.tries=1;sol=0;msg=null;save();play(1)}
+const plain=t=>String(t).replace(/<[^>]+>/g,'');
+function log(p,v){if(it().tries>1)return;const f=n=>n==null||Number.isNaN(n)?'？':Core.dec(n);const right=p.kind=='num'?p.fields.map(q=>`${p.fields.length>1&&q.l?q.l+' ':''}${Core.dec(q.a)}${q.u||''}`).join('、'):p.kind=='choice'&&!p.pics?(p.opts.find(o=>o.v===p.a)||{}).t:'',his=p.kind=='num'?p.fields.map((q,i)=>`${p.fields.length>1&&q.l?q.l+' ':''}${f(v[i])}${q.u||''}`).join('、'):p.kind=='choice'&&!p.pics?(p.opts.find(o=>o.v===v)||{}).t:'';
+  const n=new Date();D.wrong.unshift({k:it().k,d:`${n.getMonth()+1}/${n.getDate()}`,q:plain(Q.text)+(Q.big?' '+Q.big:'')+(Q.cmp?' '+Q.cmp.join(' ○ '):'')+(Q.lines?' '+Q.lines.join('；'):''),his,right});D.wrong=D.wrong.slice(0,30)}
+function next(){const x=it();if(!x.over)finish(false);
+  if(willRepeat()){const n=fresh(x.k,x.L,Q.key);R.items[R.i]=Object.assign({},x,n,{again:1,over:0,tries:0,part:0,st:'',mk:[],go:0});save();return play()}
+  R.i++;save();if(R.i>=R.items.length){MEL.forEach((m,i)=>tone(m,i*.17,.6));return go('done')}play()}
+
+/* ---------- 計算紙：直接寫在題目上 ---------- */
+function ink(){const c=$('#ink');if(!c)return;const b=c.parentElement.getBoundingClientRect(),r=window.devicePixelRatio||1;c.width=b.width*r;c.height=b.height*r;const g=c.getContext&&c.getContext('2d');if(!g)return;g.scale(r,r);g.lineCap=g.lineJoin='round';g.strokeStyle='#4a6f8a';g.lineWidth=3.2;
+  const dr=s=>{g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length==1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()};strokes.forEach(dr);
+  let cur=null;const at=e=>{const q=c.getBoundingClientRect();return[e.clientX-q.left,e.clientY-q.top]};
+  c.onpointerdown=e=>{if(!pen)return;e.preventDefault();c.setPointerCapture(e.pointerId);cur=[at(e)];dr(cur)};
+  c.onpointermove=e=>{if(!cur)return;const l=(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).map(at);const from=cur[cur.length-1];cur.push(...l);dr([from,...l])};
+  c.onpointerup=c.onpointercancel=()=>{if(!cur)return;strokes.push(cur);cur=null;$$('.pens button').forEach(b=>b.disabled=false)}}
+
+/* ---------- 一輪結束 ---------- */
+function done(){const r=D.round;if(!r||r.i<r.items.length)return go('home');const u=unit(r.u),n=r.items.filter(x=>x.st=='full').length,weak=r.items.find(x=>x.st=='again')||r.items.find(x=>x.st=='part');
+  const t=n==5?'五題都一次就答對。':weak&&weak.st=='again'?`一次就答對 ${n} 題。「${Core.NAME[weak.k]}」再練一次會更穩。`:`一次就答對 ${n} 題，其他的也都弄懂了。`;
+  app.innerHTML=`<main class="done">${bar(r.u,`${UN(u)}　${u.name}`)}<div class="two"><div class="pic"><img src="${IMG[u.id]}" alt=""></div><div class="menu"><h1>這一輪走完了</h1><p class="sum">${t}</p><ul class="res">${r.items.map(x=>`<li>${leaf(x.st,34)}<span>${Core.NAME[x.k]}</span><small>${{full:'一次答對',part:'第二題答對',again:'下次再練'}[x.st]}</small></li>`).join('')}</ul>
+  <button class="go big" data-start="${r.u}" data-sk="${weak?weak.k:r.one}">${weak?`練「${Core.NAME[weak.k]}」5 題`:'再做 5 題'}</button><button class="plain" data-go="home">回到森林地圖</button></div></div></main>`}
+
+/* ---------- 給大人看的紀錄 ---------- */
+let wipe=0;
+function logPage(){const row=([k,n])=>{const s=D.sk[k];return`<tr><td>${leaf(lv(k),24)}</td><th>${n}</th><td>${s&&s.a?s.a+' 題':'—'}</td><td>${s&&s.a?Math.round(s.f/s.a*100)+'%':'—'}</td></tr>`};
+  app.innerHTML=`<main class="log">${bar('home','練習紀錄')}<div class="cols"><section><h1>每一種題型</h1><p class="tip">「一次答對」是沒有看提示就答對的比例。</p>${U.map(u=>`<table><caption>${UN(u)}　${u.name}</caption><tr class="hd"><td></td><td>題型</td><td>做過</td><td>一次答對</td></tr>${u.sk.map(row).join('')}</table>`).join('')}</section>
+  <section><h1>最近答錯的題目</h1>${D.wrong.length?`<ul class="wr">${D.wrong.map(w=>`<li><small>${esc(w.d)}　${esc(Core.NAME[w.k]||'')}</small><p>${mt(esc(w.q))}</p>${w.his?`<p class="hr">他寫 ${mt(esc(w.his))}　正確是 <b>${mt(esc(w.right))}</b></p>`:''}</li>`).join('')}</ul>`:'<p class="tip">還沒有答錯的題目。</p>'}
+  <div class="wipe"><p>紀錄只存在這台裝置，換一台就要重新開始。</p>${wipe?`<button class="plain red" data-do="wipe2">確定，全部清掉</button><button class="plain" data-do="wipe0">先不要</button>`:`<button class="plain" data-do="wipe1">清除所有紀錄</button>`}${window.CAN_SHARE&&navigator.share?`<button class="plain" data-do="share">${I('share',22)}分享這個練習</button>`:''}</div></section></div></main>`}
+
+/* ---------- 路由與點按 ---------- */
+function route(){hush();const h=location.hash.slice(1)||'home';const u=unit(h);if(u)unitPage(u);else if(h=='play')play();else if(h=='done')done();else if(h=='log'){wipe=0;logPage()}else home();window.scrollTo(0,0)}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)return go(d.go);if(d.start)return start(d.start,d.sk);
+  if(d.opt!=null){resp=part().opts[+d.opt].v;return tryIt()}
+  if(d.f!=null){act=+d.f;return play(1)}if(d.key)return key(d.key);
+  if(d.pen){if(d.pen=='pen')pen=pen?'':'pen';if(d.pen=='mark')pen='';if(d.pen=='undo')strokes.pop();if(d.pen=='clear')strokes=[];return play(1)}
+  const f={begin,talk,snd(){D.snd=D.snd?0:1;save();tone(MEL[0]);b.innerHTML=I(D.snd?'on':'off');b.setAttribute('aria-label',D.snd?'關掉音效':'打開音效')},check:tryIt,sol:showSol,more(){sol++;play(1)},part(){it().part++;sol=-1;setPart();save();play(1)},next,redo(){resp=[];play(1)},wipe1(){wipe=1;logPage()},wipe0(){wipe=0;logPage()},wipe2(){D.sk={};D.wrong=[];D.round=null;wipe=0;save();logPage()},share(){navigator.share({title:'心中有數',url:location.href.split('#')[0]}).catch(()=>{})}}[d.do];if(f)f()});
+function key(k){const p=part();if(!p||p.kind!='num'||sol>=0||it().over||marking())return;let s=resp[act];if(k=='⌫')s=s.slice(0,-1);else if(k=='.'){if(!p.dot||s.includes('.'))return;s=(s||'0')+'.'}else if(s.length<6)s=s=='0'?k:s+k;resp[act]=s;const f=$$('.field .fv')[act];if(f)f.textContent=s;tone(330,0,.06,.03)}
+addEventListener('keydown',e=>{if(location.hash!='#play'||!Q)return;const w=e.target.closest&&e.target.closest('[data-m]');if(w&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const i=+w.dataset.m;return setMark(i,!mk().includes(i))}if(e.target.closest&&e.target.closest('button')&&(e.key=='Enter'||e.key==' '))return;if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key=='Backspace'){e.preventDefault();key('⌫')}else if(e.key=='Tab'&&!marking()&&part()?.kind=='num'&&part().fields.length>1&&!it().over&&sol<0){e.preventDefault();act=(act+1)%part().fields.length;play(1)}else if(e.key=='Enter'){const g=$('.a .go');if(g&&!g.disabled)g.click()}});
+/* 畫重點的觸控：點一下畫上或拿掉，橫著劃過去就一路畫過去；上下滑還是捲動畫面 */
+let brush=null;
+app.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('[data-m]');if(!s||pen||!Q||!Q.marks||location.hash!='#play')return;const i=+s.dataset.m;brush={i,on:!mk().includes(i)};setMark(i,brush.on)});
+addEventListener('pointermove',e=>{if(!brush||!document.elementFromPoint)return;const s=document.elementFromPoint(e.clientX,e.clientY),t=s&&s.closest('[data-m]');if(t)setMark(+t.dataset.m,brush.on)});
+addEventListener('pointerup',()=>brush=null);addEventListener('pointercancel',()=>{if(brush)setMark(brush.i,!brush.on);brush=null});
+/* 點點板、長條圖的觸控 */
+let drag=null;const col=(e,i)=>{const s=$('.figbox svg.fig'),q=s.getBoundingClientRect(),y=(e.clientY-q.top)*400/q.height,v=Figs.makerVal(y,Q.fig.s);if(resp[i]!==v){resp[i]=v;const w=document.createElement('div');w.innerHTML=Figs.maker(Q.fig,resp,0);s.innerHTML=w.firstChild.innerHTML;tone(260+v/Q.fig.s*40,0,.08,.05)}};
+app.addEventListener('pointerdown',e=>{const t=e.target;if(!t.dataset||sol>=0||!R||location.hash!='#play'||it().over)return;
+  if(t.dataset.dot){const p=t.dataset.dot.split(',').map(Number),i=resp.findIndex(q=>q[0]==p[0]&&q[1]==p[1]);if(i>=0)resp.splice(i,1);else{if(resp.length==3)resp=[];resp.push(p)}tone(440+p[0]*30,0,.1,.06);play(1)}
+  if(t.dataset.col!=null){drag=+t.dataset.col;e.preventDefault();col(e,drag)}});
+addEventListener('pointermove',e=>{if(drag!=null)col(e,drag)});addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+addEventListener('hashchange',route);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(location.hash=='#play'&&R)ink()},150)});
+route();
+return{D,state:()=>({R,Q,view,resp,sol,msg,miss,marking:marking()}),setMark,strokes:()=>strokes,talk,talkState:()=>({talking,talkMsg}),set(o){if('resp'in o)resp=o.resp;if('strokes'in o)strokes=o.strokes},play,tryIt,showSol,start,go,build,part:()=>part()};
+})();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
