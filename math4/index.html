@@ -51,13 +51,13 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
 .bar{display:flex;align-items:center;gap:16px;height:78px;padding:0 26px}
 .where{font-size:25px}.mid{flex:1;display:flex;justify-content:center}
 .unit,.done{min-height:100vh;background:var(--desk) var(--strip) center bottom/1600px auto repeat-x}
-.two{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:44px;max-width:1160px;margin:0 auto;padding:4px 40px 150px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:44px;max-width:1160px;margin:0 auto;padding:4px 40px 202px;align-items:center}
 .pic h1{font-size:54px;text-align:center;margin-top:2px}.pic p{text-align:center;color:var(--soft);font-size:23px}
 .menu .or{margin:22px 0 4px;color:var(--soft);font-size:19px}
 .skill{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:62px;text-align:left;font-size:24px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:9px}
 .skill small,.res small{font-size:17px;color:var(--soft)}
 .skill:active{background:var(--sage)}
-.unit .tip{margin-top:12px;background:var(--desk)}
+.unit .tip{margin-top:12px}
 .done .menu h1{font-size:44px}.sum{font-size:24px;margin:6px 0 14px}
 .res{margin-bottom:22px}.res li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;border-bottom:1.5px solid var(--line)}
 .done .menu>.plain{margin-top:16px}
@@ -117,7 +117,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
  .s0{left:var(--px0);top:var(--py0)}.s1{left:var(--px1);top:var(--py1)}.s2{left:var(--px2);top:var(--py2)}.s3{left:var(--px3);top:var(--py3)}.s4{left:var(--px4);top:var(--py4)}
  .s5{left:var(--px5);top:var(--py5)}.peak{left:79%;top:9.4%;width:20%;margin-left:-10%}
  .resume{left:auto;right:6%;margin:0;bottom:4.5%}.sig{right:auto;left:42%;bottom:.8%}
- .two{grid-template-columns:minmax(0,1fr);max-width:640px;gap:8px;padding:0 32px 150px}.pic img{width:380px;margin:0 auto}
+ .two{grid-template-columns:minmax(0,1fr);max-width:640px;gap:8px;padding:0 32px 210px}.pic img{width:380px;margin:0 auto}
  .play{grid-template-columns:minmax(0,1fr);grid-template-rows:78px minmax(0,1fr) auto;padding:0 28px 26px}.play .bar{grid-column:1}
  .paper{min-height:430px}.a{padding:20px 0 0;justify-content:flex-end;gap:14px}
  .pad{grid-template-columns:repeat(6,minmax(0,1fr))}.pad:not(.dot) [data-key="0"]{grid-column:auto}.pad:not(.dot) [data-key="⌫"]{grid-column:span 2}
@@ -129,7 +129,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
  body{font-size:19px}.bar{height:62px;padding:0 14px;gap:10px}.where{font-size:19px;line-height:1.25}.round-b{width:46px;height:46px}.go{font-size:22px;min-height:54px}
  .title h1{font-size:38px}.title p{font-size:15px;margin-top:0}.tools{gap:8px;top:2%}.tag{padding:4px 10px 6px}.tag b{font-size:18px}.tag .leaf{width:16px;height:16px}.hit{height:110px}.resume{position:relative;right:auto;bottom:auto;width:auto}.sig svg{height:18px}
  .home .resume{position:absolute;left:16px;right:16px;bottom:48px}.home.more{padding-bottom:112px}.sig{left:50%;transform:translateX(-50%);bottom:12px}
- .two{padding:0 18px 120px}.pic img{width:270px}.pic h1{font-size:36px}.pic p{font-size:18px}.skill{font-size:20px;min-height:54px;padding:4px 14px}.done .menu h1{font-size:32px}.sum{font-size:20px}
+ .unit,.done{background-size:1000px auto}.two{padding:0 18px 140px}.pic img{width:270px}.pic h1{font-size:36px}.pic p{font-size:18px}.skill{font-size:20px;min-height:54px;padding:4px 14px}.done .menu h1{font-size:32px}.sum{font-size:20px}
  .play{padding:0 12px 16px;grid-template-rows:62px minmax(0,1fr) auto}.play .leaf{width:20px;height:20px}
  .paper{padding:16px 16px;min-height:250px}.ask{font-size:21px}.ask.long{font-size:20px}.bigq{font-size:40px}.lines p{font-size:27px}.cmp{margin-top:30px;gap:12px}.cmp b{font-size:50px}.hole{width:66px;height:66px;font-size:38px;line-height:60px}
  .todo li{min-height:46px;font-size:19px}.say .how{font-size:16px}.pens.m4{gap:5px}.pens.m4 button{padding:2px 9px}.pens.m4 .ic{width:20px;height:20px}.pens.m4 [data-pen=undo] .ic,.pens.m4 [data-pen=clear] .ic{display:none}
@@ -142,6 +142,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
  .steps li{font-size:19px}.trace{font-size:24px}.data{font-size:15px}.data th,.data td{padding:2px 5px}.data caption{font-size:18px}
  .cols{padding:4px 16px}.log table{font-size:18px}
 }
+@media (orientation:landscape) and (min-width:900px) and (max-height:819px){.unit,.done{background-size:1000px auto}.two{padding-bottom:154px}}
 @media (orientation:landscape) and (min-width:900px) and (max-height:760px){.ask.marks,.ask.long.marks{font-size:25px;line-height:1.8}.figbox .fig{max-height:46vh}.paper{min-height:0}.pad button{height:52px}.field{min-height:62px}.go{min-height:54px}.say{font-size:19px;line-height:1.5;padding:10px 16px 10px 10px}.say.ok{font-size:25px}.steps li{padding:7px 0 7px 44px;font-size:20px}.steps li:before{top:7px}.opts button{min-height:58px}.a{gap:12px;padding-bottom:8px}.bar,.play .bar{height:64px}.play{grid-template-rows:64px minmax(0,1fr)}.two{padding-bottom:100px}.unit .tip{display:none}.skill{min-height:58px;margin-bottom:8px}.menu .or{margin-top:14px}.pic img{width:88%;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.on .fv:after{animation:none}}
 
@@ -740,7 +741,7 @@ function ink(){const c=$('#ink');if(!c)return;const b=c.parentElement.getBoundin
 /* ---------- 一輪結束 ---------- */
 function done(){const r=D.round;if(!r||r.i<r.items.length)return go('home');const u=unit(r.u),n=r.items.filter(x=>x.st=='full').length,weak=r.items.find(x=>x.st=='again')||r.items.find(x=>x.st=='part');
   const t=n==5?'五題都一次就答對。':weak&&weak.st=='again'?`一次就答對 ${n} 題。「${Core.NAME[weak.k]}」再練一次會更穩。`:`一次就答對 ${n} 題，其他的也都弄懂了。`;
-  app.innerHTML=`<main class="done">${bar(r.u,`${UN(u)}　${u.name}`)}<div class="two"><div class="pic"><img src="${IMG[u.id]}" alt=""></div><div class="menu"><h1>這一輪走完了</h1><p class="sum">${t}</p><ul class="res">${r.items.map(x=>`<li>${leaf(x.st,34)}<span>${Core.NAME[x.k]}</span><small>${{full:'一次答對',part:'第二題答對',again:'下次再練'}[x.st]}</small></li>`).join('')}</ul>
+  app.innerHTML=`<main class="done">${bar(r.u,`${UN(u)}　${u.name}`)}<div class="two"><div class="pic"><img src="${IMG[u.id]}" alt=""></div><div class="menu"><h1>這一輪走完了</h1><p class="sum">${t}</p><ul class="res">${r.items.map(x=>`<li>${leaf(x.st,34)}<span>${Core.NAME[x.k]}</span><small>${{full:'一次答對',part:'再練一題就答對',again:'下次再練'}[x.st]}</small></li>`).join('')}</ul>
   <button class="go big" data-start="${r.u}" data-sk="${weak?weak.k:r.one}">${weak?`練「${Core.NAME[weak.k]}」5 題`:'再做 5 題'}</button><button class="plain" data-go="home">回到森林地圖</button></div></div></main>`}
 
 /* ---------- 給大人看的紀錄 ---------- */
