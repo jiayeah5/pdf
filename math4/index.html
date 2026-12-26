@@ -50,7 +50,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
 /* 內頁共用 */
 .bar{display:flex;align-items:center;gap:16px;height:78px;padding:0 26px}
 .where{font-size:25px}.mid{flex:1;display:flex;justify-content:center}
-.unit,.done{min-height:100vh;background:var(--desk) var(--strip) center bottom/1600px auto repeat-x}
+.unit,.done{min-height:100vh;background:var(--desk) var(--strip) center bottom/max(1600px,100vw) auto repeat-x}
 .two{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:44px;max-width:1160px;margin:0 auto;padding:4px 40px 202px;align-items:center}
 .pic h1{font-size:54px;text-align:center;margin-top:2px}.pic p{text-align:center;color:var(--soft);font-size:23px}
 .menu .or{margin:22px 0 4px;color:var(--soft);font-size:19px}
@@ -142,7 +142,7 @@ img{display:block;max-width:100%}.ic,.leaf{display:block;flex:none}
  .steps li{font-size:19px}.trace{font-size:24px}.data{font-size:15px}.data th,.data td{padding:2px 5px}.data caption{font-size:18px}
  .cols{padding:4px 16px}.log table{font-size:18px}
 }
-@media (orientation:landscape) and (min-width:900px) and (max-height:819px){.unit,.done{background-size:1000px auto}.two{padding-bottom:154px}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:819px){.unit,.done{background-size:max(1400px,100vw) auto;background-position:center bottom -20px}.two{padding-bottom:154px}}
 @media (orientation:landscape) and (min-width:900px) and (max-height:760px){.ask.marks,.ask.long.marks{font-size:25px;line-height:1.8}.figbox .fig{max-height:46vh}.paper{min-height:0}.pad button{height:52px}.field{min-height:62px}.go{min-height:54px}.say{font-size:19px;line-height:1.5;padding:10px 16px 10px 10px}.say.ok{font-size:25px}.steps li{padding:7px 0 7px 44px;font-size:20px}.steps li:before{top:7px}.opts button{min-height:58px}.a{gap:12px;padding-bottom:8px}.bar,.play .bar{height:64px}.play{grid-template-rows:64px minmax(0,1fr)}.two{padding-bottom:100px}.unit .tip{display:none}.skill{min-height:58px;margin-bottom:8px}.menu .or{margin-top:14px}.pic img{width:88%;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.on .fv:after{animation:none}}
 
