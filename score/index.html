@@ -151,6 +151,13 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .fileRow{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fileRow .sp{flex:1}
 .scoreTip{font-size:15px;color:var(--jx-soft);margin-top:8px}
+.scoreTip b{color:var(--jx-ink);font-weight:600}
+.selBar{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px 6px 14px;background:#f7ded2;color:#8a3d29;font-size:16px}
+.selBar[hidden]{display:none}
+.selBar b{font-size:18px;margin-right:10px;color:#8a3d29}
+.selBar .sp{flex:1}
+.selBar .btn{min-height:44px;padding:0 14px;border-color:#c99a8a}
+@media(max-width:600px){.selBar{margin-inline:calc(-1*max(20px,2.5vw));padding-left:20px}.selBar>span:first-child{flex-basis:100%}.selBar .sp{display:none}}
 #osmd{cursor:pointer;touch-action:pan-y;position:relative}
 #osmd.sel{touch-action:none;cursor:ns-resize}
 #paper{position:relative}
@@ -183,8 +190,9 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .steps li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--jx-brick);color:#fff;font-weight:600;display:grid;place-items:center;font-size:16px}
 @media(max-width:600px){.steps{flex-direction:column;align-items:flex-start;padding-left:8px;gap:12px}}
 </style>
+<div id="selBar" class="selBar" hidden><span><b id="selName"></b>在白色樂譜區裡上下滑</span><span class="sp"></span><button class="btn" type="button" data-e="down">降半音</button><button class="btn" type="button" data-e="up">升半音</button><button class="btn" type="button" id="desel">取消選取</button></div>
 <div id="paper"><div id="empty"><h3>錄完，樂譜就會出現在這裡</h3><ol class="steps"><li><i>1</i>選用什麼來錄</li><li><i>2</i>聽完一小節預備拍，開始彈或吹</li><li><i>3</i>修改音符，下載給 MuseScore</li></ol></div><div id="osmd" tabindex="0" aria-label="樂譜：點音符選取，上下鍵改音高"></div></div>
-<p id="scoreTip" class="scoreTip" hidden>點譜上的音符選起來，再在譜上往上、往下滑就能改音高；電腦也可以按上下鍵。</p>
+<p id="scoreTip" class="scoreTip" hidden>點一下音符選起來，再<b>在白色樂譜區裡</b>往上或往下滑，就能改音高（照調內音一格一格跳）。</p>
 <div id="drag" class="drag" hidden></div>
 <div class="fileRow">
 <button class="btn" id="xmlBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下載 MusicXML（給 MuseScore）</button>
@@ -469,7 +477,7 @@ function build(notes, o) {
   const qn = quantize(notes, o);
   const end = Math.max(0, ...qn.map(n => n.e));
   const bars = Math.max(1, Math.ceil(end / mt.bar)), len = bars * mt.bar;
-  const key = o.key === 'auto' ? detectKey(notes) : { fifths: +o.key, minor: false };
+  const key = o.keyFix || (o.key === 'auto' ? detectKey(notes) : { fifths: +o.key, minor: false });
   return { inst, mt, qn, bars, len, key };
 }
 
@@ -692,7 +700,8 @@ $('inst').value = S.inst; $('bpm').value = S.bpm; $('meter').value = S.meter; $(
 if (inFrame) $('dlNote').style.display = 'block';
 
 const segSet = (el, v) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-const opts = () => ({ in16: true, bpm: S.bpm, meter: S.meter, grid: +S.grid, inst: S.inst, key: S.key, view: S.view, chords: S.chords, roman: S.chords && S.roman });
+let keyFix = null;
+const opts = () => ({ in16: true, bpm: S.bpm, meter: S.meter, grid: +S.grid, inst: S.inst, key: S.key, keyFix: S.key === 'auto' ? keyFix : null, view: S.view, chords: S.chords, roman: S.chords && S.roman });
 const instObj = () => T.INST.find(i => i.id === S.inst);
 const s16 = () => 60 / S.bpm / (S.meter === '6/8' ? 6 : 4);
 const hz = m => S.ref * 2 ** ((m - 69) / 12);
@@ -826,7 +835,7 @@ async function stopRec() {
     got = T.segment(tr, mask).map(n => ({ t: (R.cap0 + n.t - lat - R.down) / sec, d: n.d / sec, m: n.m }));
   }
   got = got.filter(n => n.t > -1);
-  notes = notes.concat(got.map(n => ({ ...n, t: n.t + R.offset16 }))); locked = false; sel = -1;
+  notes = notes.concat(got.map(n => ({ ...n, t: n.t + R.offset16 }))); locked = false; sel = -1; keyFix = null;
   $('recSt').textContent = got.length ? `錄到 ${got.length} 個音。` : '沒有錄到聲音。' + (S.src === 'mic' ? '請確認麥克風有收到聲音，或靠近一點再試。' : '請確認鍵盤有連上，按鍵時有反應。');
   render();
 }
@@ -846,7 +855,7 @@ async function importFile(f) {
     const sec = s16(), first = seg[0].t, off = S.mode === 'append' ? barsNow() * T.METERS[S.meter].bar : 0;
     hist.push(notes.slice());
     const got = seg.map(s => ({ t: (s.t - first) / sec + off, d: s.d / sec, m: s.m }));
-    notes = S.mode === 'replace' ? got : notes.concat(got); locked = false; sel = -1;
+    notes = S.mode === 'replace' ? got : notes.concat(got); locked = false; sel = -1; keyFix = null;
     st.textContent = `從「${f.name}」抓到 ${seg.length} 個音。`;
     render();
   } catch (e) { st.textContent = '這個檔案讀不出來，請換成 mp3、m4a 或 wav 再試一次。'; }
@@ -862,7 +871,7 @@ async function render() {
   vb.title = inst.trans === 0 ? '這個樂器記譜就是實際音高' : '';
   segSet($('view'), S.view);
   $('ed').hidden = !has; $('roman').disabled = !S.chords;
-  if (!has) { $('osmd').innerHTML = ''; $('info').textContent = ''; $('oct').style.display = 'none'; return; }
+  if (!has) { $('osmd').innerHTML = ''; $('info').textContent = ''; $('oct').style.display = 'none'; sel = -1; $('selBar').hidden = true; $('scoreTip').hidden = true; return; }
   drawRoll();
   const r = T.musicXML(notes, opts()), k = r.info.key;
   const rg = T.outOfRange(notes, opts());
@@ -873,11 +882,11 @@ async function render() {
   $('oct').style.display = 'flex';
   { const tk = k.minor ? T.MINLIST : T.MAJLIST, cur = T.tonicOf(k);
     $('toKey').innerHTML = tk.map(([pc, nm]) => `<option value="${pc}"${pc === cur ? ' selected' : ''}>${nm}${pc === cur ? '（目前）' : ''}</option>`).join(''); }
-  $('scoreTip').hidden = false;
+
   try {
     if (!osmd) osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay('osmd', { autoResize: true, backend: 'svg', drawTitle: false, drawSubtitle: false, drawComposer: false, drawCredits: false, drawPartNames: true, autoBeam: true });
     await osmd.load(r.xml); osmd.render(); markScore();
-    $('osmd').classList.toggle('sel', !!(locked && notes[sel])); kbMark();
+    $('osmd').classList.toggle('sel', !!(locked && notes[sel])); kbMark(); selBarUI();
   } catch (e) { $('osmd').innerHTML = '<p style="padding:24px;color:var(--danger)">樂譜畫不出來，請重新整理頁面再試。</p>'; }
 }
 
@@ -937,7 +946,7 @@ const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0');
 
 $('src').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || recording) return; S.src = b.dataset.v; saveSet(); srcUI(); });
 $('view').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; S.view = b.dataset.v; saveSet(); render(); });
-[['inst', 'inst'], ['meter', 'meter'], ['grid', 'grid'], ['keySel', 'key']].forEach(([id, k]) => $(id).addEventListener('change', () => { S[k] = $(id).value; if (id === 'grid') { locked = false; sel = -1; } saveSet(); sumUpd(); render(); }));
+[['inst', 'inst'], ['meter', 'meter'], ['grid', 'grid'], ['keySel', 'key']].forEach(([id, k]) => $(id).addEventListener('change', () => { S[k] = $(id).value; if (id === 'grid') { locked = false; sel = -1; keyFix = null; } saveSet(); sumUpd(); render(); }));
 $('bpm').addEventListener('change', () => { const v = +$('bpm').value; if (v >= 30 && v <= 240) { S.bpm = v; saveSet(); sumUpd(); render(); } else $('bpm').value = S.bpm; });
 $('lat').addEventListener('change', () => { S.lat = Math.max(0, Math.min(400, +$('lat').value || 0)); $('lat').value = S.lat; saveSet(); });
 $('mode').addEventListener('change', () => { S.mode = $('mode').value; saveSet(); sumUpd(); phoneUI(); });
@@ -947,10 +956,11 @@ $('clickOn').addEventListener('change', () => { S.click = $('clickOn').checked; 
 $('recBtn').onclick = () => { if (S.src === 'file') { $('fileIn').click(); return; } if (recording) stopRec(); else startRec(); };
 $('fileIn').onchange = () => { const f = $('fileIn').files[0]; if (f) importFile(f); $('fileIn').value = ''; };
 $('undoBtn').onclick = () => { if (!hist.length) return; stopPlay(true); notes = hist.pop(); sel = -1; render(); };
-$('clearBtn').onclick = () => { stopPlay(true); hist.push(notes); notes = []; $('recSt').textContent = '已清除，可以按「復原」拿回來。'; render(); };
+$('clearBtn').onclick = () => { stopPlay(true); keyFix = null; locked = false; hist.push(notes); notes = []; $('recSt').textContent = '已清除，可以按「復原」拿回來。'; render(); };
 function transpose(k) {
   if (!k) return; stopPlay(true); hist.push(notes.map(n => ({ ...n })));
   notes = notes.map(n => ({ ...n, m: n.m + k }));
+  if (keyFix) keyFix = { fifths: T.norm6(keyFix.fifths + T.fifthsOfSemis(((k % 12) + 12) % 12)), minor: keyFix.minor };
   if (S.key !== 'auto') { let f = +S.key + T.fifthsOfSemis(((k % 12) + 12) % 12); while (f > 6) f -= 12; while (f < -6) f += 12; S.key = String(f); $('keySel').value = S.key; saveSet(); }
   $('recSt').textContent = `整段${k > 0 ? '升高' : '降低'} ${Math.abs(k) === 12 ? '一個八度' : Math.abs(k) + ' 個半音'}，可以按「復原」改回來。`;
   render();
@@ -1026,6 +1036,15 @@ $('osmd').addEventListener('pointermove', e => {
 const dragEnd = e => { if (!dg) return; if (dg.moved) dragged = true; dg = null; $('drag').hidden = true; setTimeout(() => { dragged = false; }, 350); };
 $('osmd').addEventListener('pointerup', dragEnd); $('osmd').addEventListener('pointercancel', dragEnd);
 
+function selBarUI() {
+  const n = locked && notes[sel];
+  $('selBar').hidden = !n; $('scoreTip').hidden = !!n || !notes.length;
+  if (n) $('selName').textContent = '已選 ' + nname2(n.m);
+}
+$('selBar').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) edit(b.dataset.e); });
+$('desel').addEventListener('click', () => { sel = -1; render(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel >= 0 && !$('kb').classList.contains('on')) { sel = -1; render(); } });
+
 // ---------- on-screen piano keyboard ----------
 (function () {
   const lo = 48, hi = 84, W = window.matchMedia('(max-width:600px)').matches ? 34 : 40, BW = W * 0.65;
@@ -1067,7 +1086,7 @@ $('osmd').addEventListener('keydown', e => {
 const RH = 12, CW = () => (+S.grid === 1 ? 16 : 12);
 const BLACK = new Set([1, 3, 6, 8, 10]);
 let roll = null, locked = false;
-function lock() { if (locked) return; notes = T.quantize(notes, opts()).map(n => ({ t: n.s, d: n.e - n.s, m: n.m })); locked = true; }
+function lock() { if (locked) return; if (S.key === 'auto' && !keyFix && notes.length) keyFix = T.build(notes, opts()).key; notes = T.quantize(notes, opts()).map(n => ({ t: n.s, d: n.e - n.s, m: n.m })); locked = true; }
 const NN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const nname = m => NN[m % 12] + (Math.floor(m / 12) - 1);
 function drawRoll() {
@@ -1128,7 +1147,7 @@ $('roll').addEventListener('keydown', e => {
   if (k) { e.preventDefault(); edit(k); }
 });
 
-window.__xspl = { set: v => { notes = v; locked = false; sel = -1; render(); }, get: () => notes };
+window.__xspl = { set: v => { notes = v; locked = false; sel = -1; keyFix = null; render(); }, get: () => notes };
 srcUI(); sumUpd(); tuneTxt(); playUI(); render();
 }
 
