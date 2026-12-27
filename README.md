@@ -40,6 +40,7 @@
 | [音樂課自助站](https://jiayeah5.github.io/pdf/music/) | 中音直笛指法與節拍器 |
 | [音樂術語典藏](https://jiayeah5.github.io/pdf/terms/) | 術語原文、發音、解釋 |
 | [對號入座](https://jiayeah5.github.io/pdf/band/) | 樂團座位圖，貼上名單排座位、輸出圖檔 |
+| [信手譜來](https://jiayeah5.github.io/pdf/score/) | MIDI 鍵盤、鋼琴或管樂器彈一段，轉成樂譜，可匯出給 MuseScore |
 
 ## 自學
 
@@ -52,3 +53,5 @@
 字型：芫荽（Iansui）、Yuji Boku，皆採 SIL Open Font License。
 
 檔同伐異使用 lamejs（LGPL-3.0）與 libheif-js（LGPL-3.0）。
+
+信手譜來使用 OpenSheetMusicDisplay（BSD-3-Clause）顯示樂譜。
