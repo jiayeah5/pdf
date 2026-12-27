@@ -91,6 +91,8 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 <div class="f"><label for="keySel">調號</label><select id="keySel"></select></div>
 <div class="f"><label for="lat">延遲校正（毫秒）</label><input id="lat" type="number" min="0" max="400" step="5" value="40" inputmode="numeric"></div>
 <div class="f"><span class="lb">節拍器</span><label class="chk"><input id="clickOn" type="checkbox" checked>錄音時打拍子</label></div>
+<div class="f"><label for="refSel">標準音</label><select id="refSel"><option value="442">A＝442（樂團常用）</option><option value="440">A＝440（鋼琴、電子琴）</option></select></div>
+<div class="f"><label for="toneSel">標準音按鈕給的音</label><select id="toneSel"><option value="69">A（La）</option><option value="70">B♭（降 Si，管樂團調音）</option></select></div>
 </div>
 <p class="setNote">樂譜上的音如果整體比實際彈的晚一點或早一點，調整延遲校正；藍牙耳機通常要調高。</p>
 </div>
@@ -100,6 +102,8 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .pri{min-height:56px;padding:0 32px;border:0;border-radius:10px;background:var(--jx-green);color:#fff;font-size:21px;font-weight:600;cursor:pointer;box-shadow:inset 0 -4px 0 var(--jx-green2);transition:background var(--fast) var(--ease)}
 .pri:hover{background:#557a5d}.pri:active{box-shadow:inset 0 -2px 0 var(--jx-green2)}
 .pri.stop{background:var(--danger);box-shadow:inset 0 -4px 0 #6f2015}
+.btn.tune{min-height:56px;padding:0 18px;font-size:17px}
+.btn.tune[aria-pressed=true]{background:var(--t-green);border-color:var(--jx-green);color:var(--t-green-ink)}
 #fileIn{position:absolute;width:1px;height:1px;opacity:0}
 #recSt{font-size:17px;color:var(--jx-soft)}
 #live{display:none;align-items:center;gap:20px 28px;flex-wrap:wrap;padding:16px 24px;background:var(--bg2);flex:1 1 360px}
@@ -115,6 +119,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 </style>
 <div class="rec">
 <button class="pri" id="recBtn" type="button">開始錄音</button>
+<button class="btn tune" id="tuneBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="tuneTxt">標準音 A</span></button>
 <input id="fileIn" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac">
 <div id="live" aria-live="polite"><div id="bigN">4</div><div id="bigS"></div><div class="beats" id="beats" aria-hidden="true"></div></div>
 <p id="recSt" aria-live="polite"></p>
@@ -138,10 +143,17 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .meta{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
 #info{font-size:16px;color:var(--jx-soft)}
 #info .w2{color:var(--danger)}
-.oct{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}
+.oct{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.octLb{font-size:16px;color:var(--jx-soft);margin-right:4px}
+.toKey{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.toKey select{min-height:44px;font-size:16px;border:1px solid var(--control);border-radius:10px;background:#fff;padding:0 10px}
 #paper{margin-top:12px;background:#fff;border-top:1px solid var(--jx-line);border-bottom:1px solid var(--jx-line);min-height:200px;padding:8px 0}
 .fileRow{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fileRow .sp{flex:1}
+.scoreTip{font-size:15px;color:var(--jx-soft);margin-top:8px}
+#osmd{cursor:pointer}
+#osmd:focus{outline:none}
+#osmd:focus-visible{outline:1px dashed var(--control);outline-offset:-4px}
 #dlNote{font-size:15px;color:var(--jx-soft);margin-top:8px;display:none}
 @media(max-width:600px){.scoreHd{margin-top:36px}#paper{margin-inline:calc(-1*max(20px,2.5vw))}}
 </style>
@@ -152,10 +164,11 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 <button type="button" data-v="concert" aria-pressed="true">實際音高</button>
 <button type="button" data-v="written" aria-pressed="false">演奏譜</button>
 </div>
-<button class="btn play" id="playBtn" type="button" disabled><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>播放</span></button>
+<button class="btn play" id="playBtn" type="button" disabled><svg viewBox="0 0 24 24" id="playIco"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>播放</span></button>
+<button class="btn" id="stopBtn" type="button" disabled><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></svg>停止</button>
 </div>
 <div class="meta"><p id="info"></p><label class="chk"><input id="chords" type="checkbox" checked>標和弦</label><label class="chk"><input id="roman" type="checkbox" checked>標級數</label></div>
-<div class="oct" id="oct"><button class="btn" type="button" data-o="12">整段移高八度</button><button class="btn" type="button" data-o="-12">整段移低八度</button></div>
+<div class="oct" id="oct"><span class="octLb">整段移調</span><button class="btn" type="button" data-o="-1">降半音</button><button class="btn" type="button" data-o="1">升半音</button><label class="toKey"><span>移到</span><select id="toKey" aria-label="整段移到哪個調"></select></label><button class="btn" type="button" data-o="-12">移低八度</button><button class="btn" type="button" data-o="12">移高八度</button></div>
 
 <style>
 #empty{padding:32px 24px 28px}
@@ -165,7 +178,8 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .steps li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--jx-brick);color:#fff;font-weight:600;display:grid;place-items:center;font-size:16px}
 @media(max-width:600px){.steps{flex-direction:column;align-items:flex-start;padding-left:8px;gap:12px}}
 </style>
-<div id="paper"><div id="empty"><h3>錄完，樂譜就會出現在這裡</h3><ol class="steps"><li><i>1</i>選用什麼來錄</li><li><i>2</i>聽完一小節預備拍，開始彈或吹</li><li><i>3</i>修改音符，下載給 MuseScore</li></ol></div><div id="osmd"></div></div>
+<div id="paper"><div id="empty"><h3>錄完，樂譜就會出現在這裡</h3><ol class="steps"><li><i>1</i>選用什麼來錄</li><li><i>2</i>聽完一小節預備拍，開始彈或吹</li><li><i>3</i>修改音符，下載給 MuseScore</li></ol></div><div id="osmd" tabindex="0" aria-label="樂譜：點音符選取，上下鍵改音高"></div></div>
+<p id="scoreTip" class="scoreTip" hidden>點譜上的音符就能選取，再用上下鍵微調。</p>
 <div class="fileRow">
 <button class="btn" id="xmlBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下載 MusicXML（給 MuseScore）</button>
 <button class="btn" id="midBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下載 MIDI</button>
@@ -189,7 +203,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 #selSt{font-size:16px;color:var(--jx-soft)}
 </style>
 <div id="ed" hidden>
-<div class="edHd"><h2>修改音符</h2><p>點一個音符選起來，再用下面的按鈕或方向鍵修改。橫向可以捲動。</p></div>
+<div class="edHd"><h2>修改音符</h2><p>在五線譜或下面的捲軸點一個音符選起來，再用按鈕或方向鍵修改。捲軸可以橫向捲動。</p></div>
 <div class="tools" style="margin-top:8px"><span class="lgd"><i style="background:#4a6a51"></i>第一聲部</span><span class="lgd"><i style="background:#9db8a1"></i>第二聲部</span><span class="lgd"><i style="background:#a8523d"></i>選取中</span></div>
 <div class="roll"><canvas id="keys" width="44" height="10" aria-hidden="true"></canvas><div class="rollSc" id="rollSc"><canvas id="roll" tabindex="0" aria-label="鋼琴捲軸：點音符選取，方向鍵上下改音高、左右移動，Delete 刪除"></canvas><div id="ph"></div></div></div>
 <div class="tools edBtns">
@@ -523,7 +537,8 @@ function fft(re, im) {
     for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let k = 0; k < h; k++) { const p = i + k, q = p + h, tr = re[q] * cr - im[q] * ci, ti = re[q] * ci + im[q] * cr; re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti; const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr; } }
   }
 }
-async function track(x, sr, onProg) {
+async function track(x, sr, onProg, ref) {
+  ref = ref || 440;
   let fac = 1; while (sr / (fac + 1) >= 16000) fac++;
   const n = Math.floor(x.length / fac), y = new Float32Array(n);
   for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < fac; j++) s += x[i * fac + j]; y[i] = s / fac; }
@@ -558,7 +573,7 @@ async function track(x, sr, onProg) {
     if (best < 0) { let mv = 1e9; for (let t = Math.max(2, minT); t < TM; t++) if (d[t] < mv) { mv = d[t]; best = t; } if (mv > 0.35) { fr.push({ rms, m: null }); continue; } }
     const a = d[best - 1], b = d[best], c = d[best + 1], den = a - 2 * b + c, tt = best + (den ? 0.5 * (a - c) / den : 0);
     const f0 = R / tt;
-    fr.push({ rms, m: 69 + 12 * Math.log2(f0 / 440), c: 1 - b });
+    fr.push({ rms, m: 69 + 12 * Math.log2(f0 / ref), c: 1 - b });
     if (onProg && f % 300 === 0) await onProg(f / F);
   }
   return { frames: fr, dt: hop / R, off: W / 2 / R };
@@ -612,7 +627,10 @@ function segment(tr, mask) {
   return notes;
 }
 
-return { clickMask, harmonies, voices, chordOf, roman, INST, METERS, KEYNAMES, keyLabel, detectKey, quantize, build, musicXML, midiFile, track, segment, outOfRange, spell, spellTable, fifthsOfSemis };
+const MAJLIST = [[0, 'C 大調'], [7, 'G 大調'], [2, 'D 大調'], [9, 'A 大調'], [4, 'E 大調'], [11, 'B 大調'], [6, 'F♯ 大調'], [5, 'F 大調'], [10, 'B♭ 大調'], [3, 'E♭ 大調'], [8, 'A♭ 大調'], [1, 'D♭ 大調']];
+const MINLIST = [[9, 'a 小調'], [4, 'e 小調'], [11, 'b 小調'], [6, 'f♯ 小調'], [1, 'c♯ 小調'], [8, 'g♯ 小調'], [2, 'd 小調'], [7, 'g 小調'], [0, 'c 小調'], [5, 'f 小調'], [10, 'b♭ 小調'], [3, 'e♭ 小調']];
+const tonicOf = k => { const maj = ((k.fifths * 7) % 12 + 12) % 12; return k.minor ? (maj + 9) % 12 : maj; };
+return { MAJLIST, MINLIST, tonicOf, clickMask, harmonies, voices, chordOf, roman, INST, METERS, KEYNAMES, keyLabel, detectKey, quantize, build, musicXML, midiFile, track, segment, outOfRange, spell, spellTable, fifthsOfSemis };
 })();
 if (typeof module !== 'undefined') module.exports = T;
 
@@ -620,7 +638,7 @@ if (typeof module !== 'undefined') module.exports = T;
 <script>
 {
 const $ = id => document.getElementById(id);
-const S = { src: 'midi', inst: 'piano', bpm: 90, meter: '4/4', grid: 2, key: 'auto', lat: 40, view: 'concert', mode: 'replace', click: true, chords: true, roman: true };
+const S = { src: 'midi', inst: 'piano', bpm: 90, meter: '4/4', grid: 2, key: 'auto', lat: 40, view: 'concert', mode: 'replace', click: true, chords: true, roman: true, ref: 442, tone: 69 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('xspl-set') || '{}')); } catch (e) {}
 const saveSet = () => { try { localStorage.setItem('xspl-set', JSON.stringify(S)); } catch (e) {} };
 let notes = [], hist = [], ctx = null, osmd = null, midiAcc = null, recording = null, playing = null, sel = -1;
@@ -628,13 +646,14 @@ const inFrame = (() => { try { return window.self !== window.top; } catch (e) { 
 
 $('inst').innerHTML = T.INST.map(i => `<option value="${i.id}">${i.name}</option>`).join('');
 $('keySel').innerHTML = '<option value="auto">自動判斷</option>' + [0, 1, 2, 3, 4, 5, 6, -1, -2, -3, -4, -5, -6].map(f => `<option value="${f}">${T.KEYNAMES[f]} 大調（${f > 0 ? f + ' 個升記號' : f < 0 ? -f + ' 個降記號' : '沒有升降'}）</option>`).join('');
-$('inst').value = S.inst; $('bpm').value = S.bpm; $('meter').value = S.meter; $('grid').value = S.grid; $('keySel').value = S.key; $('lat').value = S.lat; $('mode').value = S.mode; $('clickOn').checked = S.click; $('chords').checked = S.chords; $('roman').checked = S.roman;
+$('inst').value = S.inst; $('bpm').value = S.bpm; $('meter').value = S.meter; $('grid').value = S.grid; $('keySel').value = S.key; $('lat').value = S.lat; $('mode').value = S.mode; $('clickOn').checked = S.click; $('chords').checked = S.chords; $('roman').checked = S.roman; $('refSel').value = S.ref; $('toneSel').value = S.tone;
 if (inFrame) $('dlNote').style.display = 'block';
 
 const segSet = (el, v) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
 const opts = () => ({ in16: true, bpm: S.bpm, meter: S.meter, grid: +S.grid, inst: S.inst, key: S.key, view: S.view, chords: S.chords, roman: S.chords && S.roman });
 const instObj = () => T.INST.find(i => i.id === S.inst);
 const s16 = () => 60 / S.bpm / (S.meter === '6/8' ? 6 : 4);
+const hz = m => S.ref * 2 ** ((m - 69) / 12);
 
 const GRIDL = { 1: '十六分', 2: '八分' }, MODEL = { replace: '重新錄', append: '接在後面', layer: '疊錄' };
 function sumUpd() { $('sumTxt').textContent = `${instObj().name.replace(/（.*）/, '')}・${S.bpm} BPM・${S.meter}・整理到${GRIDL[S.grid]}・${MODEL[S.mode]}`; }
@@ -679,6 +698,20 @@ function click(t, accent) {
   s.connect(f).connect(g).connect(ctx.destination); s.start(t);
   if (recording) recording.clicks.push(t);
 }
+let tone = null;
+function tuneTxt() { $('tuneTxt').textContent = `標準音 ${+S.tone === 70 ? 'B♭' : 'A'}`; }
+function stopTone() { if (!tone) return; const t = ctx.currentTime; tone.g.gain.cancelScheduledValues(t); tone.g.gain.setValueAtTime(tone.g.gain.value, t); tone.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15); tone.os.forEach(o => o.stop(t + 0.2)); clearTimeout(tone.to); tone = null; $('tuneBtn').setAttribute('aria-pressed', 'false'); }
+$('tuneBtn').addEventListener('click', () => {
+  if (tone) { stopTone(); return; }
+  const c = getCtx(), t = c.currentTime, g = c.createGain(), f = hz(+S.tone);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.05); g.gain.setValueAtTime(0.3, t + 3.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+  g.connect(c.destination);
+  const os = [[1, 1], [2, 0.25], [3, 0.1]].map(([h, v]) => { const o = c.createOscillator(), gg = c.createGain(); o.frequency.value = f * h; gg.gain.value = v; o.connect(gg).connect(g); o.start(t); o.stop(t + 4.1); return o; });
+  tone = { g, os, to: setTimeout(() => { tone = null; $('tuneBtn').setAttribute('aria-pressed', 'false'); }, 4100) };
+  $('tuneBtn').setAttribute('aria-pressed', 'true');
+});
+$('refSel').addEventListener('change', () => { S.ref = +$('refSel').value; saveSet(); });
+$('toneSel').addEventListener('change', () => { S.tone = +$('toneSel').value; saveSet(); tuneTxt(); });
 const meterClick = () => S.meter === '6/8' ? { per: 2, len: 60 / S.bpm } : { per: T.METERS[S.meter].b, len: 60 / S.bpm };
 
 function beatDots(n) { $('beats').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'one'}"></i>`).join(''); }
@@ -686,6 +719,7 @@ function beatDots(n) { $('beats').innerHTML = Array.from({ length: n }, (_, i) =
 const barsNow = () => notes.length ? T.build(notes, opts()).bars : 0;
 
 async function startRec() {
+  stopPlay(true); stopTone();
   const c = getCtx(), mc = meterClick();
   let stream = null, proc = null, srcNode = null, chunks = [], cap0 = null;
   if (S.src === 'mic') {
@@ -704,7 +738,7 @@ async function startRec() {
   const R = { t0, down, mc, stream, proc, srcNode, chunks, get cap0() { return cap0; }, live: new Map(), got: [], clicks: [], offset16, next: 0, timer: null, raf: null };
   recording = R;
   hist.push(notes.slice()); if (S.mode === 'replace') notes = [];
-  if (S.mode === 'layer' && notes.length) R.back = play(down);
+  if (S.mode === 'layer' && notes.length) R.back = play(down, 0);
   beatDots(mc.per); $('live').classList.add('on'); $('recSt').textContent = '';
   R.timer = setInterval(() => {
     while (t0 + R.next * mc.len < c.currentTime + 0.12) { const t = t0 + R.next * mc.len; if (S.click || R.next < mc.per) click(t, R.next % mc.per === 0); R.next++; }
@@ -732,7 +766,7 @@ async function startRec() {
 
 async function stopRec() {
   const R = recording; if (!R) return; recording = null;
-  clearInterval(R.timer); cancelAnimationFrame(R.raf); if (R.back) stopPlay();
+  clearInterval(R.timer); cancelAnimationFrame(R.raf); if (R.back) stopPlay(true);
   $('recBtn').textContent = '開始錄音'; $('recBtn').classList.remove('stop'); $('beats').innerHTML = ''; $('live').classList.remove('on');
   const sec = s16(), now = ctx.currentTime;
   let got = [];
@@ -744,13 +778,12 @@ async function stopRec() {
     R.proc.disconnect(); R.srcNode.disconnect(); R.stream.getTracks().forEach(t => t.stop());
     const L = R.chunks.reduce((a, c) => a + c.length, 0), x = new Float32Array(L); let o = 0; for (const c of R.chunks) { x.set(c, o); o += c.length; }
     $('recSt').textContent = '分析中…';
-    const tr = await T.track(x, ctx.sampleRate, () => new Promise(z => setTimeout(z, 0)));
+    const tr = L && R.cap0 != null ? await T.track(x, ctx.sampleRate, () => new Promise(z => setTimeout(z, 0)), S.ref) : { frames: [], dt: 0.01, off: 0 };
     const lat = S.lat / 1000;
-    const mask = T.clickMask(tr, R.cap0, R.clicks, lat + 0.02);
+    const mask = T.clickMask(tr, R.cap0 || 0, R.clicks, lat + 0.02);
     got = T.segment(tr, mask).map(n => ({ t: (R.cap0 + n.t - lat - R.down) / sec, d: n.d / sec, m: n.m }));
   }
   got = got.filter(n => n.t > -1);
-  if (R.back) stopPlay();
   notes = notes.concat(got.map(n => ({ ...n, t: n.t + R.offset16 }))); locked = false; sel = -1;
   $('recSt').textContent = got.length ? `錄到 ${got.length} 個音。` : '沒有錄到聲音。' + (S.src === 'mic' ? '請確認麥克風有收到聲音，或靠近一點再試。' : '請確認鍵盤有連上，按鍵時有反應。');
   render();
@@ -765,7 +798,7 @@ async function importFile(f) {
     const n = ab.length, x = new Float32Array(n), chs = Array.from({ length: ab.numberOfChannels }, (_, i) => ab.getChannelData(i));
     for (let i = 0; i < n; i++) { let v = 0; for (const ch of chs) v += ch[i]; x[i] = v / chs.length; }
     st.textContent = '分析中…';
-    const tr = await T.track(x, ab.sampleRate, p => { st.textContent = `分析中… ${Math.round(p * 100)}%`; return new Promise(z => setTimeout(z, 0)); });
+    const tr = await T.track(x, ab.sampleRate, p => { st.textContent = `分析中… ${Math.round(p * 100)}%`; return new Promise(z => setTimeout(z, 0)); }, S.ref);
     const seg = T.segment(tr);
     if (!seg.length) { st.textContent = '這個音檔沒有抓到清楚的旋律。單聲部的錄音比較準，例如單一樂器獨奏或清唱。'; return; }
     const sec = s16(), first = seg[0].t, off = S.mode === 'append' ? barsNow() * T.METERS[S.meter].bar : 0;
@@ -795,39 +828,63 @@ async function render() {
   if (S.view === 'written' && inst.trans) info += `・演奏譜為 ${T.KEYNAMES[r.fifths]} 大調調號`;
   if (rg.low || rg.high) info += `・<span class="w2">有 ${rg.low ? rg.low + ' 個音低於' : ''}${rg.low && rg.high ? '、' : ''}${rg.high ? rg.high + ' 個音高於' : ''}${inst.name}的音域</span>`;
   $('info').innerHTML = info;
-  $('oct').style.display = (rg.low || rg.high) ? 'flex' : 'none';
+  $('oct').style.display = 'flex';
+  { const tk = k.minor ? T.MINLIST : T.MAJLIST, cur = T.tonicOf(k);
+    $('toKey').innerHTML = tk.map(([pc, nm]) => `<option value="${pc}"${pc === cur ? ' selected' : ''}>${nm}${pc === cur ? '（目前）' : ''}</option>`).join(''); }
+  $('scoreTip').hidden = false;
   try {
     if (!osmd) osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay('osmd', { autoResize: true, backend: 'svg', drawTitle: false, drawSubtitle: false, drawComposer: false, drawCredits: false, drawPartNames: true, autoBeam: true });
-    await osmd.load(r.xml); osmd.render();
+    await osmd.load(r.xml); osmd.render(); markScore();
   } catch (e) { $('osmd').innerHTML = '<p style="padding:24px;color:var(--danger)">樂譜畫不出來，請重新整理頁面再試。</p>'; }
 }
 
-function stopPlay() { if (!playing) return; playing.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); clearTimeout(playing.to); playing = null; $('playBtn').querySelector('span').textContent = '播放'; }
-function play(at) {
-  if (playing) { stopPlay(); if (at == null) return; }
-  const c = getCtx(), inst = instObj(), qn = T.quantize(notes, opts()), sec = s16(), t0 = at ?? c.currentTime + 0.1, nodes = [];
+let paused = null;
+function playUI() {
+  const on = !!playing && !playing.bg, sp = $('playBtn').querySelector('span');
+  sp.textContent = on ? '暫停' : paused != null ? '繼續' : '播放';
+  $('playIco').innerHTML = on ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>' : '<polygon points="6 4 20 12 6 20 6 4"/>';
+  $('stopBtn').disabled = !(on || paused != null);
+}
+function stopPlay(reset) {
+  if (playing) { playing.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); try { playing.master.disconnect(); } catch (e) {} clearTimeout(playing.to); playing = null; }
+  if (reset) paused = null;
+  $('ph').style.display = paused != null ? 'block' : 'none';
+  playUI();
+}
+function play(at, from) {
+  if (playing) stopPlay();
+  const c = getCtx(), inst = instObj(), qn = T.quantize(notes, opts()), sec = s16(), nodes = [];
+  from = from || 0;
+  const start = at ?? c.currentTime + 0.1, t0 = start - from * sec;
   const master = c.createGain(); master.gain.value = 0.18; master.connect(c.destination);
   for (const n of qn) {
-    const f = 440 * 2 ** ((n.m - 69) / 12), a = t0 + n.s * sec, b = t0 + n.e * sec, g = c.createGain();
+    if (n.e <= from) continue;
+    const f = hz(n.m), a = t0 + Math.max(n.s, from) * sec, b = t0 + n.e * sec, g = c.createGain();
     const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
     o1.type = inst.sus ? 'sawtooth' : 'triangle'; o1.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = 0.3;
-    let out = g;
     if (inst.sus) { const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(4000, f * 4); lp.connect(g); o1.connect(lp); }
     else o1.connect(g);
     o2.connect(g2).connect(g); g.connect(master);
     g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(1, a + (inst.sus ? 0.04 : 0.005));
-    if (inst.sus) g.gain.setValueAtTime(0.8, Math.max(a + 0.05, b - 0.05)); else g.gain.exponentialRampToValueAtTime(0.25, a + Math.min(1.2, b - a));
+    if (inst.sus) g.gain.setValueAtTime(0.8, Math.max(a + 0.05, b - 0.05)); else g.gain.exponentialRampToValueAtTime(0.25, a + Math.max(0.01, Math.min(1.2, b - a)));
     g.gain.exponentialRampToValueAtTime(0.0001, b + 0.12);
     o1.start(a); o2.start(a); o1.stop(b + 0.15); o2.stop(b + 0.15); nodes.push(o1, o2);
   }
+  if (!nodes.length) { paused = null; playUI(); return false; }
   const end = Math.max(...qn.map(n => n.e)) * sec;
-  playing = { nodes, to: setTimeout(stopPlay, (t0 - c.currentTime + end + 0.4) * 1000), t0, sec };
+  const P = { nodes, master, t0, sec, bg: at != null };
+  P.to = setTimeout(() => { if (playing === P) { paused = null; stopPlay(true); } }, (t0 + end - c.currentTime + 0.4) * 1000);
+  playing = P; paused = null; playUI();
   const ph = $('ph'), sc = $('rollSc');
-  const step = () => { if (!playing || playing.t0 !== t0) { ph.style.display = 'none'; return; } const p = (c.currentTime - t0) / sec; if (p >= 0 && roll) { const x = p * roll.cw; ph.style.display = 'block'; ph.style.left = x + 'px'; if (x > sc.scrollLeft + sc.clientWidth - 40 || x < sc.scrollLeft) sc.scrollLeft = Math.max(0, x - 40); } requestAnimationFrame(step); };
+  const step = () => { if (playing !== P) return; const p = (c.currentTime - t0) / sec; if (p >= 0 && roll) { const x = p * roll.cw; ph.style.display = 'block'; ph.style.left = x + 'px'; if (x > sc.scrollLeft + sc.clientWidth - 40 || x < sc.scrollLeft) sc.scrollLeft = Math.max(0, x - 40); } requestAnimationFrame(step); };
   requestAnimationFrame(step);
-  if (at == null) $('playBtn').querySelector('span').textContent = '停止';
   return true;
 }
+$('playBtn').onclick = () => {
+  if (playing && !playing.bg) { const p = Math.max(0, (ctx.currentTime - playing.t0) / playing.sec); stopPlay(); paused = p; playUI(); return; }
+  stopTone(); play(null, paused || 0);
+};
+$('stopBtn').onclick = () => stopPlay(true);
 
 function download(data, name, type) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name;
@@ -837,7 +894,7 @@ const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0');
 
 $('src').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || recording) return; S.src = b.dataset.v; saveSet(); srcUI(); });
 $('view').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; S.view = b.dataset.v; saveSet(); render(); });
-[['inst', 'inst'], ['meter', 'meter'], ['grid', 'grid'], ['keySel', 'key']].forEach(([id, k]) => $(id).addEventListener('change', () => { S[k] = $(id).value; saveSet(); sumUpd(); render(); }));
+[['inst', 'inst'], ['meter', 'meter'], ['grid', 'grid'], ['keySel', 'key']].forEach(([id, k]) => $(id).addEventListener('change', () => { S[k] = $(id).value; if (id === 'grid') { locked = false; sel = -1; } saveSet(); sumUpd(); render(); }));
 $('bpm').addEventListener('change', () => { const v = +$('bpm').value; if (v >= 30 && v <= 240) { S.bpm = v; saveSet(); sumUpd(); render(); } else $('bpm').value = S.bpm; });
 $('lat').addEventListener('change', () => { S.lat = Math.max(0, Math.min(400, +$('lat').value || 0)); $('lat').value = S.lat; saveSet(); });
 $('mode').addEventListener('change', () => { S.mode = $('mode').value; saveSet(); sumUpd(); phoneUI(); });
@@ -846,14 +903,60 @@ $('roman').addEventListener('change', () => { S.roman = $('roman').checked; save
 $('clickOn').addEventListener('change', () => { S.click = $('clickOn').checked; saveSet(); });
 $('recBtn').onclick = () => { if (S.src === 'file') { $('fileIn').click(); return; } if (recording) stopRec(); else startRec(); };
 $('fileIn').onchange = () => { const f = $('fileIn').files[0]; if (f) importFile(f); $('fileIn').value = ''; };
-$('playBtn').onclick = () => play();
-$('undoBtn').onclick = () => { if (!hist.length) return; stopPlay(); notes = hist.pop(); sel = -1; render(); };
-$('clearBtn').onclick = () => { stopPlay(); hist.push(notes); notes = []; $('recSt').textContent = '已清除，可以按「復原」拿回來。'; render(); };
-$('oct').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; hist.push(notes); notes = notes.map(n => ({ ...n, m: n.m + +b.dataset.o })); render(); });
+$('undoBtn').onclick = () => { if (!hist.length) return; stopPlay(true); notes = hist.pop(); sel = -1; render(); };
+$('clearBtn').onclick = () => { stopPlay(true); hist.push(notes); notes = []; $('recSt').textContent = '已清除，可以按「復原」拿回來。'; render(); };
+function transpose(k) {
+  if (!k) return; stopPlay(true); hist.push(notes.map(n => ({ ...n })));
+  notes = notes.map(n => ({ ...n, m: n.m + k }));
+  if (S.key !== 'auto') { let f = +S.key + T.fifthsOfSemis(((k % 12) + 12) % 12); while (f > 6) f -= 12; while (f < -6) f += 12; S.key = String(f); $('keySel').value = S.key; saveSet(); }
+  $('recSt').textContent = `整段${k > 0 ? '升高' : '降低'} ${Math.abs(k) === 12 ? '一個八度' : Math.abs(k) + ' 個半音'}，可以按「復原」改回來。`;
+  render();
+}
+$('oct').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) transpose(+b.dataset.o); });
+$('toKey').addEventListener('change', () => {
+  const k = T.build(notes, opts()).key, cur = T.tonicOf(k), to = +$('toKey').value;
+  let d = ((to - cur) % 12 + 12) % 12; if (d > 6) d -= 12;
+  transpose(d);
+});
 $('xmlBtn').onclick = () => download(T.musicXML(notes, opts()).xml, `信手譜來-${stamp()}.musicxml`, 'application/vnd.recordare.musicxml+xml');
 $('midBtn').onclick = () => download(T.midiFile(notes, opts()), `信手譜來-${stamp()}.mid`, 'audio/midi');
-document.addEventListener('keydown', e => { if (e.code === 'Space' && recording && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); stopRec(); } });
+document.addEventListener('keydown', e => { if (e.code === 'Space' && recording && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); stopRec(); } });
 
+
+// ---------- select on the score ----------
+function scoreNotes() {
+  const out = [], gs = osmd && osmd.GraphicSheet; if (!gs) return out;
+  for (const row of gs.MeasureList || []) for (const gm of row || []) { if (!gm) continue;
+    for (const se of gm.staffEntries || []) for (const gve of se.graphicalVoiceEntries || []) for (const gn of gve.notes || []) {
+      const sn = gn.sourceNote; if (!sn || sn.isRest()) continue;
+      out.push({ gn, p: Math.round(sn.getAbsoluteTimestamp().RealValue * 16), m: sn.halfTone + 12 });
+    } }
+  return out;
+}
+const viewShift = () => S.view === 'written' && instObj().trans ? instObj().trans : 0;
+function markScore() {
+  const n = locked && notes[sel]; if (!n) return;
+  const w = n.m + viewShift();
+  for (const s of scoreNotes()) if (s.m === w && s.p >= n.t && s.p < n.t + n.d) { try { s.gn.setColor('#a8523d', { applyToNoteheads: true, applyToStem: true }); } catch (e) {} }
+}
+$('osmd').addEventListener('click', e => {
+  const gs = osmd && osmd.GraphicSheet; if (!gs || !notes.length) return;
+  try {
+    const P = opensheetmusicdisplay.PointF2D, pt = gs.svgToOsmd(gs.domToSvg(new P(e.clientX, e.clientY)));
+    const gn = gs.GetNearestNote(pt, new P(2.5, 3));
+    if (!gn || !gn.sourceNote || gn.sourceNote.isRest()) return;
+    const p = Math.round(gn.sourceNote.getAbsoluteTimestamp().RealValue * 16), m = gn.sourceNote.halfTone + 12 - viewShift();
+    lock();
+    let hit = notes.findIndex(n => n.m === m && p >= n.t && p < n.t + n.d);
+    if (hit < 0) hit = notes.findIndex(n => n.m === m && Math.abs(n.t - p) <= +S.grid);
+    if (hit < 0) return;
+    sel = hit; beep(notes[hit].m); render(); $('osmd').focus({ preventScroll: true });
+  } catch (err) {}
+});
+$('osmd').addEventListener('keydown', e => {
+  const k = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', '[': 'shorter', ']': 'longer', Delete: 'del', Backspace: 'del' }[e.key];
+  if (k && locked && notes[sel]) { e.preventDefault(); edit(k); }
+});
 
 // ---------- piano roll ----------
 const RH = 12, CW = () => (+S.grid === 1 ? 16 : 12);
@@ -891,7 +994,7 @@ function drawRoll() {
   const n = locked && notes[sel];
   $('selSt').textContent = n ? `已選：${nname(n.m)}，第 ${Math.floor(n.t / mt.bar) + 1} 小節` : '';
 }
-function beep(m) { const c = getCtx(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = 'triangle'; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35); o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.4); }
+function beep(m) { const c = getCtx(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = 'triangle'; o.frequency.value = hz(m); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35); o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.4); }
 $('roll').addEventListener('click', e => {
   if (!roll) return;
   const r = $('roll').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -921,7 +1024,7 @@ $('roll').addEventListener('keydown', e => {
 });
 
 window.__xspl = { set: v => { notes = v; locked = false; sel = -1; render(); }, get: () => notes };
-srcUI(); sumUpd(); render();
+srcUI(); sumUpd(); tuneTxt(); playUI(); render();
 }
 
 </script>
