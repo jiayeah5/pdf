@@ -55,7 +55,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 <span class="lb" id="srcLb">用什麼來錄？</span>
 <div class="kinds" role="group" aria-labelledby="srcLb" id="src">
 <button type="button" data-v="midi" aria-pressed="true"><b>MIDI 鍵盤</b><span>可以彈和弦，最準</span></button>
-<button type="button" data-v="mic" aria-pressed="false"><b>麥克風</b><span>豎笛、長笛、唱歌，一次一個音</span></button>
+<button type="button" data-v="mic" aria-pressed="false"><b>麥克風</b><span>豎笛、長笛、唱歌等單聲部</span></button>
 <button type="button" data-v="file" aria-pressed="false"><b>匯入音檔</b><span>單一樂器或清唱的錄音</span></button>
 </div>
 <p id="srcNote" aria-live="polite"></p>
@@ -207,11 +207,11 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 <h2>使用提醒</h2>
 <ul>
 <li>MIDI 鍵盤要用電腦的 Chrome 或 Edge，插上後再打開這一頁。</li>
-<li>麥克風一次只能抓一個音：適合豎笛、長笛、直笛、唱歌，或鋼琴彈單音旋律。和弦請用 MIDI 鍵盤。</li>
+<li>麥克風只能記單聲部：適合豎笛、長笛、直笛、唱歌，或鋼琴彈單聲部旋律。和弦或多聲部請用 MIDI 鍵盤。</li>
 <li>用麥克風或疊錄時，請戴耳機聽節拍器和伴奏，免得聲音被麥克風收進去。</li>
 <li>同一個音連續吹時，要吐音才分得開。</li>
 <li>匯入音檔時，第一個音會放在第一小節的第一拍，速度用設定裡的數字。</li>
-<li>和弦和級數是依照音符推測的，單旋律的推測只供參考。</li>
+<li>和弦和級數是依照音符推測的，單聲部的推測只供參考。</li>
 </ul>
 </section>
 
@@ -621,8 +621,8 @@ function srcUI() {
   const n = $('srcNote'); n.className = '';
   $('recBtn').textContent = S.src === 'file' ? '選擇音檔' : '開始錄音';
   if (S.src === 'midi') midiInit();
-  if (S.src === 'mic') n.textContent = '一次抓一個音。建議戴耳機聽節拍器。';
-  if (S.src === 'file') n.textContent = '單旋律的錄音最準，例如豎笛獨奏、清唱。';
+  if (S.src === 'mic') n.textContent = '只能記單聲部。建議戴耳機聽節拍器。';
+  if (S.src === 'file') n.textContent = '單聲部的錄音最準，例如豎笛獨奏、清唱。';
 }
 function midiInit() {
   const n = $('srcNote');
@@ -734,7 +734,7 @@ async function importFile(f) {
     st.textContent = '分析中…';
     const tr = await T.track(x, ab.sampleRate, p => { st.textContent = `分析中… ${Math.round(p * 100)}%`; return new Promise(z => setTimeout(z, 0)); });
     const seg = T.segment(tr);
-    if (!seg.length) { st.textContent = '這個音檔沒有抓到清楚的旋律。單一樂器或清唱的錄音比較準。'; return; }
+    if (!seg.length) { st.textContent = '這個音檔沒有抓到清楚的旋律。單聲部的錄音比較準，例如單一樂器獨奏或清唱。'; return; }
     const sec = s16(), first = seg[0].t, off = S.mode === 'append' ? barsNow() * T.METERS[S.meter].bar : 0;
     hist.push(notes.slice());
     const got = seg.map(s => ({ t: (s.t - first) / sec + off, d: s.d / sec, m: s.m }));
