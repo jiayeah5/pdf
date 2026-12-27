@@ -11,6 +11,7 @@
 | [頁長墨多](https://jiayeah5.github.io/pdf/) | PDF 拆頁、合併、旋轉、取文字、遮個資 |
 | [開枝散頁](https://jiayeah5.github.io/pdf/excel/) | Excel 一份總表拆成各班檔案 |
 | [落頁歸根](https://jiayeah5.github.io/pdf/excel/#merge) | 多個檔案收回一張總表 |
+| [檔同伐異](https://jiayeah5.github.io/pdf/convert/) | WAV 變 MP3、HEIC 變 JPG、影片取聲音、整批改檔名 |
 | [公文轉公告](https://jiayeah5.github.io/pdf/notice/) | 貼上公文，整理成公告文字 |
 | [成績提醒信](https://jiayeah5.github.io/pdf/remind/) | 貼上成績輸入狀況，每位老師一封信 |
 | [調課小幫手](https://jiayeah5.github.io/pdf/swap/) | 教學組調代課紀錄（空白版） |
@@ -48,3 +49,5 @@
 | [網址新手教學](https://jiayeah5.github.io/pdf/github-guide/) | 把網頁放上 GitHub 的圖文步驟 |
 
 字型：芫荽（Iansui）、Yuji Boku，皆採 SIL Open Font License。
+
+檔同伐異使用 lamejs（LGPL-3.0）與 libheif-js（LGPL-3.0）。
