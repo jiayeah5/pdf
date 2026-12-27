@@ -49,6 +49,11 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .kinds button[aria-pressed=true] b{color:var(--t-green-ink)}
 #srcNote{font-size:16px;color:var(--jx-soft);margin-top:8px;min-height:1.6em}
 #srcNote.warn{color:var(--danger)}
+.phone{display:flex;align-items:flex-start;gap:12px;margin-top:8px;padding:12px 16px;background:#f7e8bf;color:#735011;max-width:44em}
+.phone[hidden]{display:none}
+.phone svg{flex:none;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.phone b{display:block;font-size:18px}
+.phone span{font-size:16px}
 @media(max-width:600px){.kinds{gap:8px}.kinds button{padding:10px 10px;min-height:64px;border-radius:12px}.kinds button b{font-size:19px}.kinds button span{display:none}}
 </style>
 <main class="w start" aria-label="錄音">
@@ -59,6 +64,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 <button type="button" data-v="file" aria-pressed="false"><b>匯入音檔</b><span>單一樂器或清唱的錄音</span></button>
 </div>
 <p id="srcNote" aria-live="polite"></p>
+<div id="phone" class="phone" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><p><b>請戴耳機錄音</b><span id="phoneTxt">節拍器的聲音才不會被麥克風錄進去，變成多出來的音。</span></p></div>
 
 <style>
 .sumRow{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
@@ -208,7 +214,7 @@ button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 <ul>
 <li>MIDI 鍵盤要用電腦的 Chrome 或 Edge，插上後再打開這一頁。</li>
 <li>麥克風只能記單聲部：適合豎笛、長笛、直笛、唱歌，或鋼琴彈單聲部旋律。和弦或多聲部請用 MIDI 鍵盤。</li>
-<li>用麥克風或疊錄時，請戴耳機聽節拍器和伴奏，免得聲音被麥克風收進去。</li>
+<li><b>用麥克風錄音時請戴耳機</b>：節拍器和疊錄播放的伴奏如果從喇叭出來，會被麥克風錄進去。</li>
 <li>同一個音連續吹時，要吐音才分得開。</li>
 <li>匯入音檔時，第一個音會放在第一小節的第一拍，速度用設定裡的數字。</li>
 <li>和弦和級數是依照音符推測的，單聲部的推測只供參考。</li>
@@ -633,12 +639,18 @@ const s16 = () => 60 / S.bpm / (S.meter === '6/8' ? 6 : 4);
 const GRIDL = { 1: '十六分', 2: '八分' }, MODEL = { replace: '重新錄', append: '接在後面', layer: '疊錄' };
 function sumUpd() { $('sumTxt').textContent = `${instObj().name.replace(/（.*）/, '')}・${S.bpm} BPM・${S.meter}・整理到${GRIDL[S.grid]}・${MODEL[S.mode]}`; }
 $('sumBtn').addEventListener('click', () => { const p = $('setPanel'), o = p.hidden; p.hidden = !o; $('sumBtn').setAttribute('aria-expanded', o); $('sumBtn').querySelector('.k').textContent = o ? '收起設定' : '調整設定'; });
+function phoneUI() {
+  const on = S.src === 'mic';
+  $('phone').hidden = !on;
+  $('phoneTxt').textContent = S.mode === 'layer' ? '疊錄會從喇叭播放已錄好的部分，不戴耳機的話，伴奏和節拍器都會被錄進去。' : '節拍器的聲音才不會被麥克風錄進去，變成多出來的音。';
+}
 function srcUI() {
   segSet($('src'), S.src);
   const n = $('srcNote'); n.className = '';
   $('recBtn').textContent = S.src === 'file' ? '選擇音檔' : '開始錄音';
   if (S.src === 'midi') midiInit();
-  if (S.src === 'mic') n.textContent = '只能記單聲部。建議戴耳機聽節拍器。';
+  if (S.src === 'mic') n.textContent = '只能記單聲部。';
+  phoneUI();
   if (S.src === 'file') n.textContent = '單聲部的錄音最準，例如豎笛獨奏、清唱。';
 }
 function midiInit() {
@@ -701,7 +713,7 @@ async function startRec() {
     const k = Math.floor((c.currentTime - t0) / mc.len);
     if (k >= 0) { const dots = $('beats').children; for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === k % mc.per); }
     const pre = c.currentTime < down;
-    if (pre) { $('bigN').textContent = Math.max(1, mc.per - Math.max(0, k)); $('bigS').innerHTML = '<b>預備</b>聽完這一小節再開始'; }
+    if (pre) { $('bigN').textContent = Math.max(1, mc.per - Math.max(0, k)); $('bigS').innerHTML = S.src === 'mic' ? '<b>預備</b>戴好耳機，聽完這一小節再開始' : '<b>預備</b>聽完這一小節再開始'; }
     else { const bn = Math.floor((c.currentTime - down) / (mc.len * mc.per)) + 1 + (offset16 / T.METERS[S.meter].bar); $('bigN').textContent = bn; $('bigS').innerHTML = `<b>錄音中</b>第 ${bn} 小節${S.src === 'midi' ? `・已錄 ${R.got.length} 個音` : ''}・按空白鍵結束`; }
     R.raf = requestAnimationFrame(tick);
   };
@@ -828,7 +840,7 @@ $('view').addEventListener('click', e => { const b = e.target.closest('button');
 [['inst', 'inst'], ['meter', 'meter'], ['grid', 'grid'], ['keySel', 'key']].forEach(([id, k]) => $(id).addEventListener('change', () => { S[k] = $(id).value; saveSet(); sumUpd(); render(); }));
 $('bpm').addEventListener('change', () => { const v = +$('bpm').value; if (v >= 30 && v <= 240) { S.bpm = v; saveSet(); sumUpd(); render(); } else $('bpm').value = S.bpm; });
 $('lat').addEventListener('change', () => { S.lat = Math.max(0, Math.min(400, +$('lat').value || 0)); $('lat').value = S.lat; saveSet(); });
-$('mode').addEventListener('change', () => { S.mode = $('mode').value; saveSet(); sumUpd(); });
+$('mode').addEventListener('change', () => { S.mode = $('mode').value; saveSet(); sumUpd(); phoneUI(); });
 $('chords').addEventListener('change', () => { S.chords = $('chords').checked; $('roman').disabled = !S.chords; saveSet(); render(); });
 $('roman').addEventListener('change', () => { S.roman = $('roman').checked; saveSet(); render(); });
 $('clickOn').addEventListener('change', () => { S.click = $('clickOn').checked; saveSet(); });
