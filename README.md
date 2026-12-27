@@ -9,6 +9,7 @@
 | 工具 | 用途 |
 |---|---|
 | [頁長墨多](https://jiayeah5.github.io/pdf/) | PDF 拆頁、合併、旋轉、取文字、遮個資 |
+| [截圖找我](https://jiayeah5.github.io/pdf/shot/) | 截圖裁切、塗黑個資、加標註、拼圖 |
 | [開枝散頁](https://jiayeah5.github.io/pdf/excel/) | Excel 一份總表拆成各班檔案 |
 | [落頁歸根](https://jiayeah5.github.io/pdf/excel/#merge) | 多個檔案收回一張總表 |
 | [檔同伐異](https://jiayeah5.github.io/pdf/convert/) | WAV 變 MP3、HEIC 變 JPG、影片取聲音、整批改檔名 |
