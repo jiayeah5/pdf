@@ -362,7 +362,8 @@ footer svg{height:28px;width:auto;margin-left:auto;opacity:.85}
  <div class="paper"><div class="sheet" id="out" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="轉換結果，可以直接修改"></div><div class="stamp" id="stamp" aria-hidden="true">得計！</div></div>
  <p class="under" id="canedit">可以直接點進去改字。</p>
  <div class="row under" id="edited" hidden><span>你改過這個版本，複製的會是你改的內容。</span><button class="btn" id="revert" type="button">還原成自動結果</button></div>
- <div id="formlink" hidden></div>
+ <div class="under" id="formlink" hidden><div class="row"><a class="btn" id="formOpen" href="#" target="_blank" rel="noopener"></a><button class="link" id="formEdit" type="button">改連結</button></div>
+   <div id="formSet" style="margin-top:8px" hidden><label><span class="lab">校內公告表單的連結</span><input type="text" id="formUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="貼上 http 開頭的網址"></label><p class="tip">貼上你們學校的連結，一次就好，只記在這台電腦。</p></div></div>
  <div class="sign" id="signbox" hidden>
   <div class="sg"><div class="sh"><h3 id="h-subj">主旨</h3><button class="btn" type="button" data-sc="subj">複製主旨</button></div><div class="sheet" id="sgSubj" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="h-subj"></div></div>
   <div class="sg"><div class="sh"><h3 id="h-desc">說明</h3><label class="tog"><input type="checkbox" id="signFull"> 「本校、貴校」換成正確名稱</label><button class="btn" type="button" data-sc="desc">複製說明</button></div><div class="sheet" id="sgDesc" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="h-desc"></div><p class="tip" id="sgTip"></p></div>
@@ -393,8 +394,8 @@ footer svg{height:28px;width:auto;margin-left:auto;opacity:.85}
    <p class="note" id="castNote" role="status" hidden></p>
    <p class="tip" id="castInfo"></p><p class="tip" id="castHow"></p>
    <div class="row"><button class="btn" id="castZoom" type="button">放大看</button><button class="btn" id="castCopy" type="button">複製圖片</button></div>
-   <div class="row"><a class="btn" id="sysOpen" href="#" target="_blank" rel="noopener">開啟無聲廣播系統</a><button class="link" id="sysEdit" type="button">改網址</button></div>
-   <div id="sysSet" hidden><label><span class="lab">無聲廣播系統的網址</span><input type="text" id="sysUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://"></label><p class="tip" style="margin-top:4px">貼一次就好，只記在這台電腦。</p></div>
+   <div class="row"><a class="btn" id="sysOpen" href="#" target="_blank" rel="noopener"></a><button class="link" id="sysEdit" type="button">改連結</button></div>
+   <div id="sysSet" style="margin-top:8px" hidden><label><span class="lab">無聲廣播系統的連結</span><input type="text" id="sysUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="貼上 http 開頭的網址"></label><p class="tip">貼上你們學校的連結，一次就好，只記在這台電腦。</p></div>
   </div>
   </div>
   <div class="look full"><h2>樣子</h2>
@@ -414,7 +415,7 @@ footer svg{height:28px;width:auto;margin-left:auto;opacity:.85}
 <dialog id="zoom" aria-label="放大看"><img id="zoomImg" alt="放大預覽"></dialog>
 <dialog id="help" aria-labelledby="hh"><h2 id="hh">使用說明</h2><ol><li>把公文 PDF 拖進來，或貼上文字。</li><li>看一眼來函單位、日期和標色的地方。</li><li>先到「簽辦」，再選要公告給誰，按「蓋章複製」。複製過的分頁會打勾。</li></ol><h3>行事曆</h3><p>「抓到的重點」裡的日期可以加進 Google 日曆。會開新分頁讓你看過，按儲存才會加進去。按了連結，標題和文號就會傳給 Google。</p><h3>個資檢查</h3><p>會標出身分證字號、手機號碼、學生姓名，公文有密等也會提醒。只是幫忙看，公開前還是要自己確認。</p>
 <h3>快速鍵</h3><dl><dt>Ctrl＋V</dt><dd>在頁面任何地方貼上公文</dd><dt>Ctrl＋Enter</dt><dd>複製內文</dd><dt>Ctrl＋Shift＋Enter</dt><dd>複製標題</dd></dl>
-<h3>無聲廣播怎麼用</h3><dl><dt>圖卡</dt><dd>系統選「多媒體格式」上傳，換行和字體都固定</dd><dt>系統文字</dt><dd>系統選「文字類型」貼上，適合短通知</dd></dl><h3>讀不到字的時候</h3><p>掃描成圖片的 PDF 沒有文字可以讀，請改用有文字的版本，或自己貼上。</p>
+<h3>無聲廣播怎麼用</h3><dl><dt>圖卡</dt><dd>系統選「多媒體格式」上傳，換行和字體都固定</dd><dt>系統文字</dt><dd>系統選「文字類型」貼上，適合短通知</dd></dl><h3>換成你們學校的連結</h3><p>「校內轉知」下面可以貼校內公告表單，「無聲廣播」和「找學生」的預覽圖下面可以貼廣播系統。貼一次就會記在這台電腦。</p><h3>讀不到字的時候</h3><p>掃描成圖片的 PDF 沒有文字可以讀，請改用有文字的版本，或自己貼上。</p>
 <h3>會不會用到額度</h3><p>不會。轉換用的是寫好的規則，沒有連到 AI，用幾次都一樣。公文也不會上傳。</p>
 <form method="dialog"><button class="btn">關閉</button></form></dialog>
 <script>//---------------------------------------------------------------------
@@ -3604,16 +3605,19 @@ $('modes').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
 $('callClear').addEventListener('click',()=>{ ['callList','callTime','callWhat'].forEach(i=>$(i).value=''); show(); $('callList').focus(); });
 drawStyle();
 
-/* 無聲廣播系統的連結：網址由使用者自己填，只存在瀏覽器，不寫在頁面裡 */
-const sysOk=()=>/^https?:\/\/\S+$/.test(S.sysUrl||'');
-function drawSys(){ if(sysOk()) $('sysOpen').href=S.sysUrl; else $('sysOpen').setAttribute('href','#'); $('sysEdit').hidden=!sysOk(); }
-const sysAsk=()=>{ $('sysSet').hidden=false; $('sysUrl').focus(); };
-$('sysUrl').value=S.sysUrl||'';
-$('sysOpen').addEventListener('click',e=>{ if(!sysOk()){ e.preventDefault(); sysAsk(); } });
-$('sysEdit').addEventListener('click',()=>{ if($('sysSet').hidden) sysAsk(); else $('sysSet').hidden=true; });
-$('sysUrl').addEventListener('input',e=>{ const v=e.target.value.trim(); S.sysUrl=v&&!/^https?:/i.test(v)?'http://'+v:v; save(); drawSys(); });
-$('sysUrl').addEventListener('change',()=>{ if(sysOk()) $('sysSet').hidden=true; });
-drawSys();
+/* 校內公告表單、無聲廣播系統：連結由使用者自己貼，只存在瀏覽器。S.xxxUrl 沒設過才用預設值 */
+const FORM_DEFAULT='';
+function linkBox(k,name,def){
+  const key=k+'Url', a=$(k+'Open'), ed=$(k+'Edit'), box=$(k+'Set'), inp=$(k+'Url'), url=()=>S[key]==null?def:S[key], ok=()=>/^https?:\/\/\S+$/.test(url());
+  const draw=()=>{ a.href=ok()?url():'#'; a.textContent=(ok()?'開啟':'設定')+name+(ok()?'':'連結'); ed.hidden=!ok(); };
+  const ask=()=>{ box.hidden=false; inp.focus(); };
+  inp.value=url(); draw();
+  a.addEventListener('click',e=>{ if(!ok()){ e.preventDefault(); ask(); } });
+  ed.addEventListener('click',()=>{ if(box.hidden) ask(); else box.hidden=true; });
+  inp.addEventListener('input',()=>{ const v=inp.value.trim(); S[key]=v&&!/^https?:/i.test(v)?(/^\d/.test(v)?'http://':'https://')+v:v; save(); draw(); });
+  inp.addEventListener('change',()=>{ if(ok()) box.hidden=true; });
+}
+linkBox('form','校內公告表單',FORM_DEFAULT); linkBox('sys','無聲廣播系統','');
 
 /* 預覽圖要停在分頁列下面，分頁列變兩排時跟著往下 */
 try{ const rb=document.querySelector('.rbar'); new ResizeObserver(()=>document.documentElement.style.setProperty('--rb',rb.offsetHeight+'px')).observe(rb); }catch(e){}
