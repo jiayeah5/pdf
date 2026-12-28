@@ -227,7 +227,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none;
 .sheet .pii{background:var(--tb);color:var(--tbi);font-weight:600;border-bottom:2px solid var(--danger)}
 .sign{position:relative;display:grid;gap:24px}.sg .sh{margin-bottom:8px;flex-wrap:wrap;gap:4px 16px}.sg h3{font-size:24px;line-height:1.4;margin-right:auto}
 .sg .sheet{min-height:0;padding:14px 18px}.sg textarea{height:120px;resize:vertical;line-height:1.7;font-size:18px;background:#fffefb}
-.say{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.say button{border:1px solid var(--control);background:var(--card);border-radius:10px;min-height:44px;padding:6px 12px;font-size:16px;line-height:1.4;text-align:left}.say button:hover{background:var(--bg2)}.say button[aria-pressed=true]{background:var(--tg);border-color:var(--green2);color:var(--tgi);font-weight:600}
+.say{display:grid;gap:8px;margin-top:12px}.sy{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:start}.sy.no{grid-template-columns:minmax(0,1fr)}
+.sy b{font:600 16px/28px var(--b);text-align:center;border-radius:4px;margin-top:8px;background:#e3e1d9;color:var(--ink)}.sy b.a{background:#e8e0f0;color:#5a4377}.sy b.c{background:var(--tb);color:var(--tbi)}.sy b.m{background:var(--ty);color:#735011}.sy b.g{background:var(--tg);color:var(--tgi)}
+.sy div{display:flex;flex-wrap:wrap;gap:8px}.say button{border:1px solid var(--control);background:var(--card);border-radius:10px;min-height:44px;padding:6px 12px;font-size:16px;line-height:1.4;text-align:left}.say button:hover{background:var(--bg2)}.say button[aria-pressed=true]{background:var(--tg);border-color:var(--green2);color:var(--tgi);font-weight:600}
+.wt{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.wt th,.wt td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}.wt thead th{background:var(--ty);color:#735011;font-weight:600;border:0}.wt td{font-weight:600;white-space:nowrap}.wt small{display:block;font-size:14px;color:var(--soft)}
 .sg details{margin-top:12px;border-bottom:1px solid var(--line)}.sg details textarea{height:210px;font-size:16px}
 .cal{display:inline-block;color:var(--green2);text-underline-offset:4px;padding:4px 0;white-space:nowrap}
 .state.slim{min-height:0;padding:4px 0}.cast .full{grid-column:1/-1}.cast .flds{display:grid;gap:16px}.cast .tip{margin:0}
@@ -353,6 +356,7 @@ footer svg{height:28px;width:auto;margin-left:auto;opacity:.85}
     <label><input type="checkbox" id="tail"><span>文末附上附件名稱</span></label></div>
    <div><span class="lab">自訂替換，由上往下執行。{本單位} 代表「貴校、貴單位」</span><div id="rules"></div><div class="row"><button class="btn" id="addRule" type="button">新增一條</button><button class="link" id="resetRules" type="button">恢復預設</button></div></div>
    <p class="tip">設定記在這台電腦的瀏覽器裡。</p></div></details>
+  <details id="wordD"><summary><b>用語對照表</b></summary><div class="body"><table class="wt"><thead><tr><th scope="col">給誰</th><th scope="col">開頭</th><th scope="col">結尾</th></tr></thead><tbody><tr><th scope="row">校內長官<small>簽辦</small></th><td rowspan="2">檢陳</td><td>請核示</td></tr><tr><th scope="row">上級機關<small>發文給教育局、國教署</small></th><td>請鑒核</td></tr><tr><th scope="row">平行機關<small>發文給其他學校</small></th><td>檢送</td><td>請查照</td></tr></tbody></table><p class="tip" style="margin:0">各校做法不同，這裡只是參考。要不要辦、會辦誰、能不能公開，還是要自己判斷，拿不準就問。</p></div></details>
  </div>
 </div>
 <div class="out">
@@ -368,7 +372,7 @@ footer svg{height:28px;width:auto;margin-left:auto;opacity:.85}
   <div class="sg"><div class="sh"><h3 id="h-subj">主旨</h3><button class="btn" type="button" data-sc="subj">複製主旨</button></div><div class="sheet" id="sgSubj" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="h-subj"></div></div>
   <div class="sg"><div class="sh"><h3 id="h-desc">說明</h3><label class="tog"><input type="checkbox" id="signFull"> 「本校、貴校」換成正確名稱</label><button class="btn" type="button" data-sc="desc">複製說明</button></div><div class="sheet" id="sgDesc" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="h-desc"></div><p class="tip" id="sgTip"></p></div>
   <div class="sg"><div class="sh"><h3><label for="sgDo">擬辦</label></h3><button class="btn" type="button" data-sc="do">複製擬辦</button></div><textarea id="sgDo" spellcheck="false" placeholder="留白給你寫，也可以點下面的常用句"></textarea><div class="say" id="says" role="group" aria-label="常用擬辦句，點一下加入，再點一下拿掉"></div>
-   <details id="sayD"><summary><b>改常用句</b></summary><div class="body"><textarea id="sayEd" spellcheck="false" aria-label="常用擬辦句，一行一句"></textarea><div class="row"><p class="tip" style="margin:0 auto 0 0">一行一句，會記在這台電腦。</p><button class="link" type="button" id="sayReset">恢復預設</button></div></div></details></div>
+   <details id="sayD"><summary><b>改常用句</b></summary><div class="body"><textarea id="sayEd" spellcheck="false" aria-label="常用擬辦句，一行一句"></textarea><div class="row"><p class="tip" style="margin:0 auto 0 0">一行一句，寫成「請假｜句子」會自動分類。會記在這台電腦。</p><button class="link" type="button" id="sayReset">恢復預設</button></div></div></details></div>
  </div>
  <div class="cast" id="castbox" hidden>
   <div class="segs full"><div class="seg" role="group" aria-label="做成哪一種"><button type="button" data-k="card" id="k-card">圖卡</button><button type="button" data-k="text" id="k-text">系統文字</button></div></div>
@@ -2756,7 +2760,8 @@ const SAMPLE=`國立臺中教育大學 函
 主旨：本校116學年度學士班特殊選才入學招生訊息，敬請協助公告並鼓勵所屬踴躍報考，請查照。說明：一、本校116學年度學士班特殊選才入學刻正招生中。二、網路報名時間自115年10月27日（星期二）10時至115年11月16日（星期一）24時，報名網址：https://mdpt.ntcu.edu.tw/recruit/signup/。三、檢送本校116學年度學士班特殊選才招生簡章海報1份，敬請惠予協助公告並鼓勵學生踴躍報考。四、相關資訊請參閱招生海報及本校招生專區（https://as.ntcu.edu.tw/），或洽詢本校教務處綜合業務組（電話：04-2218-1009）。`;
 
 const KEY='gongwen-settings-v2';
-const SAYS=['陳閱後存查。','擬公告周知，陳閱後存查。','擬轉知相關人員，陳閱後存查。','擬由職依限辦理。','擬由職出席，敬會教學組惠請協助調課事宜。','敬會人事室惠請准予職公假登記。'];
+const SAYS=['請假｜敬會人事室惠請准予職公假登記。','課務｜敬會教學組惠請協助課務派代事宜。','課務｜敬會教學組惠請協助調課事宜。','經費｜所需經費擬由○○經費支應，敬會主計室。','會辦｜敬會○○處惠請協助○○事宜。','辦理｜擬由職依限辦理。','結案｜擬公告周知，陳閱後存查。','結案｜擬轉知相關人員，陳閱後存查。','結案｜陳閱後存查。'];
+const SAYC={請假:'a',課務:'c',經費:'m',會辦:'g'};
 let S={tab:'sign',says:null,signFull:false,self:'本校',unit:'',issuer:'',ending:'auto',labelStyle:'colon',relay:true,indent:true,gap:true,tail:true,showMarks:true,shortAfter:false,tagTitle:false,castTheme:5,v3:true,castRatio:'16:9',castQR:true,castMode:'notice',castKind:'card',callPlace:'教務處註冊組',callSort:true,st:null,rules:DEFAULT_RULES.map(r=>({...r}))};
 try{const s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('gongwen-settings-v1')||'null');
   if(s){ S={...S,...s}; if(!s.tab) S.tab = s.mode==='internal'?'in':s.mode?'web':'sign'; S.issuer=''; if(!s.v3){ S.castTheme=5; S.v3=true; } }}catch(e){}
@@ -3181,9 +3186,14 @@ function drawSign(){
 [['sgSubj','subj'],['sgDesc','desc']].forEach(([id,k])=>$(id).addEventListener('input',()=>{ edits.sign={...(edits.sign||{}),[k]:$(id).innerText.replace(/\n$/,'')}; plain.sign=signAll(); $('edited').hidden=false; }));
 const setDo=()=>{ doc().nb=$('sgDo').value; plain.sign=signAll(); drawSays(); };
 const says=()=>S.says||SAYS;
-function drawSays(){ const has=new Set($('sgDo').value.split('\n').map(x=>x.trim())); $('says').innerHTML=says().map((x,i)=>'<button type="button" id="say'+i+'" data-y="'+i+'" aria-pressed="'+has.has(x)+'">'+escHtml(x)+'</button>').join(''); }
+const sayOf=x=>{ const k=x.search(/[｜|]/); return k<0?['',x]:[x.slice(0,k).trim(),x.slice(k+1).trim()]; };
+function drawSays(){ // 同一種情況排在一起；沒寫分類的（舊的自訂句）不放標籤
+  const has=new Set($('sgDo').value.split('\n').map(x=>x.trim())), G=new Map(); says().forEach((x,i)=>{ const [k,t]=sayOf(x); if(!t) return; if(!G.has(k)) G.set(k,[]); G.get(k).push([i,t]); });
+  $('says').innerHTML=[...G].map(([k,l])=>'<div class="sy'+(k?'':' no')+'">'+(k?'<b class="'+(SAYC[k]||'')+'">'+escHtml(k)+'</b>':'')+'<div>'+l.map(([i,t])=>'<button type="button" id="say'+i+'" data-y="'+i+'" aria-pressed="'+has.has(t)+'">'+escHtml(t)+'</button>').join('')+'</div></div>').join('');
+}
 $('sgDo').addEventListener('input',setDo);
-$('says').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const x=says()[+b.dataset.y], L=$('sgDo').value.split('\n').filter(l=>l.trim()), k=L.findIndex(l=>l.trim()===x); if(k<0) L.push(x); else L.splice(k,1); $('sgDo').value=L.join('\n'); setDo(); $('say'+b.dataset.y).focus(); });
+$('says').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const x=sayOf(says()[+b.dataset.y])[1], L=$('sgDo').value.split('\n').filter(l=>l.trim()), k=L.findIndex(l=>l.trim()===x); if(k<0) L.push(x); else L.splice(k,1); $('sgDo').value=L.join('\n'); setDo(); const d=$('sgDo'), o=k<0?d.value.indexOf('○○',d.value.lastIndexOf(x)):-1; if(o>=0){ d.focus(); d.setSelectionRange(o,o+2); } else $('say'+b.dataset.y).focus(); });
+$('wordD').open=!!S.words; $('wordD').addEventListener('toggle',()=>{ S.words=$('wordD').open; save(); });
 $('sayEd').addEventListener('input',()=>{ S.says=$('sayEd').value.split('\n').map(x=>x.trim()).filter(Boolean); save(); drawSays(); });
 $('sayReset').addEventListener('click',()=>{ S.says=null; save(); $('sayEd').value=says().join('\n'); drawSays(); });
 $('sayEd').value=says().join('\n');
