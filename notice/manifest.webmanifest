@@ -1,7 +1,7 @@
 {
- "name": "公文轉公告",
- "short_name": "公文轉公告",
- "description": "貼上公文，換成可以直接貼的公告",
+ "name": "公於心計",
+ "short_name": "公於心計",
+ "description": "公文轉公告：貼上公文，換成可以直接貼的公告",
  "id": "./",
  "start_url": "./",
  "scope": "./",
