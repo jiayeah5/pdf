@@ -345,12 +345,12 @@ footer svg{height:28px;width:auto;margin-left:auto;opacity:.85}
   <details id="setd"><summary><b>轉換設定</b></summary><div class="body">
    <label><span class="lab">「貴校、貴單位」改成</span><input type="text" id="self"></label>
    <label><span class="lab">公告單位，LINE 和廣播頁尾用</span><input type="text" id="unit" placeholder="例：教務處"></label>
-   <label><span class="lab">校內轉知，結尾的「請查照」</span><select id="ending"><option value="auto">自動判斷</option><option value="zhouzhi">一律改為「請周知」</option><option value="keep">保留原文</option><option value="drop">刪除</option></select></label>
+   <label><span class="lab">公文格式結尾的「請查照」</span><select id="ending"><option value="auto">自動判斷</option><option value="zhouzhi">一律改為「請周知」</option><option value="keep">保留原文</option><option value="drop">刪除</option></select></label>
    <label><span class="lab">校內轉知，段落標題</span><select id="labelStyle"><option value="colon">主旨：　說明：</option><option value="bracket">【主旨】【說明】</option></select></label>
    <div class="checks">
     <label><input type="checkbox" id="shortAfter"><span>來函單位第一次寫全名，後面改稱「該校、該局」</span></label>
     <label><input type="checkbox" id="tagTitle"><span>官網標題前面加分類，例如【招生】</span></label>
-    <label><input type="checkbox" id="relay"><span>校內轉知開頭加「轉知〇〇〇年月日字號函」</span></label>
+    <label><input type="checkbox" id="formal"><span>校內轉知用公文格式，保留「主旨：」和文號</span></label>
     <label><input type="checkbox" id="indent"><span>子項目縮排</span></label>
     <label><input type="checkbox" id="gap"><span>主旨、說明之間空一行</span></label>
     <label><input type="checkbox" id="tail"><span>文末附上附件名稱</span></label></div>
@@ -2765,7 +2765,7 @@ const SAMPLE=`國立臺中教育大學 函
 const KEY='gongwen-settings-v2';
 const SAYS=['請假｜敬會人事室惠請准予職公假登記。','課務｜敬會教學組惠請協助課務派代事宜。','課務｜敬會教學組惠請協助調課事宜。','經費｜所需經費擬由○○經費支應，敬會主計室。','會辦｜敬會○○處惠請協助○○事宜。','辦理｜擬由職依限辦理。','結案｜擬公告周知，陳閱後存查。','結案｜擬轉知相關人員，陳閱後存查。','結案｜陳閱後存查。'];
 const SAYC={請假:'a',課務:'c',經費:'m',會辦:'g'};
-let S={tab:'sign',says:null,signFull:false,self:'本校',unit:'',issuer:'',ending:'auto',labelStyle:'colon',relay:true,indent:true,gap:true,tail:true,showMarks:true,shortAfter:false,tagTitle:false,castTheme:5,v3:true,castRatio:'16:9',castQR:true,castMode:'notice',castKind:'card',callPlace:'教務處註冊組',callSort:true,st:null,rules:DEFAULT_RULES.map(r=>({...r}))};
+let S={tab:'sign',says:null,signFull:false,self:'本校',unit:'',issuer:'',ending:'auto',labelStyle:'colon',formal:false,relay:true,indent:true,gap:true,tail:true,showMarks:true,shortAfter:false,tagTitle:false,castTheme:5,v3:true,castRatio:'16:9',castQR:true,castMode:'notice',castKind:'card',callPlace:'教務處註冊組',callSort:true,st:null,rules:DEFAULT_RULES.map(r=>({...r}))};
 try{const s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('gongwen-settings-v1')||'null');
   if(s){ S={...S,...s}; if(!s.tab) S.tab = s.mode==='internal'?'in':s.mode?'web':'sign'; S.issuer=''; if(!s.v3){ S.castTheme=5; S.v3=true; } }}catch(e){}
 S.castMode='notice'; // 打開時一律從公文開始
@@ -2786,6 +2786,10 @@ const STAMPS=[
   /^[ \t\u3000]*1[01]\d{8}[ \t\u3000]*$/gm, // 只剩收文號的一行
   new RegExp('^'+GAP+'*\\d{1,3}'+GAP+'+[\\u4e00-\\u9fff]{2,24}'+SCH+GAP+'*(?:'+OFF+')?'+GAP+'*$','gm'),
   /[ \t\u3000]*第[ \u3000]*\d{1,3}[ \u3000]*頁[ \u3000]*[，,、／\/]?[ \u3000]*共[ \u3000]*\d{1,3}[ \u3000]*頁/g,
+  new RegExp('^'+GAP+'*'+BOX+'{2,}'+GAP+'*'+OFF+GAP+'*$','gm'), // 章的第二行：方塊＋處室
+  new RegExp('^'+GAP+'*'+OFF+GAP+'+'+RNO+GAP+'*$','gm'), // 章被拆開，只剩處室＋收文號
+  /^[ \t\u3000]*\d{1,3}[ \t\u3000]*$/gm, // 自己一行的頁碼
+  /^[ \t\u3000]*(?:檔[ \t\u3000]*號|保存年限)[ \t\u3000]*[：:][^\n]{0,16}$/gm,
   new RegExp(BOX+'{3,}','g'),
 ];
 const dropStamps=t=>STAMPS.reduce((x,re)=>x.replace(re,''),t);
@@ -2882,12 +2886,13 @@ function fixUrlPunct(t){
 }
 function transform(text,ctx,where){
   let t=text.replace(/[ \u3000]+(?=(查照|鑒核|核示|備查|照辦|鈞|貴))/g,'');
+  if(MODE==='public'||!S.formal) t=forReader(t,MODE!=='public');
   if(MODE==='public') for(const [re,to] of PUB) t=t.replace(re,(...a)=>typeof to==='function'?mk(to(...a)):to?mk(to):'');
   for(const suf of ctx.sufs){
     const re=new RegExp('本'+esc(suf)+'(?![分議期計理得])','g');
     t=t.replace(re,()=>{
       if(where==='title') return ISS;
-      if(where==='subj'&&MODE==='internal'&&S.relay&&ctx.issuer){ ctx.seen++; return mk(ctx.short); }
+      if(where==='subj'&&MODE==='internal'&&S.formal&&S.relay&&ctx.issuer){ ctx.seen++; return mk(ctx.short); }
       return (S.shortAfter&&ctx.issuer&&ctx.seen++>0) ? ISS2 : (ctx.seen++, ISS);
     });
   }
@@ -2904,6 +2909,47 @@ function transform(text,ctx,where){
 const ENDING_RE=/[，,]?[ \u3000]*(?:敬請|惠請|請)[ \u3000]*(?:惠予|卓予|鼎力)?[ \u3000]*(?:查照|鑒核|鑒察|核示|備查|照辦|核備|辦理見復)[^，。]*[。．.]?$/;
 /* 主旨開頭的「敬請惠予公告」：給學生家長的版本、標題和簽辦都拿掉 */
 const LEAD_RE=/^(?:敬請|惠請|請)[ \u3000]*(?:貴(?:校|單位|機關|公司|局|府|處))?(?:惠予|惠允|卓予|鼎力|惠為)?(?:協助|廣為|轉請|代為)?(?:張貼|公告|宣導|轉知|周知|週知|轉發|宣傳)(?:周知|週知)?(?:有關)?[ \u3000]*(?![並及且，,、。；;]|所屬|貴|學生|師生|教師|同仁|家長|周知|週知|有關)(?=.{6})/;
+/* 看「在請誰做什麼」：公文是寫給學校的，公告要直接對讀的人說。
+   請學校轉達的 → 直接講給那群人聽；請學校張貼的 → 拿掉；請學校辦公假的 → 官網拿掉，校內標出來 */
+const REQ='(?:敬請|惠請|懇請|祈請|尚請|請)[ \\u3000]*'+ORG+'[ \\u3000]*(?:惠予|惠允|惠賜|卓予|鼎力|惠為)?';
+const TELL='(?:(?:協助|廣為|代為|轉請|並|及|且|、|暨)*(?:張貼|公告|宣導|轉知|轉達|周知|週知|轉發|宣傳|通知|鼓勵))+(?:周知|週知)?';
+const VP='(?=踴躍|自由|依需求|依興趣|視需求|共襄|(?:報名|申請|投稿|報考)?參[加與]|(?:報名|報考|投稿|申請)(?!資訊|表|書|網址|網站|連結|時間|日期|期限|方式|簡章|作業|費|事宜|截止|系統|專區|相關))';
+const PEOPLE=/學生|師生|教師|老師|導師|同仁|家長|學子|子弟|同學|教職|人員|所屬|貴屬|親師|社群|民眾/;
+const ASK_RE=new RegExp('([，,]?)(?:並|且|及)?[ \\u3000]*'+REQ+TELL+'([^。；;：:，,]{0,60}?)(?:[，,]?(?:並|且|及)?(鼓勵|歡迎)([^。；;：:，,]{0,40}?))?'+VP,'g');
+const CHEER_RE=new RegExp('([，,]?)(?:並|且|及)?(?:惠予|協助|踴躍)?鼓勵([^。；;：:，,]{0,40}?)'+VP,'g');
+const TELLWHO_RE=new RegExp('([，,]?)(?:並|且|及)?[ \\u3000]*'+REQ+TELL+'((?:所屬|貴屬|貴校)?[^。；;：:，,]{0,24}?(?:學生|師生|教師|老師|導師|同仁|家長|同學|人員))(?!知悉|知照|參考|[。；;，,]|$)','g');
+const POST_RE=new RegExp('[，,]?(?:並|且|及)?[ \\u3000]*'+REQ+TELL+'[^。；;：:，,]{0,40}(?=[。；;，,]|$)','g');
+const MUST=/\d|期限|務必|填報|繳|回復|回覆|注意|不得|切勿|避免|遵|辦理見復/;
+const LEAVE=/公[ \u3000]*(?:[（(]?[ \u3000]*差[ \u3000]*[）)]?)?[ \u3000]*假|差假|派代|排代|課務(?:處理|排代|派代|自理)/;
+const LEAVE_RE=new RegExp('[，,]?[^。；;，,]*(?:'+LEAVE.source+')[^。；;，,]*(?:[，,](?:以利|以便|俾|以符)[^。；;，,]*)*','g');
+const whoOf=(x,inn)=>{ x=x.replace(/^(?:貴校|貴屬|所屬|貴單位)(?:之)?/,'').replace(/^(?:之)/,''); return inn||!/^(?:學生|師生|同學|家長|學子|子弟)$/.test(x)?x:''; };
+function forReader(t,inn){
+  const say=(c,w)=>{ w=whoOf(w||'',inn); return c+mk((inn&&w?'鼓勵':'歡迎')+w); };
+  t=t.replace(ASK_RE,(m,c,a,e,b)=>{ if(/應|務必|不得/.test(a+(b||''))||!(e||/鼓勵/.test(m)||PEOPLE.test(a))) return m; return say(c,b&&whoOf(b,true)?b:a); });
+  t=t.replace(CHEER_RE,(m,c,a)=>say(c,a));
+  t=t.replace(TELLWHO_RE,(m,c,a)=>c+mk('請'+whoOf(a,true)));
+  t=t.replace(POST_RE,m=>MUST.test(m)?m:mk(''));
+  t=t.replace(new RegExp('(?:敬請|惠請|請)[ \\u3000]*貴(?:校|單位|機關)(?='+PEOPLE.source.replace(/\|人員/,'')+')?(?=踴躍)','g'),mk('歡迎'));
+  if(!inn) t=t.replace(/^(?:函轉|轉陳)[ \u3000]*/,mk('')).replace(/貴校(?=國中部|高中部|國小部|雙語部|幼兒園|全體|學生|師生|教師|教育人員|教職|家長|同仁)/g,mk(''));
+  return t.replace(/檢送|檢附|隨函檢附|隨文檢附/g,m=>mk('附上')).replace(/隨[函文](?=\uE000附上)/g,'');
+}
+/* 附件：只留看得懂的名稱，檔名編號拿掉 */
+function attName(v){
+  return (v||'').replace(/[（(][^（()）]*\.(?:pdf|docx?|odt|xlsx?|ods|pptx?|odp|jpe?g|png|zip|rar)[^（()）]*[）)]/gi,'').split(/[、；;]|\.(?:pdf|docx?|odt|xlsx?|ods|pptx?|odp|jpe?g|png|zip|rar)(?![A-Za-z])/i)
+    .map(x=>x.replace(/^[\s\u3000,，]+/,'').replace(/^[A-Za-z0-9]*\d[A-Za-z0-9]{3,}[_-]+(?=.*[\u4e00-\u9fff])/,'').replace(/[_-]+[A-Za-z0-9_-]*\d{4,}[A-Za-z0-9_-]*$/,'').trim())
+    .filter(x=>/[\u4e00-\u9fff]/.test(x)&&!/^(?:如文|如主旨|如說明|見附件|隨文|無$)/.test(x)).join('、');
+}
+/* 公文說「本○」一定是來函單位自己。單位名稱的最後一個字對不上時（例：名稱以別的字結尾，內文卻自稱本校），也要換 */
+const QUOTED=/函轉|轉陳|依據?.{2,30}(?:號函|來函|函辦理)|(?:教育部|國教署|教育署|教育局|教育處|教育司).{0,14}(?:來?函|辦理)/;
+function sufsFor(raw,issuer){
+  const L=suffixesOf(issuer); if(!issuer) return L;
+  const body=parse(presplit(raw)).sections.flatMap(x=>x.items.map(i=>i.text)).join('\n');
+  const S1=new Set((body.match(SELF_RE)||[]).map(x=>x.slice(1)));
+  if(!S1.size||L.some(x=>S1.has(x))||S1.size>1||QUOTED.test(body)) return L;
+  return [...L,[...S1][0]];
+}
+/* 換完還剩下的「本部、本署」：看不出是誰，提醒她確認 */
+const whoLeft=(raw,sufs)=>[...new Set(parse(presplit(raw)).sections.flatMap(x=>x.items.flatMap(i=>i.text.match(SELF_RE)||[])))].filter(x=>!sufs.includes(x.slice(1)));
 function rocDate(s){ return (s||'').replace(/^中華民國/,'').replace(/[\s\u3000]/g,''); }
 function makeTitle(t){
   t=unmark(t).replace(/[。．.\s]+$/,'');
@@ -2923,7 +2969,7 @@ function build(raw,mode){
   let guessSrc='';
   let issuer=(S.issuer||'').trim()||P.issuer;
   if(!issuer){ const g=guessIssuer(raw,P.meta); if(g){ issuer=g.name; guessSrc=g.src; } }
-  const sufs=suffixesOf(issuer);
+  const sufs=sufsFor(raw,issuer), soft=mode!=='public'&&!S.formal, drop=[];
   const ctx={issuer,sufs,seen:0,short:'該'+(sufs[sufs.length-1]||'單位')};
   const pub=mode==='public';
   const lab=n=> S.labelStyle==='bracket' ? '【'+n+'】' : n+'：';
@@ -2934,12 +2980,18 @@ function build(raw,mode){
       let body=s.items.map(i=>i.text).reduce(joinText,'');
       const stripped=body.replace(ENDING_RE,'');
       const hadEnding=stripped!==body;
-      const core=hadEnding?stripped.replace(/[，,、；;]+$/,''):body;
+      let core=hadEnding?stripped.replace(/[，,、；;]+$/,''):body;
+      if(pub||(soft&&P.sections.some(x=>x!==s&&x.items.some(i=>LEAVE.test(i.text))))) core=core.replace(LEAVE_RE,m=>{ if(!/請|惠|准|核|給予|課務/.test(m)) return m; drop.push(m); return ''; });
       const lead=core.replace(LEAD_RE,'');
       title=makeTitle(transform(lead,{...ctx},'title'));
       let out;
       if(pub){
         out=transform(lead,ctx,'subj'); if(!/[。！!]$/.test(unmark(out))) out+='。';
+      } else if(soft){
+        const raw0=lead.replace(/^(?:隨函檢附|隨文檢附|檢送|檢附|函送|有關|為(?=辦理|推動|提升|落實)|茲|謹)[ \u3000]*/,''), fwd=/^(?:函轉|轉知|轉陳)/.test(raw0);
+        out=transform(raw0.replace(/^(?:函轉|轉知|轉陳)[ \u3000]*/,''),ctx,'subj').replace(/[，,。\s]+$/,'');
+        const head=unmark(out).split(/[，,；;]/)[0];
+        out=mk('轉知'+(fwd||!issuer||head.includes(issuer)||/^[\u4e00-\u9fff]{2,16}(?:部|署|局|府|大學|中心|委員會)(?:辦理|主辦|舉辦|「|函|所)/.test(head)?'':issuer))+out;
       } else if(!hadEnding || S.ending==='keep'){
         out=transform(body,ctx,'subj');
       } else {
@@ -2951,25 +3003,36 @@ function build(raw,mode){
       }
       out=fixUrlPunct(out);
       subject=unmark(out);
-      if(!pub && S.relay && issuer){
+      if(!pub && S.formal && S.relay && issuer){
         const ref=rocDate(P.meta['發文日期'])+(P.meta['發文字號']||'');
         out=mk('轉知'+issuer+ref+'函')+'，'+out;
       }
-      let blk= pub ? out : lab('主旨')+out;
+      let blk= pub||soft ? out : lab('主旨')+out;
       if(P.meta['開會時間']){ blk+='\n'+lab('時間')+P.meta['開會時間']; items.push({lvl:0,text:'時間：'+P.meta['開會時間']}); }
       if(P.meta['開會地點']){ const p=transform(P.meta['開會地點'],ctx,'body'); blk+='\n'+lab('地點')+p; items.push({lvl:0,text:'地點：'+unmark(p)}); }
       blocks.push(blk);
     } else {
-      const lines=s.items.map(i=>{ const t=fixUrlPunct(transform(i.text,ctx,'body')); items.push({lvl:i.lvl,text:unmark(t)}); return ind(i.lvl)+t; });
+      const lines=[]; let gone=0; const N='一二三四五六七八九十', seq=n=>n<=10?N[n-1]:n<20?'十'+N[n-11]:'', refer=/說明[ \u3000]*[一二三四五六七八九十]/.test(raw);
+      s.items.forEach((i,k)=>{
+        let x=i.text; const no=(x.match(/^[（(]?[一二三四五六七八九十百\d]+[）)、.．][ \u3000]*/)||[''])[0];
+        if(pub) x=no+x.slice(no.length).replace(LEAVE_RE,m=>{ if(!/請|惠|准|核|給予|課務/.test(m)) return m; drop.push(m); return ''; });
+        let t=fixUrlPunct(transform(x,ctx,'body'));
+        const child=s.items[k+1]&&s.items[k+1].lvl>i.lvl, bare=unmark(t).slice(no.length).replace(/[，,。；;、\s\u3000]/g,'');
+        if((pub||soft)&&i.text.length>no.length&&!bare&&!child&&!(i.lvl===1&&refer)&&i.lvl<2){ gone++; return; }
+        if(pub||soft) t=t.replace(/^([（(]?[一二三四五六七八九十百\d]+[）)、.．][ \u3000]*)((?:\uE000\uE001)*)[，,。；;]+/,'$1$2').replace(/[，,]((?:\uE000\uE001)*)(?=[。；;])/g,'$1').replace(/。((?:\uE000\uE001)*)。/g,'。$1');
+        if(gone&&i.lvl===1){ const a=no.match(/^([一二三四五六七八九十]+)(、[ \u3000]*)$/), n=lines.filter(l=>l.top).length+1; if(a&&seq(n)) t=seq(n)+a[2]+t.slice(no.length); }
+        items.push({lvl:i.lvl,text:unmark(t)}); lines.push(Object.assign(new String(ind(i.lvl)+t),{top:i.lvl===1}));
+      });
+      if(!lines.length) continue;
       if(!s.name || (pub && s.name==='說明')){ blocks.push(lines.join('\n')); continue; }
       if(lines.length===1 && s.items[0].lvl===0) blocks.push(lab(s.name)+lines[0]);
       else blocks.push(lab(s.name)+'\n'+lines.join('\n'));
     }
   }
   if(!title && blocks.length) title=makeTitle(blocks[0].split('\n')[0]);
-  if(S.tail && P.meta['附件']) blocks.push(lab('附件')+P.meta['附件']);
+  { const a=pub||soft?attName(P.meta['附件']):P.meta['附件']; if(S.tail&&a) blocks.push(lab('附件')+a); }
   const needIssuer=!issuer && /本(校|局|部|府|處|會|中心|署|所|院|大學)/.test(raw);
-  return {text:blocks.join(S.gap?'\n\n':'\n'), title, subject, items, meta:P.meta, detected:P.issuer||issuer, guessSrc, issuer, needIssuer};
+  return {drop, left:issuer?whoLeft(raw,sufs):[], text:blocks.join(S.gap?'\n\n':'\n').replace(/\uE000\uE001/g,''), title, subject, items, meta:P.meta, detected:P.issuer||issuer, guessSrc, issuer, needIssuer};
 }
 
 /* 來函單位：依網址、Email 網域、發文字號字頭判斷，並記住你填過的 */
@@ -3028,7 +3091,7 @@ function extract(items){
         else if(/前/.test(post)) k=/報名|申請|繳交|收件|上傳|投稿/.test(clause)?(clause.match(/報名|申請|繳交|收件|上傳|投稿/)[0]+'截止'):'截止';
         else if(/報名/.test(clause)) k='報名';
         else { const w=clause.match(/活動|研習|比賽|競賽|考試|說明會|講座|演出|展覽/); k=w?w[0]:'日期'; }
-        let v=compactDate(m[0]); if(/^前/.test(post)) v+='前';
+        let v=compactDate(m[0]); if(/^前/.test(post)) v+='前'; else if(/^起/.test(post)&&!/[～起止]/.test(v)) v+='起';
         add(k.length>6?k.slice(-6):k,v);
       }
       const pm=clause.match(/地點[ \u3000]*[：:][ \u3000]*([^，,]+(?:[（(][^）)]*[）)])?)/);
@@ -3126,7 +3189,7 @@ function problems(text,tab){
   return list;
 }
 function markBad(html,tab){
-  if(tab==='in') return html.replace(/〔來函單位〕/g,'<span class="bad">〔來函單位〕</span>');
+  if(tab==='in') return (S.tab==='in'?html.replace(/[^。；;，,\n<>]*(?:公[（(]?差?[）)]?假|差假|派代|排代)[^。；;，,\n<>]*/g,m=>'<span class="bad">'+m+'</span>'):html).replace(/〔來函單位〕/g,'<span class="bad">〔來函單位〕</span>');
   let h=html; for(const [re] of BAD) h=h.replace(re,m=>'<span class="bad">'+m+'</span>'); return h;
 }
 let manual=false, pasteDoc={};
@@ -3165,6 +3228,7 @@ function show(){
   }
   out.classList.toggle('plain',!S.showMarks);
   $('edited').hidden=edits[tab]==null; $('canedit').hidden=edits[tab]!=null;
+  $('canedit').textContent='可以直接點進去改字。'+(tab!=='in'&&R.web.drop.length?'請學校辦公假的句子沒有放進來。':'');
   $('ttl').textContent=(tab==='in'?R.inTitle:R.webTitle)||'—';
   verdict(plain[tab]+(tab==='web'||tab==='in'?'\n'+$('ttl').textContent:''),tab);
   $('copy').textContent=$('copy2').textContent= tab==='line'?'蓋章複製訊息':'蓋章複製內文';
@@ -3175,6 +3239,8 @@ function verdict(text,tab,quiet){
   if(!call&&R.secret) l.push('這份公文有密等，先不要公開');
   const p=call?[]:pii(text,tab); if(p.length) l.push('有個資，公開前先看：'+p.join('、'));
   const b=problems(text,tab); if(b.length) l.push('可能沒改乾淨：'+b.join('、'));
+  if(!call&&tab!=='cast'&&R.web&&R.web.left.length) l.push(R.web.left.map(x=>'「'+x+'」').join('')+'是哪個單位，請確認');
+  if(tab==='in'&&LEAVE.test(text)) l.push('有公假或派代，要不要寫由你決定');
   c.hidden=quiet&&!l.length; c.className='tag '+(l.length?'alert':'ok'); c.textContent=l.length?l.join('。'):'✓ 檢查通過';
 }
 const signVal=()=>{ const e=edits.sign||{}; return {subj:e.subj!=null?e.subj:unmark(R.sign.subj),desc:e.desc!=null?e.desc:unmark(R.sign.desc),do:$('sgDo').value.trim()}; };
@@ -3210,7 +3276,7 @@ function render(){
   let fsrc=pub; if(S.shortAfter){ S.shortAfter=false; fsrc=build(raw,'public'); S.shortAfter=true; }
   const facts=extract(fsrc.items);
   const tag=tagOf(pub.title+pub.subject);
-  R={web:pub,in:inn,facts,tag,secret:secret(pub.meta),sign:buildSign(raw,pub.issuer,suffixesOf(pub.issuer)),
+  R={web:pub,in:inn,facts,tag,secret:secret(pub.meta),sign:buildSign(raw,pub.issuer,sufsFor(raw,pub.issuer)),
      webText:pub.text, inText:inn.text,
      webTitle:(S.tagTitle?'【'+tag+'】':'')+pub.title, inTitle:inn.title,
      lineText:lineText(pub,facts,tag)};
@@ -3266,7 +3332,7 @@ $('issuer').addEventListener('input',e=>{S.issuer=e.target.value;castState.dirty
 $('issuer').addEventListener('change',()=>learnIssuer(src.value,S.issuer));
 ['self','unit'].forEach(id=>{$(id).value=S[id]||''; $(id).addEventListener('input',e=>{S[id]=e.target.value;save();castState.dirty=false;render();});});
 ['ending','labelStyle'].forEach(id=>{$(id).value=S[id];$(id).addEventListener('change',e=>{S[id]=e.target.value;save();render();});});
-['relay','indent','gap','tail','showMarks','shortAfter','tagTitle'].forEach(id=>{$(id).checked=!!S[id];$(id).addEventListener('change',e=>{S[id]=e.target.checked;save();castState.dirty=false;render();});});
+['formal','indent','gap','tail','showMarks','shortAfter','tagTitle'].forEach(id=>{$(id).checked=!!S[id];$(id).addEventListener('change',e=>{S[id]=e.target.checked;save();castState.dirty=false;render();});});
 try{ if(localStorage.getItem('gongwen-setopen')==='1') $('setd').open=true; }catch(e){}
 $('setd').addEventListener('toggle',()=>{ try{localStorage.setItem('gongwen-setopen',$('setd').open?'1':'0');}catch(e){} });
 
@@ -3664,7 +3730,7 @@ async function pdfToText(buf,onPage){
     const pg=await doc.getPage(i), tc=await pg.getTextContent(), rows=[];
     // 裝訂線：左邊那排點點和「裝、訂、線」，每個都是獨立的字，要整排丟掉
     const JUNK=/^[\s\u3000.．·‧•・∙⋯…︙︰:：\-－─—_|｜裝訂線]+$/;
-    const xs=tc.items.filter(it=>it.str&&it.str.trim()&&!JUNK.test(it.str)).map(it=>it.transform[4]);
+    let xs=tc.items.filter(it=>it.str&&it.str.trim().length>1&&!JUNK.test(it.str)&&!/^[\d\s]+$/.test(it.str)).map(it=>it.transform[4]); if(!xs.length) xs=tc.items.filter(it=>it.str&&it.str.trim()&&!JUNK.test(it.str)).map(it=>it.transform[4]);
     const bodyX=xs.length?Math.min(...xs):0;
     for(const it of tc.items){
       if(!it.str||!it.str.trim()) continue;
