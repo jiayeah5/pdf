@@ -3066,16 +3066,28 @@ function learnIssuer(raw,name){
 
 /* 抓重點：日期、地點、網址、電話 */
 const DT='(?:\\d{2,3}年)?\\d{1,2}月\\d{1,2}日(?:[（(]星?期?[一二三四五六日天][）)])?(?:[ \\u3000]*(?:上午|下午|中午|晚上|早上)?[ \\u3000]*\\d{1,2}(?:時|點|:)(?:\\d{1,2}分?)?(?:[ \\u3000]*(?:起|止))?)?';
-const SPAN_RE=new RegExp(DT+'(?:[ \\u3000]*(?:起至|至|到|～|~|－|-|—)[ \\u3000]*(?:'+DT+'|(?:上午|下午|中午|晚上)?\\d{1,2}(?:時|點)(?:\\d{1,2}分)?))?','g');
+const SPAN_RE=new RegExp(DT+'(?:[ \\u3000]*(?:起至|至|到|～|~|－|-|—)[ \\u3000]*(?:'+DT+'|(?:上午|下午|中午|晚上|早上)?[ \\u3000]*\\d{1,2}(?:(?:時|點)(?:\\d{1,2}分?)?|:\\d{2})))?','g');
 function compactDate(s){
   s=s.replace(/[ \u3000]/g,'').replace(/日(?=(?:上午|下午|中午|晚上|早上)?\d{1,2}(?:時|點|:))/g,'日 ');
   s=s.replace(/(\d{2,3})年(\d{1,2})月(\d{1,2})日/g,'$1/$2/$3').replace(/(\d{1,2})月(\d{1,2})日/g,'$1/$2');
   s=s.replace(/[（(]星?期?([一二三四五六日天])[）)]/g,'($1)');
-  s=s.replace(/(上午|下午|中午|晚上|早上)?(\d{1,2})(?:時|點)(?:(\d{1,2})分)?/g,(m,ap,h,mm)=>{ h=+h; if((ap==='下午'||ap==='晚上')&&h<12) h+=12; return h+':'+String(mm||'00').padStart(2,'0'); });
-  s=s.replace(/起至|至|到|~|－|—/g,'～').replace(/(\d)-(\d{1,2}\/)/g,'$1～$2');
+  /* 換成 24 小時制。結束時間沒寫上下午的，跟著開始時間算：「下午1時30分至4時」是 13:30～16:00 */
+  let st=null;
+  s=s.replace(/(上午|下午|中午|晚上|早上)?(\d{1,2})(?:(?:時|點)(?:(\d{1,2})分?)?|:(\d{2}))/g,(m,ap,h0,mm,cc,i,all)=>{
+    let h=+h0; const n=+(mm||cc||0);
+    if((ap==='下午'||ap==='晚上')&&h<12||ap==='中午'&&h<6||ap==='晚上'&&h===12) h+=12;
+    if(!ap&&st&&h<=12&&(st.ap||st.h<=12&&h0[0]!=='0')&&!/\d\/\d/.test(all.slice(st.end,i))&&h*60+n<st.t&&(h+12)*60+n>st.t) h+=12;
+    st={ap,h,t:h*60+n,end:i+m.length};
+    return (cc&&h===+h0?h0:h)+':'+String(n).padStart(2,'0');
+  });
+  s=s.replace(/起至|至|到|~|－|—/g,'～').replace(/(\d)-(\d{1,2}[\/:])/g,'$1～$2');
   s=s.replace(/^(\d{2,3})\/(.+～)\1\//,'$1/$2');
   return s;
 }
+/* 「依據教育部115年12月1日…號函」這種是別份公文的日期，不是活動日期。拿不準的一律留著 */
+const DOCNO=/^(?!.{0,16}(?:辦理|舉辦|舉行|召開))[ \u3000]*[\u4e00-\u9fffA-Za-z（）()]{1,16}字[ \u3000]*第[ \u3000]*[\dA-Za-z]/, DOCEND=/^[ \u3000]*(?:書函|函)(?:$|辦理|諒達|計達|敬悉|釋|示|頒|及|、)/;
+const CITE=/(?:依據?|依照|根據|按照|遵照|參照|奉|復|函轉|轉知|轉陳)[^，,]*$/, CITED=/^[ \u3000]*(?:來函|來文|電子郵件(?:通知)?辦理|公告(?:辦理|之|規定)|令(?:$|辦理|修正|發布|之)|(?:修正|修訂|訂定|核定|公布|發布|頒布|頒訂)(?:發布|公布|施行)?(?:之|的|「)|[^，,]{0,16}會議(?:決議|紀錄|結論|決定))/;
+function isCited(m,pre,post){ if(/[時點:～~至到起]/.test(m)) return false; if(DOCNO.test(post)||DOCEND.test(post)) return true; const p=pre.split(/[，,]/).pop(); return CITE.test(p)&&CITED.test(post)&&!(/(?:於|自|訂|在)[ \u3000]*$/.test(p)&&!/^[ \u3000]*來[函文]/.test(post)); }
 function extract(items){
   const facts=[], seen=new Set();
   const add=(k,v)=>{ const key=k+'|'+v; if(v&&!seen.has(key)){ seen.add(key); facts.push({k,v}); } };
@@ -3088,6 +3100,7 @@ function extract(items){
         let k='';
         const lm=pre.match(/([\u4e00-\u9fff]{0,6}(?:時間|日期|期限|期間|截止))[ \u3000]*[：:]?[ \u3000]*(?:自|於|為)?[ \u3000]*$/);
         if(lm) k=lm[1].replace(/^(?:網路|線上)(?=報名)/,'');
+        else if(isCited(m[0],pre,clause.slice(m.index+m[0].length))) continue;
         else if(/前/.test(post)) { // 期限要對到自己那一段的動作，不能拿同一句裡別的
           const ACT=/報名|申請|繳費|繳件|繳交|收件|寄件|上傳|投稿|報到|回傳|填報/, own=(clause.slice(m.index+m[0].length).split(/[，,]/)[0].match(ACT)||pre.split(/[，,]/).pop().match(ACT)||(clause.match(SPAN_RE)||[]).length<2&&clause.match(ACT)||[''])[0]; k=own+'截止'; }
         else if(/報名/.test(clause)) k='報名';
@@ -3118,7 +3131,7 @@ function calLink(f,r){
   let mo=+m[2], d=+m[3], h=m[4], mi=m[5], e=null, due=/前$/.test(f.v)||/截止/.test(f.k);
   if(b){ const n=b.match(D), t=b.match(/^(\d{1,2}):(\d{2})/); if(n){ const ny=n[1]?+n[1]+1911:(+n[2]<mo?y+1:y); y=ny; mo=+n[2]; d=+n[3]; h=n[4]; mi=n[5]; due=true; } else if(t) e=t; }
   const p=x=>String(x).padStart(2,'0'), day=x=>x.getFullYear()+p(x.getMonth()+1)+p(x.getDate()), at=x=>day(x)+'T'+p(x.getHours())+p(x.getMinutes())+'00'; if(mo>12||d>31) return '';
-  let s0,s1; if(h!=null){ const t=new Date(y,mo-1,d,+h,+mi); s0=due?new Date(+t-36e5):t; s1=due?t:e?new Date(y,mo-1,d,+e[1],+e[2]):new Date(+t+36e5); if(due&&day(s0)!==day(new Date(y,mo-1,d))) s0=new Date(y,mo-1,d); s0=at(s0); s1=at(s1); } else { s0=day(new Date(y,mo-1,d)); s1=day(new Date(y,mo-1,d+1)); }
+  let s0,s1; if(h!=null){ const t=new Date(y,mo-1,d,+h,+mi); s0=due?new Date(+t-36e5):t; s1=due?t:e?new Date(y,mo-1,d,+e[1],+e[2]):new Date(+t+36e5); if(e&&!due&&s1<=t) s1.setDate(s1.getDate()+1); if(due&&day(s0)!==day(new Date(y,mo-1,d))) s0=new Date(y,mo-1,d); s0=at(s0); s1=at(s1); } else { s0=day(new Date(y,mo-1,d)); s1=day(new Date(y,mo-1,d+1)); }
   const k=f.k.replace(/(?:截止)?(?:時間|日期|期限|期間)$|截止$/,''), name=(due?(k||'')+'截止':k||'日期')+'：'+r.title, u=R.facts.find(x=>/^https?:/.test(x.v)), pl=R.facts.find(x=>x.k==='地點');
   const q=new URLSearchParams({action:'TEMPLATE',text:name,dates:s0+'/'+s1,ctz:'Asia/Taipei',details:[r.issuer&&'來文：'+r.issuer,r.meta['發文字號']&&'文號：'+r.meta['發文字號'],f.k+'：'+f.v,u&&u.k+'：'+u.v].filter(Boolean).join('\n')}); if(pl&&!due) q.set('location',pl.v);
   return ' <a class="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?'+escHtml(q.toString()).replace(/"/g,'&quot;')+'">加'+(due?'截止日':'')+'進行事曆</a>';
