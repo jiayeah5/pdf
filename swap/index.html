@@ -228,9 +228,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <section id="tab-new">
   <div class="card" id="ttNeed" style="display:none;border-color:#f0a04b;background:#fff7ea">
     <h2>📄 先匯入課表（每台裝置第一次使用時做一次）</h2>
-    <div class="small" style="color:#6b4a1d">可匯入政高的「教師課表 PDF」，或用 Excel 範本整理（任何系統都適用）。<button type="button" class="btn ghost sm" data-tpl style="margin-left:4px">下載 Excel 範本</button>課表只存在這台裝置的瀏覽器，不會上傳。匯入後就能自動列出老師的課和有空堂的老師。</div>
-    <label class="btn" style="display:inline-block;margin-top:10px;cursor:pointer">選擇課表（PDF／Excel）<input type="file" accept=".pdf,.xlsx,.csv" class="ttfile" style="display:none"></label>
-    <button class="btn ghost" id="btnDemo" style="margin:10px 0 0 6px">先用虛擬資料試試看</button>
+    <div class="small" style="color:#6b4a1d">可匯入政高的「教師課表 PDF」，或用 Excel 範本整理（任何系統都適用）。課表只存在這台裝置的瀏覽器，不會上傳。匯入後就能自動列出老師的課和有空堂的老師。</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px"><label class="btn" style="display:inline-block;cursor:pointer">選擇課表（PDF／Excel）<input type="file" accept=".pdf,.xlsx,.csv" class="ttfile" style="display:none"></label>
+    <button class="btn ghost" id="btnDemo">先用虛擬資料試試看</button>
+    <button type="button" class="btn ghost" data-tpl>下載 Excel 範本</button></div>
     <div class="small" style="margin-top:6px">「試試看」會載入一間虛擬學校的課表和範例紀錄，跟你的真實資料完全分開，隨時可以離開。沒有課表也能用：手動輸入老師、節次即可。</div>
     <div class="safe"><b>🔒 資料安全</b>：課表和調課紀錄都只存在你這台裝置的瀏覽器裡，<b>不會上傳</b>到作者或任何雲端，作者也看不到。詳見「設定 → 資料安全說明」。</div>
   </div>

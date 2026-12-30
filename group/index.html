@@ -154,7 +154,7 @@ const fields=()=>S.fields.split('\n').map(x=>x.trim()).filter(Boolean);
 const items=()=>S.items.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[\s:：]*(\d+)\s*分?$/);return m?{n:m[1].trim(),p:+m[2]}:{n:l,p:''}});
 function chips(c,g,dups){const ps=people(c,g);return ps.length?ps.map(p=>`<button class="chip${p.lead?' on':''}${p.bad||dups.has(p.no)?' bad':''}" data-a="lead" data-no="${esc(p.no)}" title="點一下設為組長"><b>${esc(p.no)}</b> ${p.bad?'查無此號':esc(p.name)}${p.lead?'・組長':''}</button>`).join(''):'<span class="hint">打座號，用逗號或空白隔開，會自動排序</span>'}
 let helpOpen=null;
-function help(){const open=helpOpen===null?!!S.sample:helpOpen;return `<section class="help band2">${S.sample?`<div class="samp"><span>現在顯示的是<b>範例資料</b>（假名字），可以先點點看、試匯出。準備好就清空，開始輸入自己的班級。</span><button class="btn main" data-a="clearSample">清空範例，開始使用</button></div>`:''}<details${open?' open':''} id="helpBox"><summary>使用說明</summary><ol>
+function help(){const open=helpOpen===null?!!S.sample&&innerWidth>700:helpOpen;return `<section class="help band2">${S.sample?`<div class="samp"><span>現在顯示的是<b>範例資料</b>（假名字），可以先點點看、試匯出。準備好就清空，開始輸入自己的班級。</span><button class="btn main" data-a="clearSample">清空範例，開始使用</button></div>`:''}<details${open?' open':''} id="helpBox"><summary>使用說明</summary><ol>
 <li><b>設定</b>：按右上「⚙ 設定・名單・備份」，改標題、副標題，新增或改名班級。</li>
 <li><b>貼名單</b>：從 Excel 複製「座號、姓名」兩欄，貼到「匯入名單」選好班級後按匯入。多班一起：複製「班級、座號、姓名」三欄，選「第一欄是班級」。</li>
 <li><b>分組</b>：回到班級分頁按「＋ 新增一組」，在框裡打座號（用空白或逗號隔開），離開框框就會自動排序、帶出名字；按 Enter 跳到下一組。</li>

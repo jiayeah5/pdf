@@ -255,9 +255,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <section id="tab-new">
   <div class="card" id="ttNeed" style="display:none;border-color:#9fd3dc;background:#eef8fa">
     <h2>📄 先匯入課表（每台裝置做一次）</h2>
-    <div class="small">可匯入政高的「教師課表 PDF」，或用 Excel 範本整理（任何系統都適用）。<button type="button" class="btn ghost sm" data-tpl style="margin-left:4px">下載 Excel 範本</button>課表只存在這台裝置的瀏覽器，不會上傳。</div>
-    <label class="btn" style="display:inline-block;margin-top:10px;cursor:pointer">選擇課表（PDF／Excel）<input type="file" accept=".pdf,.xlsx,.csv" class="ttfile" style="display:none"></label>
-    <button class="btn ghost" id="btnDemo" style="margin:10px 0 0 6px">先用虛擬資料試試看</button>
+    <div class="small">可匯入政高的「教師課表 PDF」，或用 Excel 範本整理（任何系統都適用）。課表只存在這台裝置的瀏覽器，不會上傳。</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px"><label class="btn" style="display:inline-block;cursor:pointer">選擇課表（PDF／Excel）<input type="file" accept=".pdf,.xlsx,.csv" class="ttfile" style="display:none"></label>
+    <button class="btn ghost" id="btnDemo">先用虛擬資料試試看</button>
+    <button type="button" class="btn ghost" data-tpl>下載 Excel 範本</button></div>
     <div class="safe"><b>🔒 資料安全</b>：課表和紀錄只存在你這台裝置，<b>不會上傳</b>到作者或任何雲端；信件要你自己複製寄出。</div>
   </div>
   <div id="demoBar2" class="route self" style="display:none">🧪 <b>示範模式（虛擬資料）</b>　<button type="button" class="btn ghost sm" id="btnExitDemo">離開示範</button></div>
