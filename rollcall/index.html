@@ -229,7 +229,7 @@ h2{font-size:clamp(20px,6.1vw,26px)}h3{font-size:clamp(19px,5.6vw,22px)}.pick b{
 .fbd{display:grid;gap:8px}.fbd>div{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px}.fbd b{display:flex;align-items:center;gap:8px;font-weight:400}.fbd b{white-space:nowrap}.fbd svg{color:var(--g);width:24px;height:24px;flex:none}.fbh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}.fbh h2{margin:0;outline:0;font-size:28px}.fbh p{color:var(--soft)}.fbh svg{width:92px;flex:none}.fbd .seg{display:grid;grid-template-columns:1fr 1fr;justify-self:stretch}.fbd .seg button{padding-inline:8px}.fbd .seg button:only-child{grid-column:1/-1}
 @media(min-width:761px){dialog:has(.fbd){width:min(680px,calc(100vw - 28px))}.fbd{grid-template-columns:1fr 1fr;gap:10px 20px}.fbd .seg button{font-size:17px}dialog .fb textarea{min-height:88px}}
 @media(max-width:350px){.fbd .seg button{padding-inline:2px;font-size:16px}}
-.fbn{margin-top:16px}#fbe{margin:0;color:#9c2f1f;font-weight:600}
+.fbn{margin-top:16px}dialog:has(.fbd) .end{position:sticky;bottom:0;background:var(--card);margin:8px -24px -24px;padding:12px 24px 20px}#fbe{margin:0;color:#9c2f1f;font-weight:600}
 .ntc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#f7e8bf;color:#5c400d;border-radius:10px;padding:10px 14px;margin-bottom:20px}.ntc span{flex:1 1 200px}.ntc .btn{border-color:#8a6414;color:#5c400d}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -785,11 +785,11 @@ const fbDev=()=>{const u=navigator.userAgent;return/iPhone|iPod/.test(u)?'iPhone
 const fbInfo=()=>{const u=navigator.userAgent,m=/(Edg|OPR|SamsungBrowser|CriOS|FxiOS|Firefox|Chrome)[A-Za-z]*\/(\d+)/.exec(u)||/(Version)\/([\d.]+)/.exec(u)||['','其他瀏覽器',''],N={Edg:'Edge',OPR:'Opera',SamsungBrowser:'三星瀏覽器',CriOS:'Chrome',FxiOS:'Firefox',Version:'Safari'};return`${FBV} 版，${N[m[1]]||m[1]} ${m[2]}，螢幕 ${innerWidth}×${innerHeight}，${CL.on()?'已登入':'未登入'}`.replace(/ ，/g,'，')};
 let FB={t:'',c:'',d:''};
 const fbKeep=()=>{if($('#fbt')){FB.t=$('#fbt').value;FB.c=$('#fbc').value}};
-function fbForm(){if(!FB.d)FB.d=fbDev();dlg(`<div class="fbh"><div><h2 tabindex="-1" autofocus>回報問題</h2><p>謝謝你告訴我</p></div>${ART}</div><div class="form fb"><label class="fld"><span>遇到什麼狀況？或希望改什麼？</span><textarea id="fbt" rows="4" maxlength="2000" placeholder="例如：用手機登入後，看不到名單">${esc(FB.t)}</textarea></label>
+function fbForm(){if(!FB.d)FB.d=fbDev();dlg(`<div class="fbh"><div><h2 tabindex="-1" autofocus>回報問題</h2><p>謝謝你告訴我</p></div>${ART}</div><div class="form fb"><label class="fld"><span>遇到什麼狀況？或希望改什麼？</span><textarea id="fbt" rows="4" maxlength="2000" placeholder="請不要寫學生姓名">${esc(FB.t)}</textarea></label>
 <p class="err" id="fbe" role="alert" hidden></p>
 <div class="fld"><span>用什麼裝置</span><div class="fbd" role="group" aria-label="用什麼裝置">${FBD.map(([i,n,o])=>`<div><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${FBI[i]}</svg>${n}</b><div class="seg">${o.map(([v,l])=>`<button type="button" data-a="fbdev" data-v="${v}" aria-label="${v}" aria-pressed="${FB.d===v}">${l}</button>`).join('')}</div></div>`).join('')}</div></div>
 <label class="fld"><span>怎麼聯絡你（可以不填）</span><input type="text" id="fbc" maxlength="100" value="${esc(FB.c)}" placeholder="例如：電子郵件" autocomplete="off"></label></div>
-<p class="hint fbn">請不要寫學生姓名。會一起送出：${esc(fbInfo())}。不會送出名單和你的帳號。</p>
+<p class="hint fbn">會一起送出：${esc(fbInfo())}。不會送出名單和你的帳號。</p>
 <div class="end"><button class="btn" data-a="shut">取消</button><button class="btn main" data-a="fbsend">送出</button></div>`,()=>{},null)}
 /* ---------- 狀況通知：notice.json 有字才顯示 ---------- */
 let NT='';
@@ -817,7 +817,7 @@ const goU=()=>{U.per=U.brush=U.more=U.going=null;U.from=U.to='';U.rg='all';U.dat
 const A={
  fb(){fbForm()},fbdev(b){fbKeep();FB.d=b.dataset.v;document.querySelectorAll('.fbd button').forEach(x=>x.setAttribute('aria-pressed',x===b))},
  async fbsend(b){fbKeep();const er=m=>{const e=$('#fbe');if(!e)return toast(m);e.textContent=m;e.hidden=false;WR(e)};if(!FB.t.trim()){er('請先寫一下遇到什麼狀況');$('#fbt').focus();return}
-  if(b.dataset.busy)return;b.dataset.busy=1;b.textContent='送出中…';const p=new URLSearchParams();[FB.t.trim(),FB.d,FB.c.trim(),fbInfo()].forEach((v,i)=>{if(v)p.append(FBE[i],v)});
+  if(b.dataset.busy)return;b.dataset.busy=1;b.textContent='送出中…';const p=new URLSearchParams();[FB.t.trim(),FB.d,FB.c.trim(),fbInfo()].forEach((v,i)=>{if(v)p.append(FBE[i],v)});p.append('entry.159284713','點到為止');
   try{await fetch(FBU+'formResponse',{method:'POST',mode:'no-cors',credentials:'omit',body:p,signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined});FB={t:'',c:'',d:FB.d};if($('#fbt'))shut();toast('收到了，謝謝你')}
   catch(e){delete b.dataset.busy;b.textContent='再送一次';er('沒有送出去。請確認網路，再送一次。')}},
  ntok(){try{localStorage.setItem('jx-rollcall-nt',NT)}catch(e){}render()},
