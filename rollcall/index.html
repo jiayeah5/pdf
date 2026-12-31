@@ -435,7 +435,7 @@ const CL=(()=>{
   const WHY='<dl class="why"><dt>登入後</dt><dd>換手機或電腦也看得到，會自動更新。</dd><dt>不登入</dt><dd>也能用，可以離線使用。資料只存在你這台裝置的瀏覽器裡，換裝置就看不到。</dd></dl><p class="hint safe">第一次登入，Google 會請你按「允許」。名單只存在你自己的雲端硬碟，做這個工具的人看不到。</p>';
   function home(){setTimeout(stat);if(M.acct)return`<section class="acct"><p>已登入 <b>${esc(M.acct)}</b></p><div class="cst"></div></section>`;
     if(joining())return`<section class="acct ld"><p><b>老師邀你一起點名，登入後就看得到名單。</b></p><button class="btn main" data-a="clogin">用 Google 帳號登入</button></section>`;
-    return`<section class="acct ld"><p>${S.groups.length?'名單只存在這台裝置。登入後，換手機或電腦也看得到。':'在別的裝置用過？登入同一個帳號，名單就會出現。'}</p><button class="btn" data-a="acct">${S.groups.length?'登入帳號':'登入，載入名單'}</button></section>`}
+    return`<section class="acct ld"><p>${S.groups.length?'名單只存在這台裝置。登入後，換手機或電腦也看得到。':'幫老師點名、記出缺席。登入 Google 只用來把名單存進你自己的雲端硬碟，換裝置也看得到。'}</p><button class="btn" data-a="acct">${S.groups.length?'登入帳號':'登入，載入名單'}</button></section>`}
   function set(g){if(!M.acct)return`<section class="blk"><h2>助教</h2><p class="hint">想請助教用自己的帳號一起點名，先按右上角的「登入」。</p></section>`;
     if(!meta(g))return`<section class="blk"><h2>跨裝置同步</h2><p class="hint">這份名單目前只留在這台裝置。</p><div class="row"><button class="btn" data-a="cup">存進 ${esc(M.acct)}</button></div></section>`;
     setTimeout(helpers);return`<section class="blk"><h2>助教</h2><p class="hint">助教用自己的 Google 帳號登入，就能一起點這一份名單。他只能點今天的名，看不到你其他的名單。</p><div id="hl"></div><div class="row"><label class="fld"><span>助教的 Gmail</span><input type="text" id="ce" inputmode="email" autocapitalize="off" autocomplete="off"></label><label class="fld" style="flex:0 0 150px"><span>可以做什麼</span><select id="cr"><option value="writer">可以登記</option><option value="reader">只能看</option></select></label><button class="btn" data-a="cinv">加入助教</button></div><p class="err" id="cerr" role="alert"></p><p class="hint">他會拿到這份名單的姓名和以前的紀錄，請只加信任的人。</p><button class="link" data-a="clink">複製邀請連結，自己傳給他</button></section>`}
@@ -462,7 +462,7 @@ const CLA={
 
 /* ---------- 中文換行：只在詞和詞之間換行，不把詞拆開、不讓「的」「了」排在行首 ---------- */
 const WR=(()=>{let sg;try{sg=new Intl.Segmenter('zh-Hant',{granularity:'word'})}catch(e){}
-  const KEEP=/換裝置|只存在|只留在|只有|存在你|會記下|每一欄|這一份|自己的|點沒來的人|點到為止|出缺席|出席率|早退|遲到|名單|清冊|總表|誰到了|怎麼記|這台|裝置|瀏覽器|雲端硬碟|管理密碼|備份檔|看不到|看得到|不登入|未登入|已登入|不要寫|登入後|自動更新|離線使用|換行|幾點|算起|助教|幹部|一下|再點|點一下|點過名|點名|工作表|座號|貼在這裡|一人一行|第[^，。]{1,3}步/g,TAIL=/^[的了嗎呢著過們人次份天頁裡後前上下中到起來好就也都字列張筆台位歲時種項]$/;
+  const KEEP=/換裝置|只存在|只留在|只有|存在你|會記下|每一欄|這一份|自己的|點沒來的人|點到為止|出缺席|出席率|早退|遲到|名單|清冊|總表|誰到了|怎麼記|這台|裝置|瀏覽器|雲端硬碟|管理密碼|備份檔|看不到|看得到|不登入|未登入|已登入|只用來|不要寫|登入後|自動更新|離線使用|換行|幾點|算起|助教|幹部|一下|再點|點一下|點過名|點名|工作表|座號|貼在這裡|一人一行|第[^，。]{1,3}步/g,TAIL=/^[的了嗎呢著過們人次份天頁裡後前上下中到起來好就也都字列張筆台位歲時種項]$/;
   const SK='.sheet,.grid,.pv,textarea,select,script,svg,.stamp,.tn,input';
   function cut(t){const no=new Set;let m;KEEP.lastIndex=0;while(m=KEEP.exec(t))for(let i=1;i<m[0].length;i++)no.add(m.index+i);const Q=/「[^」]{1,9}」/g;while(m=Q.exec(t))for(let i=1;i<m[0].length;i++)no.add(m.index+i);
     const out=[];let b='',p=0;for(const s of sg.segment(t)){const w=s.segment;if(b&&!no.has(p)&&!TAIL.test(w)&&!/^[，。、：；？！」）／％…·＋%]/.test(w)&&!/[「（／＋]$/.test(b)&&!(/[0-9]$/.test(b)&&!/\s/.test(w))){out.push(b);b=''}b+=w;p+=w.length}if(b)out.push(b);return out}
@@ -799,7 +799,7 @@ function vHelp(g){return`<div class="help"><h2 class="big">怎麼用</h2>
 ${g?'':'<p><button class="btn main" data-a="tab" data-v="home">建立我的名單</button></p>'}</div>`}
 
 /* ---------- 回報問題：只送出畫面上看得到的內容，不含名單和帳號 ---------- */
-const FBV='2026-12-30b',FBU='https://docs.google.com/forms/d/e/1FAIpQLSfo8jhRDTPms96qxWyGTFrDHoRIF3VF1qjOwZvTdJKTGnQKvw/',FBE=['entry.640892465','entry.242964082','entry.1378894396','entry.342101105'];
+const FBV='2026-12-31',FBU='https://docs.google.com/forms/d/e/1FAIpQLSfo8jhRDTPms96qxWyGTFrDHoRIF3VF1qjOwZvTdJKTGnQKvw/',FBE=['entry.640892465','entry.242964082','entry.1378894396','entry.342101105'];
 const FBI={m:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',t:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/>',c:'<rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/>',o:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'};
 const FBD=[['m','手機',[['iPhone','iPhone'],['Android 手機','Android']]],['t','平板',[['iPad','iPad'],['Android 平板','Android']]],['c','電腦',[['Windows 電腦','Windows'],['Mac','Mac']]],['o','其他',[['其他裝置','其他裝置']]]];
 const fbDev=()=>{const u=navigator.userAgent;return/iPhone|iPod/.test(u)?'iPhone':/iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(u)?(/Mobile/.test(u)?'Android 手機':'Android 平板'):/Windows/.test(u)?'Windows 電腦':/Macintosh/.test(u)?'Mac':'其他裝置'};
