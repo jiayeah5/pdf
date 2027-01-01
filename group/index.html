@@ -125,6 +125,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  * @copyright Louis-Dominique Dubeau
  */function n(e){return e>=65&&e<=90||95===e||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}Object.defineProperty(r,"__esModule",{value:!0}),r.NC_NAME_START_CHAR="A-Z_a-z\xc0-\xd6\xd8-\xf6\xf8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\ud800\udc00-\udb7f\udfff",r.NC_NAME_CHAR="-"+r.NC_NAME_START_CHAR+".0-9\xb7\u0300-\u036f\u203f-\u2040",r.NC_NAME_START_CHAR_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]$","u"),r.NC_NAME_CHAR_RE=new RegExp("^["+r.NC_NAME_CHAR+"]$","u"),r.NC_NAME_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]["+r.NC_NAME_CHAR+"]*$","u"),r.isNCNameStartChar=n,r.isNCNameChar=function(e){return n(e)||45===e||46===e||e>=48&&e<=57||183===e||e>=768&&e<=879||e>=8255&&e<=8256}},{}]},{},[15])(15)}));
 </script>
+<meta name="description" content="學生報幾號就打幾號，順序自己排好，名字自動帶出來。也能抽籤、印計分表。免費，名單不上傳。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="迦的小工具"><meta property="og:title" content="來分組吧"><meta property="og:description" content="學生報幾號就打幾號，順序自己排好，名字自動帶出來。也能抽籤、印計分表。免費，名單不上傳。"><meta property="og:url" content="https://jiayeah5.github.io/pdf/group/"><meta property="og:image" content="https://jiayeah5.github.io/pdf/group/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>.hero{display:flex;align-items:center;justify-content:space-between;gap:16px}.hero>div{flex:1 1 auto}.hero img{flex:0 0 auto;width:176px;height:auto;mix-blend-mode:multiply;display:block}@media(max-width:600px){.hero img{width:112px}}@media print{.hero img{display:none}}</style>
 <!--jx-app--><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#fbf7ee"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="來分組吧"><script>(function(){try{var k='jx-share:'+location.pathname,s=location.search;if(/[?&]share=1/.test(s))localStorage.setItem(k,'1');else if(/[?&]full=1/.test(s)||/\/pdf\/tools\//.test(document.referrer))localStorage.removeItem(k);var sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(sa||localStorage.getItem(k))document.documentElement.classList.add('jx-shared')}catch(e){}})()</script><style>.jx-shared .jx-all,.jx-shared a[href*="/pdf/tools"]{display:none!important}</style><!--/jx-app-->
 </head>
 <body>
@@ -154,7 +157,7 @@ const fields=()=>S.fields.split('\n').map(x=>x.trim()).filter(Boolean);
 const items=()=>S.items.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[\s:：]*(\d+)\s*分?$/);return m?{n:m[1].trim(),p:+m[2]}:{n:l,p:''}});
 function chips(c,g,dups){const ps=people(c,g);return ps.length?ps.map(p=>`<button class="chip${p.lead?' on':''}${p.bad||dups.has(p.no)?' bad':''}" data-a="lead" data-no="${esc(p.no)}" title="點一下設為組長"><b>${esc(p.no)}</b> ${p.bad?'查無此號':esc(p.name)}${p.lead?'・組長':''}</button>`).join(''):'<span class="hint">打座號，用逗號或空白隔開，會自動排序</span>'}
 let helpOpen=null;
-function help(){const open=helpOpen===null?!!S.sample&&innerWidth>700:helpOpen;return `<section class="help band2">${S.sample?`<div class="samp"><span>現在顯示的是<b>範例資料</b>（假名字），可以先點點看、試匯出。準備好就清空，開始輸入自己的班級。</span><button class="btn main" data-a="clearSample">清空範例，開始使用</button></div>`:''}<details${open?' open':''} id="helpBox"><summary>使用說明</summary><ol>
+function help(){const open=!!helpOpen;return `<section class="help band2">${S.sample?`<div class="samp"><span>現在顯示的是<b>範例資料</b>（假名字），可以先點點看、試匯出。準備好就清空，開始輸入自己的班級。</span><button class="btn main" data-a="clearSample">清空範例，開始使用</button></div>`:''}<details${open?' open':''} id="helpBox"><summary>使用說明</summary><ol>
 <li><b>設定</b>：按右上「⚙ 設定・名單・備份」，改標題、副標題，新增或改名班級。</li>
 <li><b>貼名單</b>：從 Excel 複製「座號、姓名」兩欄，貼到「匯入名單」選好班級後按匯入。多班一起：複製「班級、座號、姓名」三欄，選「第一欄是班級」。</li>
 <li><b>分組</b>：回到班級分頁按「＋ 新增一組」，在框裡打座號（用空白或逗號隔開），離開框框就會自動排序、帶出名字；按 Enter 跳到下一組。</li>
@@ -164,7 +167,7 @@ function help(){const open=helpOpen===null?!!S.sample&&innerWidth>700:helpOpen;r
 <li><b>自訂欄位</b>：每組的備註欄（例如主題、時間、舞曲）、注意事項、計分項目都在設定裡改，一行一個。</li>
 <li><b>匯出</b>：右下「匯出 PDF／Excel」可下載分組名單、計分表、通知單（PDF，一班一頁）和 Excel（每班一頁，含計分欄）。不用連網。</li>
 <li><b>資料保存</b>：資料只存在你這台電腦的瀏覽器，不會上傳。換電腦或怕不見，請在設定裡「匯出備份檔」，之後再匯入。</li></ol></details></section>`}
-function hero(){return `<header class="hero"><h1>${esc(S.title)||'分組名單'}</h1>${S.subtitle?`<p>${esc(S.subtitle)}</p>`:''}</header>`}
+function hero(){return `<header class="hero"><div><h1>${esc(S.title)||'分組名單'}</h1>${S.subtitle?`<p>${esc(S.subtitle)}</p>`:''}</div><img src="kiwi.webp" alt="" width="560" height="455"></header>`}
 function render(){
  const c=S.classes[cur];
  root.innerHTML=hero()+help()+`<nav class="tabs">${S.classes.map((k,i)=>`<button class="tab" aria-selected="${view==='groups'&&i===cur}" data-a="tab" data-i="${i}">${esc(k.name)||'未命名'}</button>`).join('')}<button class="tab set" aria-selected="${view==='setup'}" data-a="setup">⚙ 設定・名單・備份</button></nav>
