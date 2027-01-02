@@ -203,6 +203,9 @@ d.addEventListener('click',function(e){e.stopPropagation();var k=e.target.getAtt
  if(k==='copy'||k==='copyall'){var x=cur(),btn=e.target,lb=k==='copy'?'只複製連結':'複製說明和連結',tx=k==='copy'?x.url:x.msg+'\n'+x.url;function ok(){btn.textContent='已複製';setTimeout(function(){btn.textContent=lb},1600)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,function(){prompt('複製這段文字',tx)});else prompt('複製這段文字',tx)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden)close()});
+/* 手機分享視窗的小圖示：讓瀏覽器記得分享網址也是這個工具的圖示 */
+function mark(){try{var u=new URL(cur().url),o=location.pathname+location.search+location.hash,n=u.pathname+u.search+u.hash,k='jx-icon:'+u.pathname;if(!matchMedia('(pointer:coarse)').matches||!navigator.share||u.origin!==location.origin||u.pathname!==location.pathname||o===n||sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);var q=location.search,h=location.hash,bk=function(){if(location.search===u.search)window.history.replaceState(window.history.state,'',u.pathname+q+(location.hash===u.hash?h:location.hash))};window.history.replaceState(window.history.state,'',n);addEventListener('pagehide',bk,{once:true});setTimeout(bk,1200)}catch(e){}}
+if(document.readyState==='complete')setTimeout(mark,800);else addEventListener('load',function(){setTimeout(mark,800)});
 b.addEventListener('click',function(){var x=cur();
  var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
  if(touch&&navigator.share){navigator.share({title:x.name,text:x.msg,url:x.url}).catch(function(err){if(err&&err.name!=='AbortError')open(x)})}else open(x)});
