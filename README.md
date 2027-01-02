@@ -35,7 +35,7 @@
 | 工具 | 用途 |
 |---|---|
 | [和聲分析](https://jiayeah5.github.io/pdf/harmony/) | 上傳歌曲，看調性與和弦 |
-| [段落分明](https://jiayeah5.github.io/pdf/section/) | 音樂分段與練習 |
+| [段落分明](https://jiayeah5.github.io/pdf/section/) | 音樂分段、練習、剪歌 |
 | [節奏闖關](https://jiayeah5.github.io/pdf/rhythm/) | 循序漸進的節奏練習 |
 | [五線譜音名對照表](https://jiayeah5.github.io/pdf/staff/) | 點音符聽聲音、看音名 |
 | [音樂課自助站](https://jiayeah5.github.io/pdf/music/) | 中音直笛指法與節拍器 |
@@ -53,6 +53,8 @@
 字型：芫荽（Iansui）、Yuji Boku，皆採 SIL Open Font License。
 
 檔同伐異使用 lamejs（LGPL-3.0）、libheif-js（LGPL-3.0）與 PDF.js（Apache-2.0，略作修改）。
+
+段落分明的剪歌也使用 lamejs（LGPL-3.0），與檔同伐異同一份，沒有修改。
 
 頁頁預視使用 PDF.js（Apache-2.0，略作修改）、ECDICT 英漢字典（MIT，轉為繁體並精簡）與 OpenCC（Apache-2.0）。
 
