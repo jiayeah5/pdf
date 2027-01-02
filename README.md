@@ -9,7 +9,7 @@
 | 工具 | 用途 |
 |---|---|
 | [頁長墨多](https://jiayeah5.github.io/pdf/) | PDF 拆頁、合併、旋轉、取文字、遮個資 |
-| [頁頁預視](https://jiayeah5.github.io/pdf/read/) | PDF 閱讀器：分頁、搜尋、查單字、畫重點、便利貼 |
+| [頁頁預視](https://jiayeah5.github.io/pdf/read/) | PDF 閱讀器：查單字、畫重點、便利貼、手寫、截圖筆記，可以換底色、選頁列印 |
 | [截圖找我](https://jiayeah5.github.io/pdf/shot/) | 截圖裁切、塗黑個資、加標註、拼圖 |
 | [開枝散頁](https://jiayeah5.github.io/pdf/excel/) | Excel 一份總表拆成各班檔案 |
 | [落頁歸根](https://jiayeah5.github.io/pdf/excel/#merge) | 多個檔案收回一張總表 |
