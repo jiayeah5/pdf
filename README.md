@@ -9,10 +9,11 @@
 | 工具 | 用途 |
 |---|---|
 | [頁長墨多](https://jiayeah5.github.io/pdf/) | PDF 拆頁、合併、旋轉、取文字、遮個資 |
+| [頁頁預視](https://jiayeah5.github.io/pdf/read/) | PDF 閱讀器：分頁、搜尋、查單字、畫重點、便利貼 |
 | [截圖找我](https://jiayeah5.github.io/pdf/shot/) | 截圖裁切、塗黑個資、加標註、拼圖 |
 | [開枝散頁](https://jiayeah5.github.io/pdf/excel/) | Excel 一份總表拆成各班檔案 |
 | [落頁歸根](https://jiayeah5.github.io/pdf/excel/#merge) | 多個檔案收回一張總表 |
-| [檔同伐異](https://jiayeah5.github.io/pdf/convert/) | WAV 變 MP3、HEIC 變 JPG、影片取聲音、整批改檔名、打包成 ZIP |
+| [檔同伐異](https://jiayeah5.github.io/pdf/convert/) | WAV 變 MP3、HEIC 變 JPG、影片取聲音；PDF、Word、Excel 附件看著內容整批改名 |
 | [公於心計](https://jiayeah5.github.io/pdf/notice/) | 公文轉公告：貼上公文，整理成公告文字 |
 | [成績提醒信](https://jiayeah5.github.io/pdf/remind/) | 貼上成績輸入狀況，每位老師一封信 |
 | [調課小幫手](https://jiayeah5.github.io/pdf/swap/) | 教學組調代課紀錄（空白版） |
@@ -51,6 +52,8 @@
 
 字型：芫荽（Iansui）、Yuji Boku，皆採 SIL Open Font License。
 
-檔同伐異使用 lamejs（LGPL-3.0）與 libheif-js（LGPL-3.0）。
+檔同伐異使用 lamejs（LGPL-3.0）、libheif-js（LGPL-3.0）與 PDF.js（Apache-2.0，略作修改）。
+
+頁頁預視使用 PDF.js（Apache-2.0，略作修改）、ECDICT 英漢字典（MIT，轉為繁體並精簡）與 OpenCC（Apache-2.0）。
 
 信手譜來使用 OpenSheetMusicDisplay（BSD-3-Clause）顯示樂譜。
